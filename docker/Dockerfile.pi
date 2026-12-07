@@ -1,0 +1,13 @@
+# Pi sandbox for local experiments (NOT the Harbor run image; Harbor builds its own).
+# Pinned Pi version: change only on purpose and record it in README.md.
+FROM node:24-bookworm-slim
+
+ARG PI_VERSION=1.8.0
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends bash ca-certificates git ripgrep python3 \
+  && rm -rf /var/lib/apt/lists/*
+RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION}
+
+WORKDIR /workspace
+ENTRYPOINT ["pi"]
