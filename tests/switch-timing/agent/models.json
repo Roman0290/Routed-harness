@@ -1,0 +1,14 @@
+{
+  "providers": {
+    "mock": {
+      "name": "Mock (local fake server)",
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "apiKey": "dummy",
+      "api": "openai-completions",
+      "models": [
+        { "id": "mock-big", "name": "Mock Big", "cost": { "input": 5, "output": 25, "cacheRead": 0.5, "cacheWrite": 6.25 }, "promptCache": { "short": 300 }, "contextWindow": 200000 },
+        { "id": "mock-small", "name": "Mock Small", "cost": { "input": 1, "output": 5, "cacheRead": 0.1, "cacheWrite": 1.25 }, "promptCache": { "short": 300 }, "contextWindow": 200000 }
+      ]
+    }
+  }
+}
