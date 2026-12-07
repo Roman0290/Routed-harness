@@ -1,0 +1,3 @@
+{"request":1,"model":"mock-big","toolResultsInPrompt":0,"messages":2,"reasoning_effort":null,"t":"2026-12-07T15:44:09.796Z"}
+{"request":2,"model":"mock-small","toolResultsInPrompt":1,"messages":4,"reasoning_effort":null,"t":"2026-12-07T15:44:09.865Z"}
+{"request":3,"model":"mock-small","toolResultsInPrompt":2,"messages":6,"reasoning_effort":null,"t":"2026-12-07T15:44:09.891Z"}
