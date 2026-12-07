@@ -1,0 +1,1 @@
+{"t":"2026-12-07T15:43:29.416Z","kind":"plugin_loaded","plugin":"0.1.0-observe","mode":"observe","pool":["anthropic/claude-opus-5-5","openai/gpt-6.2-sol","openai/gpt-6-luna"],"node":"v24.23.0","cwd":"/workspace"}

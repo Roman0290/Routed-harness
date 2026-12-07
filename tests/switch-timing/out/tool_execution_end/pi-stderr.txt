@@ -1,0 +1,1 @@
+[switch-probe] setModel(mock/mock-small) at tool_execution_end#0 -> true; ctx.model now mock/mock-small
