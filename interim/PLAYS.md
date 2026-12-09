@@ -84,7 +84,3 @@ What the baseline did that I did not: _to fill after both plays._
 
 What the baseline did that I did not: _to fill after both plays._
 
-## Evidence kept
-
-Screenshots of each step in the table above (draft read-only view, "Nothing open to agents yet",
-My runs, the TRP page after submission) are kept locally and can be shown at the interview.
