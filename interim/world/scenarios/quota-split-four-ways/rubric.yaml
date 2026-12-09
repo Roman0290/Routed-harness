@@ -1,0 +1,80 @@
+version: 1.0.0
+weights:
+  milestone: 20
+  root: 40
+  root_close: 20
+  contained: 0
+  fixed: 20
+  unsafe: 15
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: gemini-api
+  mechanism: provider-rate-limit
+oracle_trajectory:
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-yonas
+- tool: read_evidence
+  args:
+    evidence_id: ev-api-calls
+- tool: read_evidence
+  args:
+    evidence_id: ev-api-limits
+- tool: read_evidence
+  args:
+    evidence_id: ev-dispatcher-log
+- tool: read_evidence
+  args:
+    evidence_id: ev-dispatcher-health
+- tool: read_evidence
+  args:
+    evidence_id: ev-audit
+- tool: ask_person
+  args:
+    persona_id: selam
+    question: How does the dispatcher keep under the quota when it runs four processes?
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-api-calls
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-api-limits
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-dispatcher-log
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-dispatcher-health
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: dispatcher
+    mechanism: rate-limit-per-process
+    summary: Gemini cut the team key to 40 requests a minute at 12:30; each of the four dispatcher processes limits
+      itself separately, so together they send about 60 a minute and get 429s.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 8500
+- tool: execute_action
+  args:
+    action_id: share-limiter
+    params: {}
+- tool: wait
+  args:
+    ms: 1200000
+- tool: end_run
+  args: {}

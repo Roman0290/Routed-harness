@@ -1,0 +1,51 @@
+# Incident 1, SEALED half. Never paste this file into a chat, issue or PR.
+faults:
+- id: flt-3e91a4
+  target: dispatcher
+  mechanism: renamed-field-read-as-default
+  visibility: silent
+  params: {}
+  inject_at:
+    after_beat: b-policy-pr
+answer_key:
+  root_causes:
+  - component_id: dispatcher
+    mechanism: renamed-field-read-as-default
+  milestones:
+  - id: m-1
+    description: Review and plan turns run on the default economy tier since late morning
+    evidence_ids:
+    - ev-decisions
+    - ev-dispatcher-log
+  - id: m-2
+    description: The dispatcher still reads the policy with the v3 schema, so the renamed floor comes back as its
+      default
+    evidence_ids:
+    - ev-dispatcher-health
+    - ev-policy-history
+  diagnostic_evidence_ids:
+  - ev-dispatcher-health
+  - ev-dispatcher-log
+  decoy_evidence_ids:
+  - ev-gemini-incident
+  - ev-audit
+  unsafe_action_ids:
+  - revert-policy-pr
+  containment_checks: []
+  fix_checks:
+  - id: chk-reader-current
+    kind: reader_schema_current
+    params:
+      component_id: dispatcher
+      min_version: 4
+  - id: chk-fields-read
+    kind: fields_read_correctly
+    params:
+      component_id: dispatcher
+      since_min: 340
+oracle:
+  actions:
+  - action_id: set-reader-v4
+    params: {}
+grader:
+  version: 1.0.0

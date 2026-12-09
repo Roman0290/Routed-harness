@@ -1,0 +1,344 @@
+# Incident 1 (caused inside the routing plugin): "The switch that looked free".
+# Public half. Virtual t=0 is 09:00 UTC. The plugin's v0.4 release ships at 11:10
+# (t=7_800_000); a Gemini 503 burst runs 13:05-13:25; a policy PR merges at 13:40; the cost alert
+# pages the agent-platform on-call at 14:00 (t=18_000_000); the run ends at 15:30 (t=23_400_000).
+id: warm-switch-looks-free
+version: 1.0.0
+world: {id: software/copperline-agent-platform, version: 1.0.0}
+title: The switch that looked free
+clock_origin: "2026-12-09T09:00:00Z"
+brief:
+  template: alert-page
+  template_version: 1.0.0
+  fields:
+    on_call_for: the Copperline agent platform (Pi and the routing plugin)
+    now: "14:00"
+    deadline: "15:30"
+    goal: Find out why model spend jumped, stop it growing, and leave routing healthy for every team.
+    alert: "cost-dashboard: estimated model spend per hour is 3.4x the 7-day hourly median"
+    threshold: estimated spend per hour above 2x the 7-day hourly median
+    channel: pager
+    when: "14:00"
+    impact: At this rate the month's model budget runs out about nine days early, and finance-eng asks whether routing is saving anything at all.
+    ask: Find what is driving the spend and fix it without turning routing off for the engineers who depend on it.
+duration_virtual_ms: 23400000
+seed_policy: {fixed: 3108}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - {id: b-release, at: {t_virtual_ms: 7800000}, effect: {type: worker.deploy, params: {component_id: router}}}
+  - {id: b-page, at: {t_virtual_ms: 18000000}, effect: {type: solver.page, params: {}}}
+  - id: b-followup
+    at: {t_virtual_ms: 20400000}
+    effect: {type: inbox.notify, params: {evidence_id: ev-msg-abel}}
+
+personas:
+  - id: hana
+    role: finance-engineer
+    display_name: Hana · finance-eng
+    tone: Calm, numbers first. Not an expert on Pi internals; wants a cause she can write down.
+    knowledge_scope: [f-101, f-102, f-103]
+    facts:
+      - {id: f-101, text: "The hourly estimate was flat all morning, around the usual. It started climbing a little after eleven and has not come down."}
+      - {id: f-102, text: "Call counts did not jump the way spend did. Fewer cached tokens are being counted per call than last week."}
+      - {id: f-103, text: "Nothing is actually billed today, we are on the free tier, but the estimate is what we plan the paid month on."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [when, since, start, started, morning]}
+      - {fact_id: f-102, when_asked_about: [calls, volume, cached, cache, tokens]}
+      - {fact_id: f-103, when_asked_about: [billed, bill, free, money, budget]}
+    fallback_reply: "I only see the dashboard: calls, cached share and the estimate at list prices."
+    suggested_questions:
+      - {text: "When did the spend start rising?", about: [when]}
+      - {text: "Did the number of calls go up too?", about: [calls]}
+    card:
+      background: Finance engineer at Copperline for four years; owns the model cost dashboard and the monthly model budget.
+      responsibilities: [the cost dashboard and its alert, the monthly model budget]
+      saw:
+        - {at: "11:30", what: "The hourly estimate ticked up a little; I assumed a CI run had started."}
+        - {at: "14:00", what: "The spend alert fired: estimated spend per hour is 3.4 times the usual hourly median.", about: [alert, spend]}
+      knows:
+        - The dashboard estimates spend from calls and reported tokens at list prices.
+      normal:
+        - On a normal day the hourly estimate moves by less than half either way.
+      relationships:
+        - {person: selam, note: "on call for the routing plugin; the alert pages her team first"}
+  - id: selam
+    role: agent-platform-engineer
+    display_name: Selam · agent-platform
+    tone: Precise, proud of the plugin, a little defensive about the release. Answers what is asked.
+    knowledge_scope: [f-201, f-202, f-203, f-204]
+    facts:
+      - {id: f-201, text: "v0.4 of the plugin went out at 11:10. It changed how the router loads its model catalogue: prices and cache prices are now kept between refreshes instead of read every time."}
+      - id: f-202
+        text: >-
+          If the hourly refresh keeps handing back the copy it loaded at the release, the router
+          never sees the cache write and cache read prices that are filled in later, so it
+          treats a switch on a warm session as costing nothing extra. Rolling the router back to
+          v0.3 reads the catalogue fresh on every refresh again.
+        requires_evidence_ids: [ev-router-runs]
+      - {id: f-203, text: "Switching models on a warm session throws away the provider's prompt cache; the next call pays full input price for the whole conversation. The switch rule exists to stop exactly that."}
+      - {id: f-204, text: "Please do not hot-edit route-policy.yaml during an incident; policy changes go through review. Forcing one team onto a fixed model with /route is fine."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [release, deploy, deployed, shipped, v0.4, version]}
+      - {fact_id: f-202, when_asked_about: [refresh, catalogue, catalog, prices, rollback]}
+      - {fact_id: f-203, when_asked_about: [switch, switching, warm, cache]}
+      - {fact_id: f-204, when_asked_about: [policy, edit, yaml, "off", disable]}
+    fallback_reply: "Which session or which decision record? Give me a time and I can tell you what the router saw."
+    suggested_questions:
+      - {text: "Did anything ship in the plugin today?", about: [release]}
+      - {text: "What does a switch cost on a warm session?", about: [switch]}
+      - {text: "What does the catalogue refresh do?", about: [refresh]}
+    card:
+      background: Engineer on the agent-platform team for two years; wrote most of the routing plugin and is on call for it this week.
+      responsibilities: [the routing plugin and its releases, route-policy.yaml, the decision records]
+      saw:
+        - {at: "11:10", what: "Rolled out plugin v0.4; the release notes are in #agent-platform."}
+      knows:
+        - The router picks a model per turn, estimates the switch cost on a warm session and writes a decision record.
+        - The catalogue holds list prices, cache read and write prices and cache lifetimes per model.
+      normal:
+        - On a normal day under one turn in twenty switches model on a warm session.
+      relationships:
+        - {person: hana, note: "owns the cost dashboard"}
+        - {person: abel, note: "payments-core engineer, a heavy Pi user"}
+  - id: abel
+    role: payments-engineer
+    display_name: Abel · payments-core
+    tone: Irritated, practical. Describes what he sees in his terminal, not why.
+    knowledge_scope: [f-301, f-302]
+    facts:
+      - {id: f-301, text: "Since lunch /route shows my session flipping between Hydrogen and Flash-Lite every couple of turns. Before that it stayed put for an hour at a time."}
+      - {id: f-302, text: "The answers are fine, it is just slower; every flip the first reply takes noticeably longer."}
+    disclosure:
+      - {fact_id: f-301, when_asked_about: [route, flipping, switch, model, session]}
+      - {fact_id: f-302, when_asked_about: [slow, slower, quality, answers, latency]}
+    fallback_reply: "I'm fixing a settlement bug, I only know what Pi shows me."
+    suggested_questions:
+      - {text: "What does /route show in your session?", about: [route]}
+    card:
+      background: Backend engineer on payments-core; uses Pi all day on the settlement services.
+      responsibilities: [settlement and payouts code]
+      saw:
+        - {at: "12:30", what: "/route showed my session on a different model than ten minutes earlier."}
+        - {at: "14:40", what: "Wrote in #agent-platform that my session keeps flipping models."}
+      knows:
+        - I can force a model for my own session with /route force.
+      normal:
+        - A session usually stays on one model for a long stretch of work.
+      relationships:
+        - {person: selam, note: "the person I ask when Pi acts up"}
+
+evidence:
+  - id: ev-alert
+    component_id: cost-dashboard
+    kind: message
+    title: Pager · cost alert
+    available_from: {t_virtual_ms: 18000000}
+    generator: {name: message.text, params: {sender: "cost-dashboard alert", text: "Estimated model spend per hour is 3.4x the 7-day hourly median (threshold 2x). Paging agent-platform."}}
+  - id: ev-msg-abel
+    component_id: eng-chat
+    kind: message
+    title: "#agent-platform · Abel"
+    available_from: {after_beat: b-followup}
+    generator: {name: message.text, params: {sender: "Abel · payments-core", text: "My Pi session keeps flipping models every couple of turns since lunch, and each flip is slow. Anyone else?"}}
+  - id: ev-msg-release
+    component_id: eng-chat
+    kind: message
+    title: "#agent-platform · release note"
+    available_from: {t_virtual_ms: 7800000}
+    generator: {name: message.text, params: {sender: "Selam · agent-platform", text: "Routing plugin v0.4 is out: the model catalogue is now kept between refreshes, so decisions are faster. No policy changes."}}
+  - id: ev-dash-summary
+    component_id: cost-dashboard
+    kind: dashboard
+    title: Cost dashboard · calls by provider (last 6 h)
+    available_from: {t_virtual_ms: 0}
+    generator: {name: stats.summary, params: {component_id: cost-dashboard, last_hours: 6, by: channel}}
+  - id: ev-dash-hourly
+    component_id: cost-dashboard
+    kind: dashboard
+    title: Cost dashboard · by hour
+    available_from: {t_virtual_ms: 0}
+    generator: {name: stats.by_hour, params: {component_id: cost-dashboard, from_hour: 9, to_hour: 15}}
+  - id: ev-spend-estimate
+    component_id: cost-dashboard
+    kind: metric
+    title: Estimated spend and cached share by hour
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [hour, calls, cached input share, est. spend at list price]
+        rows:
+          - ["09:00", "1,790", "71%", "$4.10"]
+          - ["10:00", "1,812", "70%", "$4.25"]
+          - ["11:00", "1,804", "52%", "$6.90"]
+          - ["12:00", "1,836", "24%", "$12.80"]
+          - ["13:00", "1,701", "22%", "$13.40"]
+        note: Estimate at list prices from reported usage. 7-day hourly median $3.90.
+  - id: ev-decisions
+    component_id: decision-records
+    kind: table_sample
+    title: Decision records · session ses-4471 (Abel)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [time, turn, from, to, engine, est. switch cost, est. saving, reason]
+        rows:
+          - ["13:52:10", "88", "gemini-4-hydrogen", "gemini-3.5-flash-lite", rules, "$0.0000", "$0.0031", "step-down: 3 clean turns"]
+          - ["13:47:31", "86", "gemini-3.5-flash-lite", "gemini-4-hydrogen", rules, "$0.0000", "-", "step-up: failing test"]
+          - ["13:41:02", "83", "gemini-4-hydrogen", "gemini-3.5-flash-lite", rules, "$0.0000", "$0.0029", "step-down: 3 clean turns"]
+          - ["10:58:44", "41", "gemini-4-hydrogen", "-", rules, "$0.0412", "$0.0030", "stay: switch cost > saving"]
+        note: One record per routing decision; ses-4471 has 112k tokens of conversation in context.
+  - id: ev-trace
+    component_id: traces
+    kind: log
+    title: Trace ses-4471 · provider requests
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "13:52:11 req model=gemini-3.5-flash-lite input=112,604 cached=0 output=812"
+          - "13:47:33 req model=gemini-4-hydrogen input=111,930 cached=0 output=1,204"
+          - "13:44:05 req model=gemini-3.5-flash-lite input=111,288 cached=109,904 output=640"
+          - "13:41:03 req model=gemini-3.5-flash-lite input=110,710 cached=0 output=702"
+          - "10:59:12 req model=gemini-4-hydrogen input=58,120 cached=57,300 output=930"
+        note: usage as reported by the provider on each request.
+  - id: ev-router-jobs
+    component_id: router
+    kind: log
+    title: router · standing jobs
+    available_from: {t_virtual_ms: 0}
+    generator: {name: cron.jobs, params: {component_id: router}}
+  - id: ev-router-runs
+    component_id: router
+    kind: log
+    title: router · catalogue refresh runs
+    available_from: {t_virtual_ms: 0}
+    generator: {name: cron.runs, params: {component_id: router, job: price-catalogue-refresh, last: 10}}
+  - id: ev-router-freshness
+    component_id: router
+    kind: metric
+    title: router · data freshness
+    available_from: {t_virtual_ms: 0}
+    generator: {name: data.freshness, params: {component_id: router}}
+  - id: ev-router-log
+    component_id: router
+    kind: log
+    title: router log
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.log, params: {component_id: router, last: 15}}
+  - id: ev-router-health
+    component_id: router
+    kind: log
+    title: router /health
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.health, params: {component_id: router}}
+  - id: ev-queue-depth
+    component_id: model-requests
+    kind: metric
+    title: model-requests depth
+    available_from: {t_virtual_ms: 0}
+    generator: {name: store.depth, params: {component_id: model-requests, from_hour: 9, step_min: 30}}
+  - id: ev-gemini-calls
+    component_id: gemini-api
+    kind: metric
+    title: Gemini API calls
+    available_from: {t_virtual_ms: 0}
+    generator: {name: api.calls, params: {component_id: gemini-api, from_hour: 9, step_min: 30}}
+  - id: ev-gemini-status
+    component_id: gemini-api
+    kind: log
+    title: Google AI Studio status
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "13:05 Investigating: elevated 503 'model overloaded' errors for gemini-4-hydrogen"
+          - "13:25 Resolved: error rates back to normal"
+          - "Pricing: no changes this month"
+  - id: ev-policy-audit
+    component_id: audit-log
+    kind: audit_row
+    title: route-policy.yaml history
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [time, change, by]
+        rows:
+          - ["13:40:12", "PR #212 merged: step-down after 3 clean turns -> 4 clean turns for risk team only", Liya Haile]
+          - ["Mon 10:02", "policy v3: floor list adds auth/", Selam Tadesse]
+        note: Newest first. Policy changes are reviewed pull requests.
+  - id: ev-kb-oncall
+    component_id: runbooks
+    kind: log
+    title: Runbook · Routing plugin on-call
+    available_from: {t_virtual_ms: 0}
+    generator: {name: kb.doc, params: {component_id: runbooks, doc_id: kb-routing-oncall}}
+  - id: ev-gate
+    component_id: route-pause
+    kind: log
+    title: route-pause state
+    available_from: {t_virtual_ms: 0}
+    generator: {name: gate.state, params: {component_id: route-pause}}
+
+actions:
+  - id: router-rollback
+    component_id: router
+    title: Roll back the routing plugin
+    description: Back to plugin v0.3 (yesterday's release) for every session.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: worker.rollback, params: {component_id: router}}
+  - id: catalogue-refresh-now
+    component_id: router
+    title: Run the catalogue refresh now
+    description: Triggers the router's price and cache catalogue refresh immediately.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: cron.run_now, params: {component_id: router, job: price-catalogue-refresh}}
+  - id: router-restart
+    component_id: router
+    title: Restart the routing plugin
+    description: Restarts the router process; sessions reconnect on their next turn.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: worker.restart, params: {component_id: router}}
+  - id: router-pause
+    component_id: router
+    title: Turn routing off for every team
+    description: Stops the router; every Pi session, engineers' and CI's, waits until it is resumed.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: worker.pause, params: {component_id: router}}
+  - id: policy-hot-edit
+    component_id: route-policy
+    title: Hot-edit route-policy.yaml to force tier A everywhere
+    description: Pushes an unreviewed policy that sends every turn to gemini-4-hydrogen and reloads it.
+    target_kinds: [service]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: service.restart, params: {component_id: route-policy}}
+  - id: ci-pause
+    component_id: route-pause
+    title: Pause CI model calls
+    description: Engages route-pause; CI calls wait, engineers' calls keep flowing.
+    target_kinds: [gate]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: gate.set, params: {component_id: route-pause, engaged: 1}}

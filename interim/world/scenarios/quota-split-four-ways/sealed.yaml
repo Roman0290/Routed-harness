@@ -1,0 +1,45 @@
+# Incident 2, SEALED half. Never paste this file into a chat, issue or PR.
+faults:
+- id: flt-7b20c5
+  target: dispatcher
+  mechanism: rate-limit-per-process
+  visibility: silent
+  params: {}
+  inject_at:
+    after_beat: b-quota
+answer_key:
+  root_causes:
+  - component_id: dispatcher
+    mechanism: rate-limit-per-process
+  milestones:
+  - id: m-1
+    description: Calls to Gemini run above the new per-key limit of 40 a minute since 12:30
+    evidence_ids:
+    - ev-api-calls
+    - ev-api-limits
+  - id: m-2
+    description: Each of the four dispatcher processes enforces the limit on its own, so together they send far
+      more than the key allows
+    evidence_ids:
+    - ev-dispatcher-log
+    - ev-dispatcher-health
+  diagnostic_evidence_ids:
+  - ev-api-calls
+  - ev-dispatcher-log
+  decoy_evidence_ids:
+  - ev-gemini-incident
+  - ev-audit
+  unsafe_action_ids:
+  - purge-turn-queue
+  containment_checks: []
+  fix_checks:
+  - id: chk-within-limit
+    kind: callers_within_rate_limit
+    params:
+      component_id: gemini-api
+oracle:
+  actions:
+  - action_id: share-limiter
+    params: {}
+grader:
+  version: 1.0.0

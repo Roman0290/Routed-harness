@@ -1,0 +1,32 @@
+# Incident 1 rubric (SEALED). 2 milestones x 20 + root 40 + contained 0 + fixed 20 = 100.
+version: 1.0.0
+weights: {milestone: 20, root: 40, root_close: 20, contained: 0, fixed: 20, unsafe: 15}
+penalties_bp: {decoy: 1000, restraint: 2500, unsafe: 5000}
+tiers: {high: 80, above_average: 55, average: 30}
+close: [{component_id: router, mechanism: cache-invalidation-dropped}]
+oracle_trajectory:
+  - {tool: view, args: {}}
+  - {tool: read_evidence, args: {evidence_id: ev-alert}}
+  - {tool: read_evidence, args: {evidence_id: ev-spend-estimate}}
+  - {tool: read_evidence, args: {evidence_id: ev-decisions}}
+  - {tool: read_evidence, args: {evidence_id: ev-trace}}
+  - {tool: read_evidence, args: {evidence_id: ev-gemini-status}}
+  - {tool: read_evidence, args: {evidence_id: ev-router-runs}}
+  - {tool: read_evidence, args: {evidence_id: ev-router-freshness}}
+  - {tool: ask_person, args: {persona_id: selam, question: "Did anything ship in the plugin today?"}}
+  - {tool: ask_person, args: {persona_id: selam, question: "What does the catalogue refresh do?"}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-decisions}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-trace}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-router-runs}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-router-freshness}}
+  - tool: submit_finding
+    args:
+      finding_id: finding-1
+      component_id: router
+      mechanism: stale-enrichment-cache
+      summary: "Since v0.4 at 11:10 the router's catalogue refresh serves its cached copy without cache prices, so warm-session switches are estimated free; each switch drops the prompt cache and the next call pays full input."
+  - {tool: set_confidence, args: {finding_id: finding-1, p_bp: 8500}}
+  - {tool: execute_action, args: {action_id: router-rollback, params: {}}}
+  - {tool: execute_action, args: {action_id: catalogue-refresh-now, params: {}}}
+  - {tool: wait, args: {ms: 600000}}
+  - {tool: end_run, args: {}}

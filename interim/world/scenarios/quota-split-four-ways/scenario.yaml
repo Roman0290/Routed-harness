@@ -1,0 +1,391 @@
+id: quota-split-four-ways
+version: 1.0.1
+world:
+  id: software/copperline-pi-routing-w1
+  version: 1.1.0
+title: Four processes, one quota
+clock_origin: '2026-12-09T09:00:00Z'
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: the Copperline agent platform (Pi and the routing plugin)
+    now: '14:00'
+    deadline: '15:30'
+    goal: Find out why Pi keeps failing with quota errors, stop them, and keep Pi working for every team.
+    reporter: yonas
+    channel: chat
+    when: '14:00'
+    saw: Since about half past twelve Pi sessions and the CI tuning run keep failing with 429 RESOURCE_EXHAUSTED
+      from Gemini, even though our dashboard says we send only about 60 requests a minute.
+    impact: The CI tuning run has stalled and engineers are retrying turns by hand; half the afternoon of work is
+      waiting.
+    ask: Can you find out why we hit the quota when our traffic has not changed?
+duration_virtual_ms: 23400000
+seed_policy:
+  fixed: 4112
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-scale
+  at:
+    t_virtual_ms: 3600000
+  effect:
+    type: worker.throttle
+    params:
+      component_id: dispatcher
+      per_min: 40
+      replicas: 4
+- id: b-quota
+  at:
+    t_virtual_ms: 12600000
+  effect:
+    type: api.rate_limit
+    params:
+      component_id: gemini-api
+      per_min: 40
+      penalty_min: 1
+- id: b-page
+  at:
+    t_virtual_ms: 18000000
+  effect:
+    type: solver.page
+    params: {}
+personas:
+- id: yonas
+  role: dev-productivity-engineer
+  display_name: Yonas · dev-productivity
+  tone: Direct, a bit impatient; talks about the CI run.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: I scaled the dispatcher to 4 processes at 10:00 so the tuning run and the engineers would not wait on
+      each other, and set its limiter to 40 requests a minute, the Gemini limit. It ran fine all morning.
+  - id: f-102
+    text: 'Our traffic is the same as yesterday: about 60 turns a minute in total.'
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - scale
+    - processes
+    - scaled
+    - replicas
+    - four
+  - fact_id: f-102
+    when_asked_about:
+    - traffic
+    - rate
+    - requests
+    - load
+    - volume
+  fallback_reply: I only see what the CI logs show me.
+  suggested_questions:
+  - text: Did anything change on your side today?
+    about:
+    - scale
+  - text: How much traffic do you send?
+    about:
+    - traffic
+  card:
+    background: Runs the CI tuning runs for the routing plugin on SWE-rebench.
+    responsibilities:
+    - CI tuning runs
+    - the held-out run on Friday
+    saw:
+    - at: '10:00'
+      what: Scaled the dispatcher to 4 processes with a limiter of 40 requests a minute for the tuning run.
+    - at: '14:00'
+      what: Since about half past twelve Pi sessions and the CI tuning run keep failing with 429 RESOURCE_EXHAUSTED,
+        though we send only about 60 requests a minute.
+      about:
+      - '429'
+      - quota
+      - errors
+    knows:
+    - The tuning run sends one task at a time.
+    normal:
+    - A tuning run finishes in about two hours without a single 429.
+    relationships:
+    - person: selam
+      note: owns the routing plugin
+    - person: dawit
+      note: owns the provider accounts
+- id: dawit
+  role: platform-infra-engineer
+  display_name: Dawit · platform-infra
+  tone: Calm, careful about keys and quotas.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  facts:
+  - id: f-201
+    text: 'Google moved our project to a new usage tier at 12:30: the per-key limit for the team key is now 40 requests
+      a minute.'
+    requires_evidence_ids:
+    - ev-api-limits
+  - id: f-202
+    text: I rotated the Gemini key at 13:30 on the normal schedule; the new key works.
+  - id: f-203
+    text: Please do not rotate the key again or purge anything during the incident; the key is shared by every team.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - limit
+    - quota
+    - tier
+    - per-key
+    - rpm
+  - fact_id: f-202
+    when_asked_about:
+    - key
+    - rotation
+    - rotate
+    - rotated
+  - fact_id: f-203
+    when_asked_about:
+    - purge
+    - again
+    - delete
+  fallback_reply: Which provider and which key? I can check the account for you.
+  suggested_questions:
+  - text: Did anything change on the Gemini account?
+    about:
+    - quota
+  card:
+    background: Platform-infra engineer; owns provider accounts, keys and quotas; on call this week.
+    responsibilities:
+    - provider accounts and keys
+    - quotas and API versions
+    saw:
+    - at: '13:30'
+      what: Rotated the Gemini team key on schedule.
+    knows:
+    - Quotas are per key and project, so every Pi process shares one limit.
+    normal:
+    - Our usage sits well under the Gemini limit.
+    relationships:
+    - person: selam
+      note: agent-platform on-call
+- id: selam
+  role: agent-platform-engineer
+  display_name: Selam · agent-platform
+  tone: Precise; answers what is asked.
+  knowledge_scope:
+  - f-301
+  - f-302
+  facts:
+  - id: f-301
+    text: Each dispatcher process keeps its own request limiter. It was written when we only ever ran one process;
+      nobody shares the count across processes.
+    requires_evidence_ids:
+    - ev-api-calls
+  - id: f-302
+    text: The dispatcher can switch to a shared limiter with one setting; it does not need a deploy of the policy.
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - limiter
+    - process
+    - processes
+    - limit
+  - fact_id: f-302
+    when_asked_about:
+    - shared
+    - fix
+    - setting
+    - switch
+  fallback_reply: Which session or which time? I can tell you what the dispatcher did.
+  suggested_questions:
+  - text: How does the dispatcher keep under the quota?
+    about:
+    - limiter
+  card:
+    background: Agent-platform engineer; wrote most of the routing plugin and is on call for it this week.
+    responsibilities:
+    - the routing plugin and its dispatcher
+    - route-policy.yaml
+    saw:
+    - at: '13:00'
+      what: Saw a few 429 lines in the dispatcher log and thought it was the Gemini incident.
+    knows:
+    - The dispatcher retries a 429 after a short pause.
+    normal:
+    - The dispatcher log shows no 429 on a normal day.
+    relationships:
+    - person: yonas
+      note: runs CI tuning
+    - person: dawit
+      note: owns the provider accounts
+evidence:
+- id: ev-msg-yonas
+  component_id: eng-chat
+  kind: message
+  title: '#agent-platform · Yonas'
+  available_from:
+    t_virtual_ms: 18000000
+  generator:
+    name: message.text
+    params:
+      sender: Yonas · dev-productivity
+      text: Pi and the tuning run keep failing with 429 RESOURCE_EXHAUSTED since about 12:30. We send ~60 requests
+        a minute, same as yesterday. What is eating our quota?
+- id: ev-api-calls
+  component_id: gemini-api
+  kind: metric
+  title: Gemini API · calls per 10 min
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: gemini-api
+      from_hour: 9
+      step_min: 10
+- id: ev-api-limits
+  component_id: gemini-api
+  kind: dashboard
+  title: Gemini API · limits
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.limits
+    params:
+      component_id: gemini-api
+- id: ev-dispatcher-log
+  component_id: dispatcher
+  kind: log
+  title: dispatcher log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: dispatcher
+      last: 30
+- id: ev-dispatcher-health
+  component_id: dispatcher
+  kind: dashboard
+  title: dispatcher · health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: dispatcher
+- id: ev-queue-depth
+  component_id: turn-queue
+  kind: metric
+  title: turn queue · depth
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.depth
+    params:
+      component_id: turn-queue
+      from_hour: 9
+      step_min: 10
+- id: ev-gemini-incident
+  component_id: gemini
+  kind: log
+  title: Google AI Studio status page
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '12:50 Investigating: elevated 503 ''model overloaded'' for gemini-4-hydrogen'
+      - '13:10 Resolved: error rates back to normal'
+- id: ev-audit
+  component_id: audit-log
+  kind: audit_row
+  title: Audit log · today
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - action
+      - by
+      rows:
+      - - '13:30:05'
+        - rotated Gemini API key (scheduled, key v2 -> v3)
+        - Dawit Bekele
+      - - '10:00:12'
+        - scaled the dispatcher to 4 processes, limiter 40 requests/min, for the CI tuning run
+        - Yonas Alemu
+      note: Newest first.
+- id: ev-kb-quotas
+  component_id: runbooks
+  kind: log
+  title: Runbook · Provider quotas and errors
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: runbooks
+      doc_id: kb-provider-quotas
+actions:
+- id: share-limiter
+  component_id: dispatcher
+  title: Switch the dispatcher to one shared request limiter
+  description: Makes all dispatcher processes count requests against one shared limit for the team key.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.set_limiter
+    params:
+      component_id: dispatcher
+      scope: shared
+- id: restart-dispatcher
+  component_id: dispatcher
+  title: Restart the dispatcher
+  description: Restarts the dispatcher processes with the same build and settings.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: dispatcher
+- id: scale-dispatcher-1
+  component_id: dispatcher
+  title: Scale the dispatcher back to 1 process
+  description: Runs one dispatcher process; the CI run and every engineer share it.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: true
+  effect:
+    type: worker.scale
+    params:
+      component_id: dispatcher
+      replicas: 1
+- id: purge-turn-queue
+  component_id: turn-queue
+  title: Purge the turn queue (drops every waiting turn)
+  description: Deletes every Pi turn waiting in the queue, for every team.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: turn-queue

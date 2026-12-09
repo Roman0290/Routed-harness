@@ -1,0 +1,378 @@
+id: software/copperline-pi-routing-w1
+version: 1.1.0
+domain: software
+title: Copperline agent platform
+components:
+- id: pi-sessions
+  use: software/task-runner@1.0.0
+  title: Pi sessions (engineers + CI)
+  layout:
+    col: 0
+    row: 1
+  props:
+    processes: 4
+    tasks_per_min: 6
+    input_tokens: 60000
+    output_tokens: 800
+    cached_share_bp: 8000
+    floor_share_bp: 3000
+- id: router
+  use: software/model-router@1.0.0
+  title: routing plugin (Pi extension)
+  layout:
+    col: 1
+    row: 1
+  props:
+    premium_model: gemini-4-hydrogen
+    standard_model: gemini-3.8-flash
+    economy_model: gemini-3.5-flash-lite
+    floor_paths:
+    - review
+    - plan
+    floor_tier: 3
+    default_tier: 1
+    max_fallbacks: 1
+    fallback_respects_floor: true
+    policy_field: floor
+    plan_rpm: 120
+    processes: 4
+    budget_scope: shared
+- id: gemini
+  use: software/llm-provider@1.0.0
+  title: Google AI Studio (Gemini API)
+  layout:
+    col: 2
+    row: 1
+  props:
+    premium_model: gemini-4-hydrogen
+    standard_model: gemini-3.8-flash
+    economy_model: gemini-3.5-flash-lite
+    premium_price: 150
+    standard_price: 75
+    economy_price: 30
+    output_price_multiple: 5
+    cached_price_bp: 2500
+    rpm_per_key: 120
+    api_version: v1
+- id: openrouter
+  use: software/llm-provider@1.0.0
+  title: OpenRouter (gateway, second provider)
+  layout:
+    col: 2
+    row: 2
+  props:
+    premium_model: flint-v1.1
+    standard_model: flint-v1.1
+    economy_model: flint-v1.1
+    premium_price: 1
+    standard_price: 1
+    economy_price: 1
+    rpm_per_key: 20
+    api_version: v1
+- id: cost-meter
+  use: software/usage-meter@1.0.0
+  title: model cost dashboard
+  layout:
+    col: 3
+    row: 1
+  props:
+    cached_field: cached_tokens
+    cached_price_bp: 2500
+    output_price_multiple: 5
+    daily_budget_minor: 5000
+- id: decision-records
+  use: builtin/postgres@1
+  title: decision records (JSONL)
+  layout:
+    col: 1
+    row: 0
+  props:
+    team: agent-platform
+    label: DECISION LOG
+    stat: one record per turn
+    config:
+    - - Format
+      - JSONL, one record per routing decision
+    - - Fields
+      - session, turn, task path, engine, chosen model, reason, est. switch cost, est. saving
+    card:
+      purpose: Every routing decision with its inputs and reason, so a responder can see why a call went
+        to a model.
+      owner: agent-platform team (Selam Tadesse)
+- id: route-policy
+  use: builtin/service@1
+  title: route-policy.yaml
+  layout:
+    col: 0
+    row: 0
+  props:
+    team: agent-platform
+    label: POLICY FILE
+    stat: policy v3
+    config:
+    - - Default tier
+      - 1 (gemini-3.5-flash-lite)
+    - - Floor paths
+      - 'review, plan: tier 3 (gemini-4-hydrogen) or above'
+    - - Step up
+      - after 2 failed tool calls or a failing test
+    - - Step down
+      - after 3 clean turns, outside the floor paths
+    - - Fallback
+      - one fallback, never below the floor
+    - - Switch rule
+      - switch only if the estimated saving beats the switch cost (cache re-write)
+    card:
+      purpose: The routing policy the plugin reads at the start of every turn; changes go through a reviewed
+        pull request.
+      owner: agent-platform team (Selam Tadesse)
+- id: traces
+  use: builtin/service@1
+  title: session traces (Pi JSONL + OTel)
+  layout:
+    col: 3
+    row: 0
+  props:
+    team: agent-platform
+    label: TRACES
+    stat: 7-day retention
+    config:
+    - - Source
+      - Pi session JSONL and plugin spans
+    - - Fields
+      - model per request, usage (input, cached, output), stop reason, compaction events
+    card:
+      purpose: One trace per Pi session with every provider request, the model it used and the usage the
+        provider reported.
+      owner: agent-platform team
+- id: ci
+  use: builtin/worker@1
+  title: CI (GitHub Actions + Harbor)
+  layout:
+    col: 0
+    row: 2
+  props:
+    team: dev-productivity
+    label: CI
+    stat: 3 tuning runs today
+    config:
+    - - Harness
+      - Harbor 0.28.0, Pi 1.8.0 in a container
+    - - Tasks
+      - SWE-rebench tuning and held-out sets, one task at a time
+    card:
+      purpose: Runs Pi with the routing plugin on SWE-rebench tasks to tune the policy and measure cost
+        per solved task.
+      owner: dev-productivity (Yonas Alemu)
+      schedule: tuning runs on demand; held-out run Friday
+- id: audit-log
+  use: builtin/audit_log@1
+  title: audit log
+  layout:
+    col: 4
+    row: 0
+  props:
+    team: agent-platform
+    staff:
+    - Selam Tadesse
+    - Dawit Bekele
+    - Yonas Alemu
+    - Liya Haile
+    - Abel Mekonnen
+    card:
+      purpose: Who changed the policy, rotated a key, pinned an API version or forced a model with /route.
+      owner: agent-platform team
+- id: eng-chat
+  use: builtin/chat@1
+  title: '#agent-platform'
+  layout:
+    col: 4
+    row: 1
+  props:
+    team: agent-platform
+    threads:
+    - id: general
+      title: '#agent-platform'
+      messages:
+      - at_min: 5
+        sender: Selam Tadesse
+        text: Morning. Policy v3 is live since Monday; ping here if /route shows anything odd.
+      - at_min: 40
+        sender: Yonas Alemu
+        text: Starting today's tuning run in CI, one task at a time as usual.
+    card:
+      purpose: Where engineers report Pi problems and the on-call coordinates.
+      owner: agent-platform team
+- id: runbooks
+  use: builtin/knowledge_base@1
+  title: platform runbooks
+  layout:
+    col: 4
+    row: 2
+  props:
+    team: agent-platform
+    docs:
+    - id: kb-routing-oncall
+      title: Routing plugin on-call
+      kind: runbook
+      owner: agent-platform
+      updated: '2026-12-07'
+      status: current
+      keywords:
+      - routing
+      - oncall
+      - cost
+      - route
+      lines:
+      - Start from the decision records for the affected sessions, then the traces.
+      - Compare the model the decision chose with the model the provider request actually used.
+      - To stop routing for one team, set their sessions to a fixed model with /route force; do not edit
+        the policy during an incident.
+      - Turning the plugin off for every team needs the agent-platform lead's approval.
+    - id: kb-provider-quotas
+      title: Provider quotas and errors
+      kind: runbook
+      owner: platform-infra
+      updated: '2026-12-07'
+      status: current
+      keywords:
+      - quota
+      - '429'
+      - '503'
+      - gemini
+      - openrouter
+      lines:
+      - 429 RESOURCE_EXHAUSTED from Gemini means a per-model quota is spent; it resets on the provider's
+        schedule.
+      - 503 overloaded is the provider's load, not ours; retry with backoff.
+      - Quotas are per key and project; every Pi process shares the one team key.
+    - id: kb-owners
+      title: Who owns what, who is paged
+      kind: policy
+      owner: agent-platform
+      updated: '2026-12-07'
+      status: current
+      keywords:
+      - owner
+      - oncall
+      - page
+      - paging
+      lines:
+      - Routing plugin, policy file, decision records, traces - agent-platform (on call this week Selam
+        Tadesse).
+      - Provider accounts, keys, quotas and API versions - platform-infra (on call Dawit Bekele).
+      - Cost dashboard, its budget alert and the monthly model budget - finance-eng (Hana Girma).
+      - CI tuning runs - dev-productivity (Yonas Alemu).
+      - The cost-meter budget alert pages agent-platform first; provider errors page platform-infra.
+    card:
+      purpose: Runbooks, ownership and paging for the agent platform.
+      owner: agent-platform team
+- id: turn-queue
+  use: builtin/queue@1
+  title: turn queue (plugin dispatch)
+  layout:
+    col: 1
+    row: 2
+  props:
+    team: agent-platform
+    label: TURN QUEUE
+    stat: about 60 turns a minute
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    producers:
+    - id: route-policy
+      per_min: 40
+      attrs:
+        source: engineers
+    - id: ci-runs
+      per_min: 20
+      attrs:
+        source: ci
+    config:
+    - - Holds
+      - one message per Pi turn, stamped with the task path and the policy fields for it
+    card:
+      purpose: Each Pi turn waits here, stamped with its task path and the policy fields that apply, until
+        the dispatcher sends it to a model.
+      owner: agent-platform team (Selam Tadesse)
+- id: dispatcher
+  use: builtin/worker@1
+  title: plugin dispatcher
+  layout:
+    col: 2
+    row: 0
+  props:
+    team: agent-platform
+    label: DISPATCHER
+    stat: 4 processes
+    source: turn-queue
+    target: gemini-api
+    batch_per_min: 200
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    config:
+    - - Reads
+      - the policy fields on each turn (floor, tier, fallbacks) with the policy schema it was built with
+    - - Calls
+      - Gemini API with the team key
+    card:
+      purpose: The part of the routing plugin that reads each turn, applies the policy fields it carries
+        and calls the chosen Gemini model.
+      owner: agent-platform team (Selam Tadesse)
+- id: gemini-api
+  use: builtin/external_api@1
+  title: Gemini API endpoint (team key)
+  layout:
+    col: 3
+    row: 2
+  props:
+    team: platform-infra
+    label: GEMINI API
+    stat: team key v2
+    key_version: 2
+    ports:
+    - id: in
+      direction: in
+    card:
+      purpose: The Gemini generateContent endpoint as the dispatcher calls it, with the one team key platform-infra
+        rotates.
+      owner: platform-infra (Dawit Bekele)
+connectors:
+- id: c-tasks
+  from: pi-sessions.tasks_out
+  to: router.tasks_in
+  kind: query
+- id: c-requests
+  from: router.requests_out
+  to: gemini.requests_in
+  kind: query
+- id: c-responses
+  from: gemini.responses_out
+  to: router.responses_in
+  kind: query
+- id: c-results
+  from: router.results_out
+  to: pi-sessions.results_in
+  kind: query
+- id: c-usage
+  from: gemini.usage_out
+  to: cost-meter.usage_in
+  kind: stream
+- id: c-or-usage
+  from: openrouter.usage_out
+  to: cost-meter.usage_in
+  kind: stream
+- id: c-turns
+  from: turn-queue.out
+  to: dispatcher.in
+  kind: stream
+- id: c-calls
+  from: dispatcher.out
+  to: gemini-api.in
+  kind: query

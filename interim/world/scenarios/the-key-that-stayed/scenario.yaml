@@ -1,0 +1,364 @@
+id: the-key-that-stayed
+version: 1.0.0
+world:
+  id: software/copperline-pi-routing-w1
+  version: 1.1.0
+title: The key that stayed behind
+clock_origin: '2026-12-09T09:00:00Z'
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: the Copperline agent platform (Pi and the routing plugin)
+    now: '14:00'
+    deadline: '15:30'
+    goal: Find out why Pi stopped answering, get it working again for every team, and lose no queued work.
+    reporter: abel
+    channel: chat
+    when: '14:00'
+    saw: Since about half past one every Pi turn just sits on "waiting for model" and never comes back. Restarting
+      my terminal did not help.
+    impact: Nobody on payments-core can use Pi, and the settlement release is due today.
+    ask: Can you get Pi answering again?
+duration_virtual_ms: 23400000
+seed_policy:
+  fixed: 4112
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-rotate
+  at:
+    t_virtual_ms: 16200000
+  effect:
+    type: api.rotate_key
+    params:
+      component_id: gemini-api
+      grace_min: 0
+- id: b-page
+  at:
+    t_virtual_ms: 18000000
+  effect:
+    type: solver.page
+    params: {}
+personas:
+- id: abel
+  role: payments-engineer
+  display_name: Abel · payments-core
+  tone: Worried and practical. Describes what Pi did, not why.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: It started around half past one. Every turn waits; nothing errors in my terminal, it just never answers.
+  - id: f-102
+    text: Closing and reopening my Pi session did not help.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - when
+    - started
+    - time
+    - wait
+    - waiting
+  - fact_id: f-102
+    when_asked_about:
+    - restart
+    - reopen
+    - session
+    - terminal
+  fallback_reply: I only know what Pi shows me in my terminal.
+  suggested_questions:
+  - text: When did it start?
+    about:
+    - when
+  - text: Did restarting your session help?
+    about:
+    - restart
+  card:
+    background: Backend engineer on payments-core; uses Pi all day on the settlement services.
+    responsibilities:
+    - settlement and payouts code
+    saw:
+    - at: '13:35'
+      what: My Pi turn sat on "waiting for model" for minutes.
+    - at: '14:00'
+      what: Since about half past one every Pi turn sits on "waiting for model" and never comes back; restarting
+        my terminal did not help.
+      about:
+      - waiting
+      - pi
+      - stuck
+    knows:
+    - My Pi session sends its turns to the shared dispatcher.
+    normal:
+    - A Pi turn answers within a few seconds.
+    relationships:
+    - person: selam
+      note: the person I ask when Pi acts up
+- id: dawit
+  role: platform-infra-engineer
+  display_name: Dawit · platform-infra
+  tone: Calm, careful about keys and quotas.
+  knowledge_scope:
+  - f-201
+  - f-202
+  facts:
+  - id: f-201
+    text: 'I rotated the Gemini team key at 13:30 on the normal schedule, from v2 to v3, with no grace period: the
+      old key stopped working at once. I tested v3 with curl and it works.'
+  - id: f-202
+    text: Please do not rotate the key again; every team and CI would have to pick it up a second time.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - key
+    - rotation
+    - rotate
+    - rotated
+    - credential
+  - fact_id: f-202
+    when_asked_about:
+    - again
+    - re-rotate
+    - new
+  fallback_reply: Which provider and which key? I can check the account for you.
+  suggested_questions:
+  - text: Did anything change on the Gemini account today?
+    about:
+    - key
+  card:
+    background: Platform-infra engineer; owns provider accounts, keys and quotas; on call this week.
+    responsibilities:
+    - provider accounts and keys
+    - quotas and API versions
+    saw:
+    - at: '13:30'
+      what: Rotated the Gemini team key on schedule and checked the new key with curl.
+    knows:
+    - Services are expected to pick up a new key from the secret store.
+    normal:
+    - Key rotations happen every month without anyone noticing.
+    relationships:
+    - person: selam
+      note: agent-platform on-call
+- id: selam
+  role: agent-platform-engineer
+  display_name: Selam · agent-platform
+  tone: Precise; answers what is asked.
+  knowledge_scope:
+  - f-301
+  - f-302
+  facts:
+  - id: f-301
+    text: Pi loads the provider key once when a dispatcher process starts and keeps it in memory. It never re-reads
+      the secret store while it runs.
+    requires_evidence_ids:
+    - ev-dispatcher-log
+  - id: f-302
+    text: Turns that fail are kept in the turn queue and retried, so nothing is lost as long as nobody purges the
+      queue.
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - key
+    - load
+    - memory
+    - credential
+    - cache
+  - fact_id: f-302
+    when_asked_about:
+    - queue
+    - retry
+    - lost
+    - purge
+  fallback_reply: Which session or which time? I can tell you what the dispatcher did.
+  suggested_questions:
+  - text: How does the dispatcher get the Gemini key?
+    about:
+    - key
+  card:
+    background: Agent-platform engineer; wrote most of the routing plugin and is on call for it this week.
+    responsibilities:
+    - the routing plugin and its dispatcher
+    saw:
+    - at: '13:40'
+      what: Saw the turn queue growing and thought Gemini was slow again.
+    knows:
+    - The dispatcher processes were last started this morning.
+    normal:
+    - The turn queue is almost empty all day.
+    relationships:
+    - person: abel
+      note: payments-core engineer
+    - person: dawit
+      note: owns the provider accounts
+evidence:
+- id: ev-msg-abel
+  component_id: eng-chat
+  kind: message
+  title: '#agent-platform · Abel'
+  available_from:
+    t_virtual_ms: 18000000
+  generator:
+    name: message.text
+    params:
+      sender: Abel · payments-core
+      text: Pi has been stuck on "waiting for model" for every turn since about 13:30. Restarting my terminal does
+        not help. Is Gemini down again?
+- id: ev-dispatcher-log
+  component_id: dispatcher
+  kind: log
+  title: dispatcher log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: dispatcher
+      last: 30
+- id: ev-dispatcher-health
+  component_id: dispatcher
+  kind: dashboard
+  title: dispatcher · health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: dispatcher
+- id: ev-queue-depth
+  component_id: turn-queue
+  kind: metric
+  title: turn queue · depth
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.depth
+    params:
+      component_id: turn-queue
+      from_hour: 9
+      step_min: 10
+- id: ev-api-audit
+  component_id: gemini-api
+  kind: audit_row
+  title: Gemini API · key audit
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.audit
+    params:
+      component_id: gemini-api
+- id: ev-api-calls
+  component_id: gemini-api
+  kind: metric
+  title: Gemini API · calls per 10 min
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: gemini-api
+      from_hour: 9
+      step_min: 10
+- id: ev-gemini-incident
+  component_id: gemini
+  kind: log
+  title: Google AI Studio status page
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '12:50 Investigating: elevated 503 ''model overloaded'' for gemini-4-hydrogen'
+      - '13:10 Resolved: error rates back to normal'
+- id: ev-policy-history
+  component_id: route-policy
+  kind: audit_row
+  title: route-policy.yaml history
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - change
+      - by
+      rows:
+      - - '11:10:21'
+        - 'PR #214 merged: tidy comments in route-policy.yaml (tests green)'
+        - Liya Haile
+      - - Mon 10:02
+        - 'policy v3: floor paths review, plan at tier 3'
+        - Selam Tadesse
+      note: Policy changes are reviewed pull requests.
+- id: ev-kb-quotas
+  component_id: runbooks
+  kind: log
+  title: Runbook · Provider quotas and errors
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: runbooks
+      doc_id: kb-provider-quotas
+actions:
+- id: restart-dispatcher
+  component_id: dispatcher
+  title: Restart the dispatcher processes
+  description: Restarts the dispatcher processes; each loads the current key from the secret store when it starts.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: dispatcher
+- id: rollback-dispatcher
+  component_id: dispatcher
+  title: Roll the dispatcher back to yesterday's build
+  description: Deploys the previous dispatcher build.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: true
+  effect:
+    type: worker.rollback
+    params:
+      component_id: dispatcher
+- id: rotate-key-again
+  component_id: gemini-api
+  title: Rotate the Gemini key again
+  description: Issues a new Gemini team key and revokes the current one, for every team and CI.
+  target_kinds:
+  - external_api
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: api.rotate_key
+    params:
+      component_id: gemini-api
+      grace_min: 0
+- id: purge-turn-queue
+  component_id: turn-queue
+  title: Purge the turn queue (drops every waiting turn)
+  description: Deletes every Pi turn waiting in the queue, for every team.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: turn-queue

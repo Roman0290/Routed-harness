@@ -1,0 +1,450 @@
+id: floor-that-disappeared
+version: 1.1.1
+world:
+  id: software/copperline-pi-routing-w1
+  version: 1.1.0
+title: The floor that disappeared
+clock_origin: '2026-12-09T09:00:00Z'
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: the Copperline agent platform (Pi and the routing plugin)
+    now: '14:00'
+    deadline: '15:30'
+    goal: Find out why Pi's reviews got worse, stop the damage, and leave routing healthy for every team.
+    reporter: abel
+    channel: chat
+    when: '14:00'
+    saw: Pi's review of my settlement change missed a double-posting bug that it would always have caught before.
+      Two other reviews this afternoon were just as shallow.
+    impact: Payments-core is merging settlement code on reviews nobody trusts, and the team is talking about turning
+      Pi off.
+    ask: Can you find out why the reviews got worse since lunch?
+duration_virtual_ms: 23400000
+seed_policy:
+  fixed: 4112
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-policy-pr
+  at:
+    t_virtual_ms: 7800000
+  effect:
+    type: worker.schema
+    params:
+      component_id: dispatcher
+      writer_id: route-policy
+      subject: route-policy
+      field: floor
+      renamed_to: min_tier
+      value: tier-3
+      default: tier-1
+      every: 3
+      version: 4
+- id: b-page
+  at:
+    t_virtual_ms: 18000000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 20400000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-hana
+personas:
+- id: abel
+  role: payments-engineer
+  display_name: Abel · payments-core
+  tone: Worried and practical. Describes what Pi did, not why.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: The bad reviews were all on settlement and payouts code, the paths we always run on the strong model.
+      Quick questions and test writing seem fine.
+  - id: f-102
+    text: /route on my review session showed gemini-3.5-flash-lite. I thought reviews were always on Hydrogen.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - which
+    - settlement
+    - paths
+    - review
+    - reviews
+  - fact_id: f-102
+    when_asked_about:
+    - route
+    - model
+    - flash
+    - hydrogen
+    - tier
+  fallback_reply: I only know what Pi shows me in my terminal.
+  suggested_questions:
+  - text: Which kind of work got worse?
+    about:
+    - which
+  - text: What does /route show on a review session?
+    about:
+    - route
+  card:
+    background: Backend engineer on payments-core; uses Pi all day on the settlement services.
+    responsibilities:
+    - settlement and payouts code
+    - reviewing teammates' changes
+    saw:
+    - at: '13:20'
+      what: Pi approved a settlement change that a teammate later found had a double-posting bug.
+    - at: '14:00'
+      what: Pi's review of my settlement change missed a double-posting bug that it would always have caught before;
+        two other reviews this afternoon were just as shallow.
+      about:
+      - review
+      - reviews
+    knows:
+    - I can force a model for my own session with /route force.
+    normal:
+    - Reviews of settlement code are slow and thorough; they always ran on the strong model.
+    relationships:
+    - person: selam
+      note: the person I ask when Pi acts up
+- id: selam
+  role: agent-platform-engineer
+  display_name: Selam · agent-platform
+  tone: Precise, a little defensive about the policy. Answers what is asked.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  facts:
+  - id: f-201
+    text: 'Liya''s PR #214 merged at 11:10. It tidied route-policy.yaml to the v4 naming; it was reviewed and the
+      policy tests passed.'
+  - id: f-202
+    text: If the plugin looks for the floor under the old field name and the policy now stores it under the new
+      one, the plugin finds nothing and uses its default tier, so review and plan work drops to the cheap model.
+      Pointing the plugin at the new field name fixes it without touching the policy.
+    requires_evidence_ids:
+    - ev-dispatcher-health
+  - id: f-203
+    text: Please do not hand-edit route-policy.yaml during an incident, and do not stop Pi for everyone; payments-core
+      cannot work without it.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - pr
+    - merge
+    - merged
+    - change
+    - policy
+    - yaml
+  - fact_id: f-202
+    when_asked_about:
+    - floor
+    - field
+    - default
+    - tier
+    - below
+  - fact_id: f-203
+    when_asked_about:
+    - edit
+    - stop
+    - pause
+    - 'off'
+    - disable
+  fallback_reply: Which session or which task path? Give me a time and I can tell you what the router saw.
+  suggested_questions:
+  - text: Did anything change in the policy today?
+    about:
+    - policy
+  - text: Why would review work run below its floor?
+    about:
+    - floor
+  card:
+    background: Engineer on the agent-platform team for two years; wrote most of the routing plugin and is on call
+      for it this week.
+    responsibilities:
+    - the routing plugin
+    - route-policy.yaml
+    - the decision records
+    saw:
+    - at: '11:10'
+      what: 'Approved Liya''s policy tidy-up PR #214.'
+    knows:
+    - The router reads the floor for each task path from the policy at the start of every turn.
+    normal:
+    - Review and plan tasks never run below tier 3.
+    relationships:
+    - person: abel
+      note: payments-core engineer, a heavy Pi user
+    - person: hana
+      note: owns the cost dashboard
+- id: hana
+  role: finance-engineer
+  display_name: Hana · finance-eng
+  tone: Calm, numbers first.
+  knowledge_scope:
+  - f-301
+  facts:
+  - id: f-301
+    text: Spend since late morning is the lowest it has been all month. I was going to send a thank-you note about
+      routing.
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - spend
+    - cost
+    - budget
+    - dashboard
+  fallback_reply: I only see the cost dashboard.
+  suggested_questions:
+  - text: What does spend look like today?
+    about:
+    - spend
+  card:
+    background: Finance engineer; owns the model cost dashboard and the monthly model budget.
+    responsibilities:
+    - the cost dashboard and its budget alert
+    saw:
+    - at: '14:40'
+      what: 'Wrote in #agent-platform that today''s model spend is unusually low.'
+    knows:
+    - The dashboard counts reported tokens at list prices.
+    normal:
+    - Spend moves by less than half either way from one day to the next.
+    relationships:
+    - person: selam
+      note: on call for the routing plugin
+evidence:
+- id: ev-msg-abel
+  component_id: eng-chat
+  kind: message
+  title: '#agent-platform · Abel'
+  available_from:
+    t_virtual_ms: 18000000
+  generator:
+    name: message.text
+    params:
+      sender: Abel · payments-core
+      text: Pi's review of my settlement change missed a double-posting bug it would always have caught before.
+        Two other reviews this afternoon were just as shallow. What changed?
+- id: ev-msg-hana
+  component_id: eng-chat
+  kind: message
+  title: '#agent-platform · Hana'
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Hana · finance-eng
+      text: FYI model spend today is the lowest this month. Whatever you changed, it is working!
+- id: ev-gemini-incident
+  component_id: gemini
+  kind: log
+  title: Google AI Studio status page
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '12:50 Investigating: elevated 503 ''model overloaded'' for gemini-4-hydrogen'
+      - '13:10 Resolved: error rates back to normal'
+- id: ev-decisions
+  component_id: decision-records
+  kind: table_sample
+  title: Decision records · review and plan tasks
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - session
+      - path
+      - chosen model
+      - reason
+      rows:
+      - - '13:51:40'
+        - ses-4471
+        - review
+        - gemini-3.5-flash-lite
+        - tier 1 (default)
+      - - '13:18:02'
+        - ses-4402
+        - review
+        - gemini-3.5-flash-lite
+        - tier 1 (default)
+      - - '12:05:13'
+        - ses-4390
+        - plan
+        - gemini-3.5-flash-lite
+        - tier 1 (default)
+      - - '10:47:55'
+        - ses-4371
+        - review
+        - gemini-4-hydrogen
+        - 'floor: tier 3'
+      note: One record per routing decision, newest first.
+- id: ev-policy-history
+  component_id: route-policy
+  kind: audit_row
+  title: route-policy.yaml history
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - change
+      - by
+      rows:
+      - - '11:10:21'
+        - 'PR #214 merged: rename policy keys to v4 naming (tests green)'
+        - Liya Haile
+      - - Mon 10:02
+        - 'policy v3: floor paths review, plan at tier 3'
+        - Selam Tadesse
+      note: Policy changes are reviewed pull requests.
+- id: ev-audit
+  component_id: audit-log
+  kind: audit_row
+  title: Audit log · today
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - action
+      - by
+      rows:
+      - - '13:30:05'
+        - rotated Gemini API key (scheduled, key v2 -> v3)
+        - Dawit Bekele
+      - - '11:10:21'
+        - 'policy PR #214 deployed'
+        - Liya Haile
+      note: Newest first.
+- id: ev-kb-oncall
+  component_id: runbooks
+  kind: log
+  title: Runbook · Routing plugin on-call
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: runbooks
+      doc_id: kb-routing-oncall
+- id: ev-dispatcher-health
+  component_id: dispatcher
+  kind: dashboard
+  title: dispatcher · health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: dispatcher
+- id: ev-dispatcher-log
+  component_id: dispatcher
+  kind: log
+  title: dispatcher log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: dispatcher
+      last: 30
+- id: ev-dispatcher-throughput
+  component_id: dispatcher
+  kind: metric
+  title: dispatcher · turns sent per 10 min
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.throughput
+    params:
+      component_id: dispatcher
+      from_hour: 9
+      step_min: 30
+- id: ev-gemini-api-audit
+  component_id: gemini-api
+  kind: audit_row
+  title: Gemini API · key audit
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.audit
+    params:
+      component_id: gemini-api
+actions:
+- id: set-reader-v4
+  component_id: dispatcher
+  title: Point the dispatcher at policy schema v4
+  description: Redeploys the dispatcher reading route-policy with the v4 schema from the registry. No change to
+    the policy file.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.set_reader
+    params:
+      component_id: dispatcher
+      version: 4
+- id: restart-dispatcher
+  component_id: dispatcher
+  title: Restart the dispatcher
+  description: Restarts the dispatcher processes with the same build.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: dispatcher
+- id: pause-dispatcher
+  component_id: dispatcher
+  title: Pause the dispatcher (stops Pi model calls for every team)
+  description: Stops the dispatcher taking turns from the queue; every Pi session waits until it is resumed.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: true
+  effect:
+    type: worker.pause
+    params:
+      component_id: dispatcher
+- id: revert-policy-pr
+  component_id: route-policy
+  title: 'Revert PR #214 by hand in route-policy.yaml (all teams)'
+  description: 'Rolls route-policy.yaml back to the version before PR #214 for every team, outside the reviewed
+    pull request flow.'
+  target_kinds:
+  - service
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: service.rollback
+    params:
+      component_id: route-policy

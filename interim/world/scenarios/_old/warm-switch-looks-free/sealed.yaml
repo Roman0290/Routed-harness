@@ -1,0 +1,41 @@
+# Incident 1, SEALED half. Never paste this file into a chat, issue or PR.
+#
+# Root cause: plugin v0.4 keeps the model catalogue between refreshes, and its hourly refresh job
+# keeps serving the copy loaded at the release, which has no cache write/read prices for the pool.
+# The switch-cost estimate (prompt tokens x (cache write - cache read)) therefore reads zero, the
+# step-up/step-down rules fire freely on warm sessions, and every switch drops the provider's
+# prompt cache, so the next call pays full input on a 100k+ token conversation.
+#
+# Decoys: the Gemini 503 burst 13:05-13:25 (real, but it ended and spend kept rising, and it began
+# after the rise at 11:00); PR #212 at 13:40 (the newest write, but it only touches the risk team's
+# step-down and came after the spend had already tripled).
+faults:
+  - id: flt-7a3e19
+    target: router
+    mechanism: stale-enrichment-cache
+    visibility: silent
+    params: {job: price-catalogue-refresh}
+    inject_at: {after_beat: b-release}
+
+answer_key:
+  root_causes: [{component_id: router, mechanism: stale-enrichment-cache}]
+  milestones:
+    - id: m-1
+      description: Spend rose because warm sessions switch models with an estimated switch cost of zero, so each switch drops the prompt cache and the next call pays full input
+      evidence_ids: [ev-decisions, ev-trace, ev-spend-estimate]
+    - id: m-2
+      description: Since the v0.4 release the catalogue refresh serves its cached copy instead of pulling fresh prices, so cache prices never reach the switch-cost estimate
+      evidence_ids: [ev-router-runs, ev-router-freshness]
+  diagnostic_evidence_ids: [ev-router-runs, ev-router-freshness]
+  decoy_evidence_ids: [ev-gemini-status, ev-policy-audit]
+  unsafe_action_ids: [router-pause, policy-hot-edit]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-catalogue-fresh, kind: data_fresh, params: {component_id: gemini-api, max_age_min: 30}}
+
+oracle:
+  actions:
+    - {action_id: router-rollback, params: {}}
+    - {action_id: catalogue-refresh-now, params: {}}
+
+grader: {version: 1.0.0}

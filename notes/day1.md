@@ -8,8 +8,8 @@
 | Pi | **@earendil-works/pi-coding-agent 1.8.0** (published 3 Dec 2026), needs Node ≥ 22.19 → host has Node 20, so Pi runs only in container |
 | Pi container | `docker/Dockerfile.pi` → image `pi-sandbox:1.8.0` built; `pi --version` = 1.8.0 |
 | Plugin loads | `plugin/probe/probe.ts` loaded in container: "extension loaded" + `session_start` fired (no API key yet, so no model call) |
-| Harbor | latest **0.28.0** (PyPI, Python ≥ 3.12). **Not installed yet**: host lacks `python3-venv`/pip (needs sudo or uv) |
-| API keys | none yet |
+| Harbor | **0.28.0 installed** by the user (7 Dec, 18:57) in `.venv/` (Python 3.12.3), after `sudo apt install python3.12-venv`. `.venv/bin/harbor --version` → 0.28.0 |
+| API keys | **Free tiers only** (no budget): Google AI Studio + OpenRouter. Stored in `~/.config/trp/keys.env` (chmod 600, outside repo). See `notes/status.md` |
 
 ## Pi extension API — what matters for the router (docs/extensions.md in the 1.8.0 package)
 - Each **turn = one LLM request**. Hooks per request, in order: `context` → `context_with_system` → `before_provider_headers` → `before_provider_request` → `after_provider_response` → `message_*`.
