@@ -168,3 +168,16 @@ Same task and policy as config D #9, plus the 3 fixes. **Reward 1.0** (config D:
   honest claim is "the switch no longer kills the run, and the strong model verified the fix".
 - Cost (list-price estimate): $0.359; same tokens pinned to Hydrogen ~ $1.24. Paid: $0.
 - One task, one run: not a statistic.
+
+### Step 3 done: freeze, held-out script, document drafts (11 Dec, ~21:00 UTC)
+
+- **Freeze:** `runs/freeze.json` (20:54 UTC): sha256 of 13 files (plugin .ts/.yaml, routed_pi.py,
+  run_heldout.sh, check_policy.ts, HELDOUT.md). `scripts/freeze.py --check` passes; tested that a changed
+  byte breaks it. A git tag can be added by the user after committing.
+- **Held-out runner:** `scripts/run_heldout.sh <D2|B>`. Refuses if the freeze is broken or policy.yaml
+  is invalid (`scripts/check_policy.ts`, the plugin's own loader; tested on a renamed key). Never reruns
+  a held-out task that already ran. Log: runs/heldout-<C>.log.
+- **Images:** the 5 held-out task images are downloading tonight (no quota); log runs/heldout-pull.log.
+- **Docs drafted:** README, POLICY, DESIGN, KNOWN_GAPS, REPLAY, FAILURES (Brier 0.078, provisional),
+  RESULTS (tuning final; held-out method written before the runs), CLAIMS, MEMO (skeleton).
+- **Results tables:** `scripts/summarize.py` (from result.json + traces + pi.txt only).
