@@ -1,0 +1,22 @@
+  1/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:27 0:00:00
+adhoc • pi • gemini-3.5-flash-lite
+┏━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃
+┡━━━━━━━━╇━━━━━━━━━━━━┩
+│      0 │          1 │
+└────────┴────────────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception              ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ NetworkConnectionError │     1 │
+└────────────────────────┴───────┘
+
+Job Info
+Total runtime: 7m 3s
+Results written to runs/harbor-jobs/run2-flashlite-sqlmeta583/result.json
+Inspect results by running `harbor view runs/harbor-jobs`
+Share results by running `harbor upload 
+runs/harbor-jobs/run2-flashlite-sqlmeta583`
+
+exit 0

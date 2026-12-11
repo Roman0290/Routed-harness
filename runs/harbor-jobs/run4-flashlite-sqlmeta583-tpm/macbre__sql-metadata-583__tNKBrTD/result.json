@@ -1,0 +1,146 @@
+{
+    "schema_version": 1,
+    "id": "8b00df7c-1faa-40f5-a9c7-98ea719fca14",
+    "task_name": "swe-rebench/macbre__sql-metadata-583",
+    "trial_name": "macbre__sql-metadata-583__tNKBrTD",
+    "trial_uri": "file:///home/romina/Desktop/tenacias/week-1/runs/harbor-jobs/run4-flashlite-sqlmeta583-tpm/macbre__sql-metadata-583__tNKBrTD",
+    "task_id": {
+        "path": "/home/romina/Desktop/tenacias/harbor-datasets/swe-rebench-leaderboard/swe-rebench-leaderboard/macbre__sql-metadata-583"
+    },
+    "source": null,
+    "task_checksum": "353d19913a3ce8931664bcd2d347e40dd5ff2850d7ec246a6ecbf7f5e9764745",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/home/romina/Desktop/tenacias/harbor-datasets/swe-rebench-leaderboard/swe-rebench-leaderboard/macbre__sql-metadata-583",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "macbre__sql-metadata-583__tNKBrTD",
+        "trials_dir": "runs/harbor-jobs/run4-flashlite-sqlmeta583-tpm",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "gemini/gemini-3.5-flash-lite",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "max_turns": 80,
+                "skip_install": true
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": 4096,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": [
+                {
+                    "type": "bind",
+                    "source": "/home/romina/Desktop/tenacias/harbor-cache/nvm",
+                    "target": "/root/.nvm",
+                    "read_only": true
+                }
+            ],
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "9f45f2b8-52c5-4612-b253-52fd83eb0a18",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "gemini-3.5-flash-lite",
+            "provider": "google"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2415787,
+        "n_cache_tokens": 2255307,
+        "n_output_tokens": 16634,
+        "cost_usd": 0.15738821,
+        "model_usage": {
+            "google/gemini-3.5-flash-lite": {
+                "n_input_tokens": 2415787,
+                "n_cache_tokens": 2255307,
+                "n_output_tokens": 16634,
+                "cost_usd": 0.15738821000000003
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-11T08:13:02.138979Z",
+    "finished_at": "2026-12-11T08:26:03.747267Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T08:13:02.182724Z",
+        "finished_at": "2026-12-11T08:13:05.654063Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T08:13:05.654156Z",
+        "finished_at": "2026-12-11T08:13:07.183977Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T08:13:07.184377Z",
+        "finished_at": "2026-12-11T08:25:50.943057Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-11T08:25:51.439518Z",
+        "finished_at": "2026-12-11T08:25:53.031161Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

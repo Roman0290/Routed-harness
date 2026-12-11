@@ -1,0 +1,62 @@
+Updated 1 path from 41e2370
+============================= test session starts ==============================
+collecting ... collected 24 items
+
+test/test_getting_columns.py::test_cast_and_convert_functions PASSED     [  4%]
+test/test_getting_columns.py::test_queries_with_null_conditions PASSED   [  8%]
+test/test_getting_columns.py::test_queries_with_distinct PASSED          [ 12%]
+test/test_getting_columns.py::test_joins PASSED                          [ 16%]
+test/test_getting_columns.py::test_joins_using PASSED                    [ 20%]
+test/test_getting_columns.py::test_getting_columns PASSED                [ 25%]
+test/test_getting_columns.py::test_columns_with_order_by PASSED          [ 29%]
+test/test_getting_columns.py::test_update_and_replace PASSED             [ 33%]
+test/test_getting_columns.py::test_complex_queries_columns PASSED        [ 37%]
+test/test_getting_columns.py::test_columns_with_comments PASSED          [ 41%]
+test/test_getting_columns.py::test_columns_with_keyword_aliases PASSED   [ 45%]
+test/test_getting_columns.py::test_columns_and_sql_functions PASSED      [ 50%]
+test/test_getting_columns.py::test_columns_starting_with_keywords PASSED [ 54%]
+test/test_getting_columns.py::test_columns_as_unquoted_keywords PASSED   [ 58%]
+test/test_getting_columns.py::test_columns_with_keywords_parts PASSED    [ 62%]
+test/test_getting_columns.py::test_columns_with_complex_aliases_same_as_columns PASSED [ 66%]
+test/test_getting_columns.py::test_columns_aliases_as_unqoted_keywords PASSED [ 70%]
+test/test_getting_columns.py::test_columns_with_aliases_same_as_columns PASSED [ 75%]
+test/test_getting_columns.py::test_columns_with_distinct PASSED          [ 79%]
+test/test_getting_columns.py::test_getting_columns_dict_with_distinct PASSED [ 83%]
+test/test_getting_columns.py::test_aliases_switching_column_names PASSED [ 87%]
+test/test_getting_columns.py::test_having_columns PASSED                 [ 91%]
+test/test_getting_columns.py::test_nested_queries PASSED                 [ 95%]
+test/test_getting_columns.py::test_double_inner_join FAILED              [100%]
+
+=================================== FAILURES ===================================
+E   KeyError: 'INNERJOIN'
+/testbed/sql_metadata/parser.py:757: KeyError: 'INNERJOIN'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test/test_getting_columns.py::test_cast_and_convert_functions
+PASSED test/test_getting_columns.py::test_queries_with_null_conditions
+PASSED test/test_getting_columns.py::test_queries_with_distinct
+PASSED test/test_getting_columns.py::test_joins
+PASSED test/test_getting_columns.py::test_joins_using
+PASSED test/test_getting_columns.py::test_getting_columns
+PASSED test/test_getting_columns.py::test_columns_with_order_by
+PASSED test/test_getting_columns.py::test_update_and_replace
+PASSED test/test_getting_columns.py::test_complex_queries_columns
+PASSED test/test_getting_columns.py::test_columns_with_comments
+PASSED test/test_getting_columns.py::test_columns_with_keyword_aliases
+PASSED test/test_getting_columns.py::test_columns_and_sql_functions
+PASSED test/test_getting_columns.py::test_columns_starting_with_keywords
+PASSED test/test_getting_columns.py::test_columns_as_unquoted_keywords
+PASSED test/test_getting_columns.py::test_columns_with_keywords_parts
+PASSED test/test_getting_columns.py::test_columns_with_complex_aliases_same_as_columns
+PASSED test/test_getting_columns.py::test_columns_aliases_as_unqoted_keywords
+PASSED test/test_getting_columns.py::test_columns_with_aliases_same_as_columns
+PASSED test/test_getting_columns.py::test_columns_with_distinct
+PASSED test/test_getting_columns.py::test_getting_columns_dict_with_distinct
+PASSED test/test_getting_columns.py::test_aliases_switching_column_names
+PASSED test/test_getting_columns.py::test_having_columns
+PASSED test/test_getting_columns.py::test_nested_queries
+FAILED test/test_getting_columns.py::test_double_inner_join - KeyError: 'INNE...
+========================= 1 failed, 23 passed in 0.30s =========================
+Updated 1 path from 41e2370
+SWE-rebench results:
+FAILED
