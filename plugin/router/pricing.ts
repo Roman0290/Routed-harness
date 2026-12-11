@@ -73,13 +73,22 @@ export function isWarm(m: ModelInfo, s: CacheState | undefined, nowMs: number): 
  * Assumption (logged, checked against reported usage): providers cache the whole prompt
  * on every call (Pi places the breakpoint at the end), so every uncached prompt token is a cache write.
  */
+/**
+ * Price per uncached prompt token. Anthropic charges a cache WRITE (1.25x input); Google's implicit
+ * caching has no write fee (Pi's catalogue: cacheWrite 0 for Gemini) and bills uncached tokens at the
+ * normal input price. Using cacheWrite = 0 there would make a cold switch look free (bug found 11 Dec 2026).
+ */
+export function uncachedPrice(m: ModelInfo): number {
+  return m.cost.cacheWrite > 0 ? m.cost.cacheWrite : m.cost.input;
+}
+
 export function estimateCall(m: ModelInfo, s: CacheState | undefined, c: CallShape): CallEstimate {
   const warm = isWarm(m, s, c.nowMs);
   const cachedTokens = warm ? Math.min(s!.cachedPrefixTokens, c.promptTokens) : 0;
   const writtenTokens = c.promptTokens - cachedTokens;
   const usd =
     (cachedTokens * m.cost.cacheRead +
-      writtenTokens * m.cost.cacheWrite +
+      writtenTokens * uncachedPrice(m) +
       c.expectedOutputTokens * m.cost.output) /
     PER_M;
   return {

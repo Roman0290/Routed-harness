@@ -1,4 +1,4 @@
-// Run: node --test plugin/router/  (Node >= 23.6 strips TypeScript types; use the pi-sandbox container)
+// Run: plugin/router/test.sh  (node --test in the pi-sandbox container; Node 24 strips TypeScript types)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { estimateCall, estimateSwitch, isWarm, actualUsd, type ModelInfo } from "./pricing.ts";
@@ -54,4 +54,17 @@ test("switching to a dearer model never pays back", () => {
 
 test("actualUsd prices reported usage", () => {
   assert.equal(actualUsd(frontier, { input: 1e6, output: 0, cacheRead: 1e6, cacheWrite: 0 }), 5.25);
+});
+
+test("Gemini (no cache-write price): a cold switch costs input price, not zero", () => {
+  // Pi catalogue prices, 11 Dec 2026 (USD per 1M tokens)
+  const lite: ModelInfo = { provider: "google", id: "gemini-3.5-flash-lite", cost: { input: 0.3, output: 2.5, cacheRead: 0.03, cacheWrite: 0 } };
+  const hydrogen: ModelInfo = { provider: "google", id: "gemini-4-hydrogen", cost: { input: 1.5, output: 7.5, cacheRead: 0.075, cacheWrite: 0 } };
+  const warm = { lastCallAtMs: t0, cachedPrefixTokens: 60_000, invalidated: false };
+  const e = estimateSwitch(hydrogen, warm, lite, undefined, { promptTokens: 60_000, expectedOutputTokens: 500, nowMs: t0 + 10_000 });
+  assert.equal(e.switch.usd.toFixed(6), ((60_000 * 0.3 + 500 * 2.5) / 1e6).toFixed(6)); // 0.019250, not 0.00125
+  assert.equal(e.stay.usd.toFixed(6), ((60_000 * 0.075 + 500 * 7.5) / 1e6).toFixed(6)); // 0.008250
+  // stepping DOWN to the cheap model costs more on the first call and pays back after 3 calls
+  assert.ok(e.extraNowUsd > 0);
+  assert.equal(e.breakEvenCalls, 3);
 });
