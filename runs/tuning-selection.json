@@ -1,0 +1,203 @@
+{
+ "rule": "Choose the tuning set: a reproducible random sample from the Harbor SWE-rebench leaderboard dataset.\n\nRule (decided 11 Dec 2026, before any tuning):\n  1. Pool: tasks of swe-rebench/swe-rebench-leaderboard (windows 2025_01..2026_03, all older than the\n     held-out window 15 May - 1 Jul 2026) whose reference fix changes <= 30 lines in <= 2 files.\n     (Small fixes keep a free-tier run inside the daily request budget; this biases the set toward easy\n     tasks, stated in KNOWN_GAPS.)\n  2. Shuffle the pool with seed 20261211.\n  3. Walk the shuffled list; keep a task if its repository has < 2 kept tasks and its task-only Docker\n     layers are <= 700 MB compressed (the network here is ~1 MB/s; the shared base layers are cached).\n  4. macbre__sql-metadata-583 is added first, by hand: it was the smoke-test task (runs 3 and 4).\n  5. Stop at 20. The ORDER is the run order: if the free tier runs out, the first N are the ones run.",
+ "pool_size": 474,
+ "chosen": [
+  {
+   "order": 1,
+   "task": "macbre__sql-metadata-583",
+   "repo": "macbre__sql-metadata",
+   "fix_lines": 5,
+   "fix_files": 1,
+   "new_layers_mb": 0,
+   "created_at": "2025-08-25"
+  },
+  {
+   "order": 2,
+   "task": "pab1it0__prometheus-mcp-server-76",
+   "repo": "pab1it0__prometheus-mcp-server",
+   "fix_lines": 8,
+   "fix_files": 1,
+   "new_layers_mb": 443,
+   "created_at": "2025-09-21"
+  },
+  {
+   "order": 3,
+   "task": "hgrecco__pint-pandas-287",
+   "repo": "hgrecco__pint-pandas",
+   "fix_lines": 12,
+   "fix_files": 1,
+   "new_layers_mb": 453,
+   "created_at": "2025-08-16"
+  },
+  {
+   "order": 4,
+   "task": "astropy__astroquery-3224",
+   "repo": "astropy__astroquery",
+   "fix_lines": 16,
+   "fix_files": 2,
+   "new_layers_mb": 695,
+   "created_at": "2025-02-22"
+  },
+  {
+   "order": 5,
+   "task": "sympy__sympy-27741",
+   "repo": "sympy__sympy",
+   "fix_lines": 28,
+   "fix_files": 2,
+   "new_layers_mb": 566,
+   "created_at": "2025-03-12"
+  },
+  {
+   "order": 6,
+   "task": "googlefonts__glyphsLib-1060",
+   "repo": "googlefonts__glyphsLib",
+   "fix_lines": 18,
+   "fix_files": 1,
+   "new_layers_mb": 594,
+   "created_at": "2025-01-23"
+  },
+  {
+   "order": 7,
+   "task": "deepset-ai__haystack-9527",
+   "repo": "deepset-ai__haystack",
+   "fix_lines": 15,
+   "fix_files": 2,
+   "new_layers_mb": 486,
+   "created_at": "2025-06-17"
+  },
+  {
+   "order": 8,
+   "task": "packit__packit-2684",
+   "repo": "packit__packit",
+   "fix_lines": 22,
+   "fix_files": 1,
+   "new_layers_mb": 511,
+   "created_at": "2026-02-10"
+  },
+  {
+   "order": 9,
+   "task": "agronholm__sqlacodegen-371",
+   "repo": "agronholm__sqlacodegen",
+   "fix_lines": 15,
+   "fix_files": 2,
+   "new_layers_mb": 607,
+   "created_at": "2025-02-24"
+  },
+  {
+   "order": 10,
+   "task": "omni-us__jsonargparse-707",
+   "repo": "omni-us__jsonargparse",
+   "fix_lines": 12,
+   "fix_files": 2,
+   "new_layers_mb": 532,
+   "created_at": "2025-04-16"
+  },
+  {
+   "order": 11,
+   "task": "sympy__sympy-28790",
+   "repo": "sympy__sympy",
+   "fix_lines": 17,
+   "fix_files": 1,
+   "new_layers_mb": 494,
+   "created_at": "2025-12-18"
+  },
+  {
+   "order": 12,
+   "task": "scipp__plopp-435",
+   "repo": "scipp__plopp",
+   "fix_lines": 18,
+   "fix_files": 2,
+   "new_layers_mb": 613,
+   "created_at": null
+  },
+  {
+   "order": 13,
+   "task": "agronholm__sqlacodegen-375",
+   "repo": "agronholm__sqlacodegen",
+   "fix_lines": 9,
+   "fix_files": 2,
+   "new_layers_mb": 607,
+   "created_at": "2025-02-25"
+  },
+  {
+   "order": 14,
+   "task": "package-url__packageurl-python-178",
+   "repo": "package-url__packageurl-python",
+   "fix_lines": 21,
+   "fix_files": 1,
+   "new_layers_mb": 457,
+   "created_at": "2025-02-05"
+  },
+  {
+   "order": 15,
+   "task": "qBraid__pyqasm-120",
+   "repo": "qBraid__pyqasm",
+   "fix_lines": 26,
+   "fix_files": 2,
+   "new_layers_mb": 453,
+   "created_at": "2025-01-09"
+  },
+  {
+   "order": 16,
+   "task": "getmoto__moto-9841",
+   "repo": "getmoto__moto",
+   "fix_lines": 26,
+   "fix_files": 2,
+   "new_layers_mb": 548,
+   "created_at": "2026-03-09"
+  },
+  {
+   "order": 17,
+   "task": "tobymao__sqlglot-6385",
+   "repo": "tobymao__sqlglot",
+   "fix_lines": 8,
+   "fix_files": 1,
+   "new_layers_mb": 430,
+   "created_at": "2025-11-21"
+  },
+  {
+   "order": 18,
+   "task": "agronholm__anyio-1121",
+   "repo": "agronholm__anyio",
+   "fix_lines": 22,
+   "fix_files": 2,
+   "new_layers_mb": 418,
+   "created_at": "2026-04-21"
+  },
+  {
+   "order": 19,
+   "task": "tobymao__sqlglot-5431",
+   "repo": "tobymao__sqlglot",
+   "fix_lines": 7,
+   "fix_files": 2,
+   "new_layers_mb": 545,
+   "created_at": "2025-07-18"
+  },
+  {
+   "order": 20,
+   "task": "idaholab__montepy-933_interface",
+   "repo": "idaholab__montepy",
+   "fix_lines": 17,
+   "fix_files": 2,
+   "new_layers_mb": 439,
+   "created_at": "2026-03-20"
+  }
+ ],
+ "skipped": [
+  "skip bas-amop__PolarRoute-server-159: 1363 MB task layers",
+  "skip astropy__astropy-17800: 1489 MB task layers",
+  "skip sdv-dev__SDV-2709: 6442 MB task layers",
+  "skip probabl-ai__skore-1335: 962 MB task layers",
+  "skip astronomy-commons__hats-648: 1354 MB task layers",
+  "skip All-Hands-AI__OpenHands-11914: 1277 MB task layers",
+  "skip sdv-dev__SDV-2706: 6174 MB task layers",
+  "skip keras-team__keras-22330: 3427 MB task layers",
+  "skip open-spaced-repetition__py-fsrs-127: 6059 MB task layers",
+  "skip deepset-ai__haystack-10171: 5228 MB task layers",
+  "skip pydata__xarray-10723: 1654 MB task layers",
+  "skip deltares__hydrolib-core-1049_interface: 1078 MB task layers",
+  "skip brightway-lca__brightway2-data-235: 715 MB task layers",
+  "skip gammapy__gammapy-6409: 708 MB task layers",
+  "skip pandas-dev__pandas-61105: 1838 MB task layers"
+ ]
+}
