@@ -1,0 +1,84 @@
+# Copperline router policy (version 1).
+# Read by plugin/router/policy.ts. The loader is STRICT: an unknown, missing or misspelled key
+# stops the router from routing (it logs "policy_error" and stays in off mode). A renamed key can
+# never fall back to a default silently.
+# Plain words for every rule: POLICY.md.
+
+version: 1
+
+# Model tiers, cheapest first. A step-up moves one tier up, a step-down one tier down.
+tiers:
+  - name: cheap
+    model: google/gemini-3.5-flash-lite
+  - name: strong
+    model: google/gemini-4-hydrogen
+
+# Tier for a new task when no floor applies.
+start_tier: cheap
+
+# Floors: the lowest tier allowed. Applied AFTER the engine, so no engine output and no
+# text inside the task can push a matching task below its floor.
+floors:
+  - name: review-and-plan
+    when_task_kind: [review, plan]
+    min_tier: strong
+  - name: sensitive-paths
+    when_path_prefix: [payments/, auth/]
+    min_tier: strong
+
+# Step up one tier when this many DIFFERENT signals were seen within the last N turns.
+step_up:
+  signals: [tool_error, failing_tests]
+  min_distinct_signals: 2
+  within_turns: 3
+
+# Step down one tier after this many turns in a row with no signal (never below a floor).
+step_down:
+  calm_turns: 4
+
+switching:
+  require_payback: true          # switch only when pricing.ts says the switch pays back
+  max_breakeven_calls: 5         # ... within this many later calls
+  min_turns_between_switches: 2
+
+ceilings:
+  max_usd_per_task: 1.00         # list-price estimate (free tier pays $0)
+  latency_target_ms: 120000
+
+# `/route off` or ROUTER_MODE=off pins this tier for the rest of the run.
+off_switch:
+  pinned_tier: strong
+
+# Limits per model ("provider/model") or per provider ("provider"); a model uses its own entry first.
+# Each limiter is shared by every caller in this Pi process (main loop, engine, retries).
+# requests_per_day is logged, not enforced in the plugin (one trial = one container); see limiter.ts.
+# input_tokens_per_minute counts CACHED tokens too (Google does: first Harbor run, 11 Dec 2026, got
+# 429 "input token count" at ~240K tokens/min). Google's limit is 250,000; we pace at 225,000 (10% under)
+# because the plugin can only estimate a prompt's size before it is sent.
+# Google free tier, project routing-agent: AI Studio -> Rate Limit, read 10 Dec 2026.
+# OpenRouter free models: 20/min, 50/day with < $10 credits bought (openrouter.ai docs, read 7 Dec 2026).
+rate_limits:
+  google/gemini-4-hydrogen:
+    requests_per_minute: 5
+    requests_per_day: 20
+    input_tokens_per_minute: 225000
+    cooldown_after_429_sec: 30
+    cooldown_after_503_sec: 10
+  google/gemini-3.8-flash:
+    requests_per_minute: 5
+    requests_per_day: 20
+    input_tokens_per_minute: 225000
+    cooldown_after_429_sec: 30
+    cooldown_after_503_sec: 10
+  google/gemini-3.5-flash-lite:
+    requests_per_minute: 15
+    requests_per_day: 500
+    input_tokens_per_minute: 225000
+    cooldown_after_429_sec: 30
+    cooldown_after_503_sec: 10
+  openrouter:
+    requests_per_minute: 20
+    requests_per_day: 50
+    input_tokens_per_minute: 1000000   # no published token limit for free models; a high cap
+    cooldown_after_429_sec: 30
+    cooldown_after_503_sec: 10
