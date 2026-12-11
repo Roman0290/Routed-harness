@@ -1,0 +1,1 @@
+{"error":{"code":400,"message":"Function call is missing a thought_signature in functionCall parts. (mock) position 0","status":"INVALID_ARGUMENT"}}

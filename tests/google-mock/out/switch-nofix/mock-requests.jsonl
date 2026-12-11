@@ -1,0 +1,4 @@
+{"request":1,"model":"gemini-3.5-flash-lite","t":"2026-12-11T16:39:52.317Z","status":200,"toolResults":0,"placeholderSignatures":0}
+{"request":2,"model":"gemini-3.5-flash-lite","t":"2026-12-11T16:39:52.358Z","status":200,"toolResults":1,"placeholderSignatures":0}
+{"request":3,"model":"gemini-3.5-flash-lite","t":"2026-12-11T16:39:52.382Z","status":200,"toolResults":2,"placeholderSignatures":0}
+{"request":4,"model":"gemini-4-hydrogen","t":"2026-12-11T16:39:52.402Z","status":400}
