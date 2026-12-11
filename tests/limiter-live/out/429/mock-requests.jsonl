@@ -1,0 +1,4 @@
+{"request":1,"model":"mock-small","status":429,"t":"2026-12-11T16:42:12.135Z"}
+{"request":2,"model":"mock-small","toolResultsInPrompt":0,"messages":2,"reasoning_effort":null,"t":"2026-12-11T16:42:17.157Z"}
+{"request":3,"model":"mock-small","toolResultsInPrompt":1,"messages":4,"reasoning_effort":null,"t":"2026-12-11T16:42:17.204Z"}
+{"request":4,"model":"mock-small","toolResultsInPrompt":2,"messages":6,"reasoning_effort":null,"t":"2026-12-11T16:42:17.228Z"}

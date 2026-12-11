@@ -17,6 +17,14 @@ http
       const toolResults = msgs.filter((m) => m.role === "tool").length;
       const promptChars = JSON.stringify(msgs).length;
       n++;
+      // Optional: MOCK_FAIL_FIRST="429:3" answers the first request with HTTP 429 and Retry-After: 3.
+      const [failStatus, failRetryAfter] = (process.env.MOCK_FAIL_FIRST ?? "").split(":");
+      if (n === 1 && failStatus) {
+        appendFileSync(OUT, JSON.stringify({ request: n, model: j.model, status: Number(failStatus), t: new Date().toISOString() }) + "\n");
+        res.writeHead(Number(failStatus), { "content-type": "application/json", ...(failRetryAfter ? { "retry-after": failRetryAfter } : {}) });
+        res.end(JSON.stringify({ error: { message: "mock: rate limit exceeded", type: "rate_limit_error" } }));
+        return;
+      }
       appendFileSync(OUT, JSON.stringify({ request: n, model: j.model, toolResultsInPrompt: toolResults, messages: msgs.length, reasoning_effort: j.reasoning_effort ?? null, t: new Date().toISOString() }) + "\n");
 
       const promptTokens = Math.ceil(promptChars / 4);
@@ -25,8 +33,12 @@ http
       const base = { id: `mock-${n}`, object: "chat.completion.chunk", created: Math.floor(Date.now() / 1000), model: j.model };
       res.writeHead(200, { "content-type": "text/event-stream" });
       const send = (o) => res.write(`data: ${JSON.stringify({ ...base, ...o })}\n\n`);
-      if (toolResults < 2) {
-        send({ choices: [{ index: 0, delta: { role: "assistant", tool_calls: [{ index: 0, id: `call_${n}`, type: "function", function: { name: "bash", arguments: JSON.stringify({ command: `echo hello ${n}` }) } }] }, finish_reason: null }] });
+      // Optional: MOCK_SCRIPT='[{"name":"write","args":{...}}, ...]' plays these tool calls in order
+      // (one per turn), then answers "done". Default: two `echo hello` calls.
+      const script = process.env.MOCK_SCRIPT ? JSON.parse(process.env.MOCK_SCRIPT) : null;
+      const step = script ? script[toolResults] : toolResults < 2 ? { name: "bash", args: { command: `echo hello ${n}` } } : null;
+      if (step) {
+        send({ choices: [{ index: 0, delta: { role: "assistant", tool_calls: [{ index: 0, id: `call_${n}`, type: "function", function: { name: step.name, arguments: JSON.stringify(step.args) } }] }, finish_reason: null }] });
         send({ choices: [{ index: 0, delta: {}, finish_reason: "tool_calls" }] });
       } else {
         send({ choices: [{ index: 0, delta: { role: "assistant", content: "done" }, finish_reason: null }] });
