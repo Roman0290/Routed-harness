@@ -1,1 +1,0 @@
-{"t":"2026-12-11T16:42:11.988Z","policy":"d61e4046e068","kind":"plugin_loaded","plugin":"0.3.0","mode":"observe","pool":["mock/mock-big","mock/mock-small"],"usedToday":{},"policyPath":"/lt/policy.mock.yaml","policyError":null,"node":"v24.23.0","cwd":"/workspace"}

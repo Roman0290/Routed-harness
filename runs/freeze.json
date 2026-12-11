@@ -1,18 +1,19 @@
 {
-  "frozen_at": "2026-12-11T20:54:04Z",
+  "frozen_at": "2026-12-11T21:54:43Z",
   "note": "No plugin, policy or agent changes after this point. Held-out runs check this first.",
   "files": {
-    "plugin/router/decide.ts": "63762a3bf8b925aedf270b28368ef6211dc3f7193b492d57386e20b876d4f875",
-    "plugin/router/engine.ts": "5a089bd75bb9ad5ba103c11f18b5a4fc58b29390a3b02afc09a86530fec80bd0",
-    "plugin/router/index.ts": "e38175cf8227678bc7baaf5674f1335f1c4e4d2d2756868268b49cf7bdc332fd",
+    "plugin/router/decide.ts": "c4f24c5bf139d4ce0d8eafa944bf283dc0f23ab960a6bc6e29ff881f7b2a56c6",
+    "plugin/router/engine.ts": "163321658d3ae904adbe78c19b34a198a7dfa64ea1f2b6fc71889c7abba6c840",
+    "plugin/router/index.ts": "2009f3155c33ee539707ae44d085afedeb7faf6c78b3c5ff4a890de505339d9c",
     "plugin/router/limiter.ts": "b9c6951ad8e34809a853c3895468ae010a137221dd6e575e34494914b890a5f1",
     "plugin/router/miniyaml.ts": "c638c658f700021eb368f977a3350d50481cab0ddf80052de00c802c2e46187a",
-    "plugin/router/policy.ts": "fb6cceed2a5a9f6e3869bba3923dc124948a9ba7d2762885e6838635b42b4186",
-    "plugin/router/policy.yaml": "e8d288799fec0f6f1ef8b210ec4e37755e6623236322f2623bdbac8b5f691da1",
+    "plugin/router/policy.ts": "6a9ed0544932724290bbabac222a6ebf53cf954f8202d5775adfc376b8ac9ef9",
+    "plugin/router/policy.yaml": "be827ab47ca57493625876cd35d9bb145af9024ca57e79dd27a325537ef2e93e",
     "plugin/router/pricing.ts": "b3bea7ed268d0137619c8f9422aa77fb421b2c03c6667a4c066884eb5f29e71e",
     "plugin/router/sigfix.ts": "26316de3a0685bba775f50b0a3356cbdd24ec001de37b87e915e8ec324105f68",
-    "harbor_agent/routed_pi.py": "da414fa02550914ec53e78a18b1bea0f6646ff592067bd2b4c85f667ddb4cfb4",
-    "scripts/run_heldout.sh": "99f8ddafec1f84035e57f95a2e34e06cfd72745f30d33d39db68e1c22dcfe3a4",
+    "plugin/router/subtask.ts": "5c270715a021fe4d752ea666575dc5150d611fa399d819b20c203c5294a32e44",
+    "harbor_agent/routed_pi.py": "bb43dc8b1449fe2665fed78abef7f0aa464e9f465fe3ffe25130121f7a364fc6",
+    "scripts/run_heldout.sh": "c7d2e0349079882c506e5c17b1c9336ca760a649aedc9a9c78ef7fe9c9752205",
     "scripts/check_policy.ts": "1fd2662062847a570c55c8591b8d39d3fdb137bc6551826429179c1783f0b576",
     "HELDOUT.md": "19aecf7367e81eb6f0eea050c78c5aedfe32b437bde80c91c9f7d87550596654"
   }

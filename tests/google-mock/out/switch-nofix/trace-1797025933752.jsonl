@@ -1,0 +1,1 @@
+{"t":"2026-12-11T21:52:13.752Z","policy":"be827ab47ca5","kind":"plugin_loaded","plugin":"0.4.0","mode":"route","engine":"rules-v1","depth":0,"parentSession":null,"inheritedFloor":null,"pool":["google/gemini-4-hydrogen","google/gemini-3.5-flash-lite"],"usedToday":{},"policyPath":"/router/policy.yaml","policyError":null,"node":"v24.23.0","cwd":"/workspace"}

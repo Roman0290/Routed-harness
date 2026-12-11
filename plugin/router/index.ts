@@ -11,6 +11,7 @@
 // Plus compaction (= cache reset), tool errors (step-up signal), model/effort changes,
 // a /route command, and a receipt when the agent settles.
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { Type } from "@earendil-works/pi-ai";
 import { appendFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,10 +19,12 @@ import { estimateSwitch, actualUsd, cacheTtlSec, type CacheState, type ModelInfo
 import { parsePolicy, PolicyError, tierIndex, type Policy, type Signal, type TaskKind } from "./policy.ts";
 import { SharedLimiter } from "./limiter.ts";
 import { addMissingSignatures } from "./sigfix.ts";
-import { rulesEngine, type Proposal } from "./engine.ts";
+import { getEngine, type Engine, type Proposal } from "./engine.ts";
+import { buildSpec, chooseSubtaskTier, refusal, runChild, type SubtaskParams } from "./subtask.ts";
+import { applyFloor } from "./policy.ts";
 import { decide, initialState, recordTurn, applyDecision, toolSignals, toolPaths, type RouterState, type Decision, type SwitchCost } from "./decide.ts";
 
-const PLUGIN_VERSION = "0.3.0";
+const PLUGIN_VERSION = "0.4.0";
 
 interface RouterConfig {
   mode: "observe" | "route" | "off";
@@ -31,6 +34,8 @@ interface RouterConfig {
   policyPath: string;
   /** Requests per model already used today by earlier trials (host ledger, written by the Harbor agent). */
   usedToday: Record<string, number>;
+  /** Decision engine by name (engine.ts ENGINES). Not a policy setting: swapping it changes no policy line. */
+  engine: string;
 }
 
 function pluginDir(): string {
@@ -44,6 +49,7 @@ function loadConfig(): RouterConfig {
     mode: "observe",
     pool: [],
     usedToday: {},
+    engine: "rules-v1",
     traceDir: join(process.cwd(), ".pi-router"),
     policyPath: process.env.PI_ROUTER_POLICY ?? (here ? join(here, "policy.yaml") : "policy.yaml"),
   };
@@ -53,7 +59,9 @@ function loadConfig(): RouterConfig {
     if (j.mode !== undefined) cfg.mode = j.mode;
     if (j.traceDir !== undefined) cfg.traceDir = j.traceDir;
     if (j.usedToday && typeof j.usedToday === "object") cfg.usedToday = j.usedToday;
+    if (typeof j.engine === "string") cfg.engine = j.engine;
   }
+  if (process.env.PI_ROUTER_ENGINE) cfg.engine = process.env.PI_ROUTER_ENGINE;
   if (process.env.PI_ROUTER_TRACE_DIR) cfg.traceDir = process.env.PI_ROUTER_TRACE_DIR;
   if (process.env.PI_ROUTER_MODE) cfg.mode = process.env.PI_ROUTER_MODE as RouterConfig["mode"];
   if (process.env.PI_ROUTER_OFF === "1") cfg.mode = "off";
@@ -78,8 +86,18 @@ function median(xs: number[]): number {
 
 export default function (pi: ExtensionAPI) {
   const cfg = loadConfig();
-  const { policy, error: policyError } = loadPolicy(cfg.policyPath);
-  if (!policy) cfg.mode = "off"; // fail closed: an invalid policy never routes
+  const loaded = loadPolicy(cfg.policyPath);
+  const policy = loaded.policy;
+  let policyError = loaded.error;
+  let engine: Engine | null = null;
+  try { engine = getEngine(cfg.engine); } catch (e) { policyError = `${policyError ? policyError + "; " : ""}${(e as Error).message}`; }
+  if (!policy || !engine) cfg.mode = "off"; // fail closed: an invalid policy or an unknown engine never routes
+  // Sub-task depth (task = 0) and the parent's session, set by the parent when it starts a child Pi.
+  const depth = Number(process.env.PI_ROUTER_DEPTH ?? 0) || 0;
+  const parentSession = process.env.PI_ROUTER_PARENT ?? null;
+  // A floor inherited from the parent task (tier name). The child never sees the parent's paths, so the
+  // parent passes the floor itself: the child's engine tier is raised to it, and step-down stops there.
+  const inheritedFloor = process.env.PI_ROUTER_MIN_TIER ?? null;
   cfg.pool = policy ? [...policy.tiers].reverse().map((t) => t.model) : [];
   const limiter = policy ? new SharedLimiter(policy.rateLimits) : null;
   if (limiter) for (const [model, n] of Object.entries(cfg.usedToday)) if (limiter.has(model)) limiter.get(model).seedDailyCount(Number(n));
@@ -89,10 +107,13 @@ export default function (pi: ExtensionAPI) {
     return !m || !limiter || !limiter.has(m) || limiter.get(m).remainingToday() > 0;
   };
   mkdirSync(cfg.traceDir, { recursive: true });
-  let traceFile = join(cfg.traceDir, `trace-${Date.now()}.jsonl`);
+  // Sub-task children write "subtrace-d<depth>-...": their own file, and not counted twice by tools that
+  // read a task's trace-*.jsonl. Their cost reaches the parent's receipt through the "subtask" record.
+  const tracePrefix = depth > 0 ? `subtrace-d${depth}-` : "trace-";
+  let traceFile = join(cfg.traceDir, `${tracePrefix}${Date.now()}.jsonl`);
   const write = (rec: Record<string, unknown>) =>
     appendFileSync(traceFile, JSON.stringify({ t: new Date().toISOString(), policy: policy?.hash ?? null, ...rec }) + "\n");
-  const loadedRecord = () => ({ kind: "plugin_loaded", plugin: PLUGIN_VERSION, mode: cfg.mode, pool: cfg.pool, usedToday: cfg.usedToday, policyPath: cfg.policyPath, policyError, node: process.version, cwd: process.cwd() });
+  const loadedRecord = () => ({ kind: "plugin_loaded", plugin: PLUGIN_VERSION, mode: cfg.mode, engine: cfg.engine, depth, parentSession, inheritedFloor, pool: cfg.pool, usedToday: cfg.usedToday, policyPath: cfg.policyPath, policyError, node: process.version, cwd: process.cwd() });
 
   // ---- per-session state ----
   const cache = new Map<string, CacheState>(); // key "provider/id"
@@ -118,6 +139,9 @@ export default function (pi: ExtensionAPI) {
   let lastEstimate: number | null = null;
   const rulesUsed: Record<string, number> = {};
   const totals = new Map<string, { calls: number; input: number; output: number; cacheRead: number; cacheWrite: number; usd: number }>();
+  const latencies = new Map<string, number[]>(); // per model, successful calls only (for the latency rule)
+  const sub = { count: 0, refused: 0, calls: 0, usd: 0, models: {} as Record<string, number> };
+  let sessionId = "unknown";
 
   const say = (line: string) => { recent.push(line); if (recent.length > 20) recent.shift(); };
 
@@ -128,7 +152,12 @@ export default function (pi: ExtensionAPI) {
     return { provider: m.provider, id: m.id, cost: m.cost, cacheTtlSec: m.promptCache?.short };
   };
 
-  const spentUsd = () => [...totals.values()].reduce((a, t) => a + t.usd, 0);
+  // Sub-task spend counts against the same per-task ceiling: nesting cannot multiply the budget.
+  const spentUsd = () => [...totals.values()].reduce((a, t) => a + t.usd, 0) + sub.usd;
+  const recentLatencyMs = (ctx: any): number | null => {
+    const xs = ctx.model ? latencies.get(`${ctx.model.provider}/${ctx.model.id}`) ?? [] : [];
+    return xs.length >= 3 ? median(xs.slice(-3)) : null;
+  };
   const tierOfModel = (ctx: any): number => {
     if (!policy || !ctx.model) return -1;
     return policy.tiers.findIndex((t) => t.model === `${ctx.model.provider}/${ctx.model.id}`);
@@ -178,15 +207,19 @@ export default function (pi: ExtensionAPI) {
 
   // Task start: engine 1 proposes a tier; floors (task kind) and the off switch apply before the FIRST call.
   pi.on("before_agent_start", async (e: any, ctx) => {
-    if (!policy || state) return; // one task per Pi run in Harbor; later prompts keep the state
+    if (!policy || !engine || state) return; // one task per Pi run in Harbor; later prompts keep the state
     const prompt = e.messageType === "user" ? String(e.prompt ?? "") : "";
-    proposal = rulesEngine.propose(policy, { prompt });
+    proposal = engine!.propose(policy, { prompt });
+    if (inheritedFloor && policy.tiers.some((t) => t.name === inheritedFloor)) {
+      const min = tierIndex(policy, inheritedFloor);
+      if (proposal.tierIndex < min) proposal = { ...proposal, tierIndex: min, reason: `${proposal.reason}; raised to "${inheritedFloor}": floor inherited from the parent task` };
+    }
     facts.taskKind = proposal.taskKind;
     state = initialState(proposal);
     const cur = tierOfModel(ctx);
     if (cur >= 0) state.tier = cur; // the model Pi was started with
     if (cfg.mode === "off") state.pinned = true;
-    write({ kind: "engine", engine: proposal.engine, proposedTier: policy.tiers[proposal.tierIndex].name, taskKind: proposal.taskKind, reason: proposal.reason, startedOn: ctx.model ? `${ctx.model.provider}/${ctx.model.id}` : null });
+    write({ kind: "engine", engine: proposal.engine, proposedTier: policy.tiers[proposal.tierIndex].name, taskKind: proposal.taskKind, confidence: proposal.confidence, reason: proposal.reason, startedOn: ctx.model ? `${ctx.model.provider}/${ctx.model.id}` : null });
     // start decision: from the current model to the engine's tier, then the policy rules
     const d0 = decide(policy, state, { turn: -1, facts, spentUsd: 0, switchCost: switchCostFor(ctx), available });
     const d = (!d0.switch && proposal.tierIndex !== state.tier && !state.pinned && d0.rule === "stay")
@@ -204,7 +237,8 @@ export default function (pi: ExtensionAPI) {
 
   pi.on("session_start", async (e, ctx) => {
     const sid = ctx.sessionManager.getSessionId?.() ?? "unknown";
-    traceFile = join(cfg.traceDir, `trace-${sid}.jsonl`);
+    sessionId = sid;
+    if (sid !== "unknown") traceFile = join(cfg.traceDir, `${tracePrefix}${sid}.jsonl`);
     write(loadedRecord());
     if (policyError) {
       write({ kind: "policy_error", error: policyError, action: "router off: no routing, no limiter" });
@@ -306,6 +340,7 @@ export default function (pi: ExtensionAPI) {
     // TTL counts from the START of the request (Anthropic docs), so use requestStartMs.
     cache.set(key, { lastCallAtMs: requestStartMs || Date.now(), cachedPrefixTokens: u.input + u.cacheRead + u.cacheWrite, invalidated: false });
     outputs.push(u.output);
+    if (m.stopReason !== "error" && latencyMs !== null) { const xs = latencies.get(key) ?? []; xs.push(latencyMs); latencies.set(key, xs.slice(-10)); }
     lastThinking = m.thinkingLevel; lastModelKey = key;
     const tot = totals.get(key) ?? { calls: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, usd: 0 };
     tot.calls++; tot.input += u.input; tot.output += u.output; tot.cacheRead += u.cacheRead; tot.cacheWrite += u.cacheWrite; tot.usd += usd ?? 0;
@@ -342,7 +377,7 @@ export default function (pi: ExtensionAPI) {
     }
     recordTurn(state, turnIndex, [...new Set(turnSignals)]);
     turnSignals = [];
-    const d = decide(policy, state, { turn: turnIndex, facts, spentUsd: spentUsd(), switchCost: switchCostFor(ctx), available });
+    const d = decide(policy, state, { turn: turnIndex, facts, spentUsd: spentUsd(), switchCost: switchCostFor(ctx), available, recentLatencyMs: recentLatencyMs(ctx) });
     await act(ctx, d, turnIndex, "turn_end");
   });
 
@@ -371,10 +406,65 @@ export default function (pi: ExtensionAPI) {
       mix[k] = t.calls; cost += t.usd; read += t.cacheRead; prompt += t.input + t.cacheRead + t.cacheWrite;
       if (a) pinnedA += actualUsd(a, t); // same tokens re-priced at A: an estimate, A would behave differently
     }
-    const receipt = { kind: "receipt", mode: cfg.mode, policyError, switches, decisionsByRule: rulesUsed, editsMade: editsSoFar, modelMix: mix, costUsd: cost, cacheHitRate: prompt ? read / prompt : null, estPinnedToA: { model: aKey ?? null, usd: a ? pinnedA : null, label: "ESTIMATE: same tokens re-priced at A's prices" }, toolErrors, limiter: limiter?.stats() ?? null };
+    const receipt = { kind: "receipt", mode: cfg.mode, engine: cfg.engine, depth, policyError, switches,
+      subtasks: { started: sub.count, refused: sub.refused, calls: sub.calls, costUsd: sub.usd, models: sub.models, note: "child costs are NOT inside costUsd/modelMix below; task total = costUsd + subtasks.costUsd" }, decisionsByRule: rulesUsed, editsMade: editsSoFar, modelMix: mix, costUsd: cost, cacheHitRate: prompt ? read / prompt : null, estPinnedToA: { model: aKey ?? null, usd: a ? pinnedA : null, label: "ESTIMATE: same tokens re-priced at A's prices" }, toolErrors, limiter: limiter?.stats() ?? null };
     write(receipt);
     if (ctx.hasUI) ctx.ui.notify(`Router receipt: $${cost.toFixed(4)}, cache hit ${(100 * (receipt.cacheHitRate ?? 0)).toFixed(0)}%, est. pinned to ${aKey}: $${pinnedA.toFixed(4)} (estimate)`, "info");
   });
+
+  // ---- sub-task tool: a fresh Pi process with a written spec (subtask.ts) ----
+  pi.registerTool({
+    name: "subtask",
+    label: "Sub-task",
+    description: [
+      "Hand a self-contained piece of work (e.g. find where something is defined, run and summarise a test suite,",
+      "check one hypothesis) to a fresh agent that does NOT see this conversation. It gets only the spec you write:",
+      "goal, files, what is already known, and when it is done. It may run on a different model. Returns its final answer.",
+    ].join(" "),
+    parameters: Type.Object({
+      goal: Type.String({ description: "What the sub-task must achieve, in one or two sentences" }),
+      files: Type.Optional(Type.Array(Type.String(), { description: "Paths that matter (relative to the repo)" })),
+      known: Type.Optional(Type.String({ description: "What you already know, so it is not rediscovered" })),
+      done_when: Type.Optional(Type.String({ description: "How the sub-task knows it is finished" })),
+    }),
+    async execute(_id: string, params: SubtaskParams, signal: AbortSignal | undefined, _onUpdate: unknown, ctx: any) {
+      const spec = buildSpec(params);
+      const files = params.files ?? [];
+      const no = refusal(policy, depth, spec, params);
+      const base = { kind: "subtask", depth, childDepth: depth + 1, parentSession: sessionId, turn: turnIndex, specChars: spec.length, specTokensEst: Math.ceil(spec.length / 4), files };
+      if (no || !policy || !engine) {
+        sub.refused++;
+        write({ ...base, refused: no ?? "router off" });
+        say(`Sub-task refused: ${no}`);
+        return { content: [{ type: "text", text: `Sub-task not started: ${no}` }], details: { refused: true } };
+      }
+      // floors: the spec's own (kind, files) and the parent's (task kind + every path the parent touched)
+      const inheritedMin = inheritedFloor && policy.tiers.some((t) => t.name === inheritedFloor) ? tierIndex(policy, inheritedFloor) : 0;
+      const parentFloor = Math.max(applyFloor(policy, 0, facts).tierIndex, inheritedMin);
+      const ch = chooseSubtaskTier(policy, engine, spec, files, parentFloor);
+      const curKey = ctx.model ? `${ctx.model.provider}/${ctx.model.id}` : policy.tiers[ch.tier].model;
+      // route: run on the chosen tier. observe/off: run where the parent runs, log what routing would have done.
+      const pinned = state?.pinned || cfg.mode === "off";
+      const model = cfg.mode === "route" && !pinned ? policy.tiers[ch.tier].model : pinned ? policy.tiers[tierIndex(policy, policy.offSwitch.pinnedTier)].model : curKey;
+      const left = policy.ceilings.maxUsdPerTask - spentUsd();
+      write({ ...base, stage: "start", chosenTier: policy.tiers[ch.tier].name, rule: ch.rule, why: ch.why, engine: engine.name, engineConfidence: ch.confidence, taskKind: ch.taskKind, model, mode: cfg.mode, applied: model === policy.tiers[ch.tier].model, budgetLeftUsd: left,
+        context: "fresh process: spec only, no parent history; cold cache on every model", spec });
+      say(`Sub-task (depth ${depth + 1}) on ${model}: ${ch.rule} (${ch.why}). Spec ${spec.length} chars.`);
+      sub.count++;
+      const r = await runChild(spec, model, {
+        PI_ROUTER_DEPTH: String(depth + 1), PI_ROUTER_PARENT: sessionId, PI_ROUTER_MODE: pinned ? "off" : cfg.mode,
+        PI_ROUTER_ENGINE: engine.name, PI_ROUTER_TRACE_DIR: cfg.traceDir,
+        // pass a FLOOR down (never an engine preference): the child cannot route below it
+        ...(ch.rule.startsWith("floor:") ? { PI_ROUTER_MIN_TIER: policy.tiers[ch.tier].name } : {}),
+      }, ctx.cwd ?? process.cwd(), policy.subtasks!.timeoutSec, signal);
+      sub.calls += r.calls; sub.usd += r.usage.costUsd;
+      for (const [k, n] of Object.entries(r.models)) sub.models[k] = (sub.models[k] ?? 0) + n;
+      write({ ...base, stage: "end", model, exitCode: r.exitCode, timedOut: r.timedOut, calls: r.calls, models: r.models, usage: r.usage, costUsd: r.usage.costUsd, durationMs: r.durationMs, answerChars: r.finalText.length, stderrTail: r.exitCode === 0 ? undefined : r.stderrTail });
+      say(`Sub-task done: ${r.calls} calls, $${r.usage.costUsd.toFixed(4)}, ${(r.durationMs / 1000).toFixed(0)}s${r.timedOut ? " (TIMED OUT)" : ""}.`);
+      const answer = r.finalText ? r.finalText.slice(0, 8000) : `(no answer; exit ${r.exitCode}${r.timedOut ? ", timed out" : ""})`;
+      return { content: [{ type: "text", text: answer }], details: { model, calls: r.calls, costUsd: r.usage.costUsd } };
+    },
+  } as any);
 
   pi.registerCommand("route", {
     description: "Explain the router's latest decisions in plain words. `/route off` pins one model; `/route on` resumes routing.",

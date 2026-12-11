@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run one configuration on the 5 held-out tasks (HELDOUT.md), one task at a time, in that order.
-# Usage: scripts/run_heldout.sh <config> [first#] [last#]     e.g. scripts/run_heldout.sh D2
-#   D2 = route (engine 1 + fixes of 11 Dec), starts on Flash-Lite      B = observe on Flash-Lite
+# Usage: scripts/run_heldout.sh <config> [first#] [last#]     e.g. scripts/run_heldout.sh D3
+#   D3 = route, engine rules-v1: D2 (engine 1 + fixes of 11 Dec) + sub-task tool + latency rule (12 Dec freeze)
+#   B  = observe on Flash-Lite (cheap only; the router logs but never switches; sub-tasks run on the same model)
 # Before anything else, two checks; if either fails, NOTHING runs:
 #   1. freeze: every plugin/agent file must match runs/freeze.json (scripts/freeze.py --check).
 #   2. policy: plugin/router/policy.yaml must load with the plugin's own strict loader.
@@ -16,8 +17,8 @@ NVM=/home/romina/Desktop/tenacias/harbor-cache/nvm
 MIN_LEFT=${MIN_LEFT:-90}
 case $CONFIG in
   B)  MODE=observe; MODEL=gemini/gemini-3.5-flash-lite; KEY=google/gemini-3.5-flash-lite; PER_DAY=500 ;;
-  D2) MODE=route;   MODEL=gemini/gemini-3.5-flash-lite; KEY=google/gemini-3.5-flash-lite; PER_DAY=500 ;;
-  *) echo "unknown config $CONFIG (held-out configs: D2, B)"; exit 2 ;;
+  D3) MODE=route;   MODEL=gemini/gemini-3.5-flash-lite; KEY=google/gemini-3.5-flash-lite; PER_DAY=500 ;;
+  *) echo "unknown config $CONFIG (held-out configs: D3, B)"; exit 2 ;;
 esac
 LOG=runs/heldout-$CONFIG.log
 python3 -I scripts/freeze.py --check || { echo "$(date -u +%FT%TZ) REFUSED: files changed since the freeze" | tee -a "$LOG"; exit 3; }
@@ -25,7 +26,7 @@ docker run --rm -v "$ROOT/plugin/router:/router:ro" -v "$ROOT/scripts:/s:ro" --e
   /s/check_policy.ts /router/policy.yaml | tee -a "$LOG"
 [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "$(date -u +%FT%TZ) REFUSED: policy.yaml is invalid" | tee -a "$LOG"; exit 4; }
 set -a; source ~/.config/trp/keys.env; set +a
-export ROUTER_MODE=$MODE PYTHONPATH="$ROOT"
+export ROUTER_MODE=$MODE ROUTER_ENGINE=rules-v1 PYTHONPATH="$ROOT"
 mapfile -t TASKS < <(grep -oE '^[0-9]+\. [A-Za-z0-9_.-]+' HELDOUT.md | awk '{print $2}')
 [ "${#TASKS[@]}" -eq 5 ] || { echo "expected 5 tasks in HELDOUT.md, found ${#TASKS[@]}"; exit 2; }
 pull_image() {

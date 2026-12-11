@@ -181,3 +181,25 @@ Same task and policy as config D #9, plus the 3 fixes. **Reward 1.0** (config D:
 - **Docs drafted:** README, POLICY, DESIGN, KNOWN_GAPS, REPLAY, FAILURES (Brier 0.078, provisional),
   RESULTS (tuning final; held-out method written before the runs), CLAIMS, MEMO (skeleton).
 - **Results tables:** `scripts/summarize.py` (from result.json + traces + pi.txt only).
+
+### Provisional review 36/100 -> fixes and second freeze (11 Dec, 21:00-22:30 UTC)
+
+Provisional autograder feedback (before held-out runs): Switch economics 3/5, Policy & engines 1/5,
+Context integrity 1/5, Results 1/5, Calibrated claims 3/5, Explanation 1/5. What was done:
+
+| Feedback | Fix | Where |
+|---|---|---|
+| No numbers for estimate vs reported usage | `scripts/estimate_check.py`: stay estimate median -41% (D2, 72 calls); switches +44% up, -16% down; 6/72 Google cache misses | RESULTS §5, DESIGN |
+| Engine vs floor conflict not explained | "floor wins" section + example | POLICY, DESIGN |
+| Only one engine | engine 2 `features-v1` (no LLM), engine registry, `confidence` on every proposal | engine.ts, engines.test.ts |
+| Latency target not enforced | rule `step-down:latency` (median of last 3 calls > 120 s on a stepped-up tier) | decide.ts |
+| No sub-task routing / spec | `subtask` tool: fresh `pi -p --no-session` child, spec only, own router state, depth limit 2, inherited floor (`PI_ROUTER_MIN_TIER`), child cost in parent ceiling | subtask.ts, index.ts, tests/subtask-live |
+| Held-out results empty | runs after the quota reset (08:00 UTC 12 Dec): `scripts/run_heldout.sh D3`, then `B` | — |
+| Claims without confidence | CLAIMS rewritten: confidence + evidence kind per claim | CLAIMS.md |
+| Memo does not lead with a recommendation | rewritten: recommendation first (observe-mode pilot + paid baseline, ~100 tasks) | MEMO.md |
+| (also) README install/run commands, traces/ | `scripts/install_plugin.sh`, configs D3/E in run_tuning.sh, `scripts/collect_traces.py` | README, traces/ |
+
+Tests: unit 70/70; subtask-live (parent small, child+grandchild big under inherited payments floor, 3rd
+level refused); routing-live, limiter-live, google-mock unchanged. Second freeze: 11 Dec 21:54 UTC, 14 files
+(old record kept as runs/freeze-v1-2026-12-11T2054Z.json). Held-out config renamed **D3**. No held-out task
+had run before it. Not yet seen in a real run: sub-task tool, engine 2, latency rule.

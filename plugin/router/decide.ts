@@ -5,6 +5,8 @@
 //   1. off switch      -> pinned tier, always.
 //   2. step-up         -> one tier up after >= min_distinct_signals DIFFERENT signals in the last within_turns turns.
 //   3. step-down       -> one tier down after calm_turns turns without any signal (never below the engine's tier).
+//   3b. latency        -> one tier down when the median of the last 3 calls is slower than latency_target_ms
+//                         and the router is above the engine's tier (a step-up must not make the agent too slow).
 //   4. floor           -> raise to the floor's tier (task kind or a touched path). Never held back by 5-7.
 //   5. ceiling         -> once spend >= max_usd_per_task, no step-up beyond the floor (cost cap).
 //   6. too soon        -> hold a non-floor switch if the last switch was < min_turns_between_switches ago.
@@ -43,6 +45,8 @@ export interface DecideInput {
   switchCost: (from: number, to: number) => SwitchCost | null;
   /** Does this tier's model still have daily budget? Omitted = always. */
   available?: (tier: number) => boolean;
+  /** Median latency (ms) of the last 3 successful calls on the current tier; null/omitted = not known yet. */
+  recentLatencyMs?: number | null;
 }
 
 export interface Decision {
@@ -94,6 +98,8 @@ export function decide(p: Policy, s: RouterState, x: DecideInput): Decision {
     target = from + 1; rule = "step-up"; why = `${recent.length} different signals in the last ${p.stepUp.withinTurns} turns: ${recent.join(", ")}`;
   } else if (s.calmTurns >= p.stepDown.calmTurns && from > s.engineTier) {
     target = from - 1; rule = "step-down"; why = `${s.calmTurns} calm turns in a row`;
+  } else if (x.recentLatencyMs != null && x.recentLatencyMs > p.ceilings.latencyTargetMs && from > s.engineTier) {
+    target = from - 1; rule = "step-down:latency"; why = `median latency of the last calls ${Math.round(x.recentLatencyMs)} ms > target ${p.ceilings.latencyTargetMs} ms`;
   }
 
   // 5. ceiling: over budget, do not climb (a floor below still applies)

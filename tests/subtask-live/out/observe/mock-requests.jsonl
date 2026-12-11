@@ -1,0 +1,6 @@
+{"request":1,"model":"mock-small","toolResultsInPrompt":0,"messages":2,"reasoning_effort":null,"t":"2026-12-11T21:49:17.066Z"}
+{"request":2,"model":"mock-small","toolResultsInPrompt":0,"messages":2,"reasoning_effort":null,"t":"2026-12-11T21:49:17.942Z"}
+{"request":3,"model":"mock-small","toolResultsInPrompt":0,"messages":2,"reasoning_effort":null,"t":"2026-12-11T21:49:18.794Z"}
+{"request":4,"model":"mock-small","toolResultsInPrompt":1,"messages":4,"reasoning_effort":null,"t":"2026-12-11T21:49:18.839Z"}
+{"request":5,"model":"mock-small","toolResultsInPrompt":1,"messages":4,"reasoning_effort":null,"t":"2026-12-11T21:49:18.944Z"}
+{"request":6,"model":"mock-small","toolResultsInPrompt":1,"messages":4,"reasoning_effort":null,"t":"2026-12-11T21:49:19.054Z"}

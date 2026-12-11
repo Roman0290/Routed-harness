@@ -2,6 +2,8 @@
 # Run one configuration on the tuning tasks, one task at a time, in TUNING.md order.
 # Usage: scripts/run_tuning.sh <config> <first#> <last#>      e.g. scripts/run_tuning.sh D 1 9
 #   A = observe, pinned start on Hydrogen   B = observe on Flash-Lite   D = route (engine 1), starts on Flash-Lite
+#   D2 = D + fixes of 11 Dec   D3 = D2 + sub-task tool + latency rule (12 Dec)   E = D3 with engine 2 (features-v1)
+#   C (pi-jev-router) and F (another harness) are not supported here (KNOWN_GAPS 5c).
 # Stops BEFORE a task if the start model's daily budget (policy requests_per_day minus the host ledger)
 # is below MIN_LEFT, so no task is started that the free tier cannot finish.
 # Same settings for every config: Pi 1.8.0, max_turns 80, 4 GB memory, prepared Node/Pi folder.
@@ -19,10 +21,12 @@ case $CONFIG in
   B) MODE=observe; MODEL=gemini/gemini-3.5-flash-lite; KEY=google/gemini-3.5-flash-lite; PER_DAY=500 ;;
   D) MODE=route;   MODEL=gemini/gemini-3.5-flash-lite; KEY=google/gemini-3.5-flash-lite; PER_DAY=500 ;;
   D2) MODE=route;  MODEL=gemini/gemini-3.5-flash-lite; KEY=google/gemini-3.5-flash-lite; PER_DAY=500 ;;  # D + sigfix, Pi retry settings, own turn counter (11 Dec)
+  D3) MODE=route;  MODEL=gemini/gemini-3.5-flash-lite; KEY=google/gemini-3.5-flash-lite; PER_DAY=500 ;;  # D2 + sub-tasks + latency rule (12 Dec)
+  E)  MODE=route;  MODEL=gemini/gemini-3.5-flash-lite; KEY=google/gemini-3.5-flash-lite; PER_DAY=500; ENGINE=features-v1 ;;
   *) echo "unknown config $CONFIG"; exit 2 ;;
 esac
 set -a; source ~/.config/trp/keys.env; set +a
-export ROUTER_MODE=$MODE PYTHONPATH="$ROOT"
+export ROUTER_MODE=$MODE ROUTER_ENGINE=${ENGINE:-rules-v1} PYTHONPATH="$ROOT"
 LOG=runs/tuning-$CONFIG.log
 mapfile -t TASKS < <(python3 -I -c "import json; [print(c['task']) for c in json.load(open('runs/tuning-selection.json'))['chosen']]")
 pull_image() {

@@ -1,0 +1,19 @@
+{
+  "frozen_at": "2026-12-11T20:54:04Z",
+  "note": "No plugin, policy or agent changes after this point. Held-out runs check this first.",
+  "files": {
+    "plugin/router/decide.ts": "63762a3bf8b925aedf270b28368ef6211dc3f7193b492d57386e20b876d4f875",
+    "plugin/router/engine.ts": "5a089bd75bb9ad5ba103c11f18b5a4fc58b29390a3b02afc09a86530fec80bd0",
+    "plugin/router/index.ts": "e38175cf8227678bc7baaf5674f1335f1c4e4d2d2756868268b49cf7bdc332fd",
+    "plugin/router/limiter.ts": "b9c6951ad8e34809a853c3895468ae010a137221dd6e575e34494914b890a5f1",
+    "plugin/router/miniyaml.ts": "c638c658f700021eb368f977a3350d50481cab0ddf80052de00c802c2e46187a",
+    "plugin/router/policy.ts": "fb6cceed2a5a9f6e3869bba3923dc124948a9ba7d2762885e6838635b42b4186",
+    "plugin/router/policy.yaml": "e8d288799fec0f6f1ef8b210ec4e37755e6623236322f2623bdbac8b5f691da1",
+    "plugin/router/pricing.ts": "b3bea7ed268d0137619c8f9422aa77fb421b2c03c6667a4c066884eb5f29e71e",
+    "plugin/router/sigfix.ts": "26316de3a0685bba775f50b0a3356cbdd24ec001de37b87e915e8ec324105f68",
+    "harbor_agent/routed_pi.py": "da414fa02550914ec53e78a18b1bea0f6646ff592067bd2b4c85f667ddb4cfb4",
+    "scripts/run_heldout.sh": "99f8ddafec1f84035e57f95a2e34e06cfd72745f30d33d39db68e1c22dcfe3a4",
+    "scripts/check_policy.ts": "1fd2662062847a570c55c8591b8d39d3fdb137bc6551826429179c1783f0b576",
+    "HELDOUT.md": "19aecf7367e81eb6f0eea050c78c5aedfe32b437bde80c91c9f7d87550596654"
+  }
+}

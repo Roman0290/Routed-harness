@@ -1,3 +1,3 @@
-{"request":1,"model":"mock-big","toolResultsInPrompt":0,"messages":2,"reasoning_effort":null,"t":"2026-12-11T16:42:09.049Z"}
-{"request":2,"model":"mock-big","toolResultsInPrompt":1,"messages":4,"reasoning_effort":null,"t":"2026-12-11T16:42:09.105Z"}
-{"request":3,"model":"mock-big","toolResultsInPrompt":2,"messages":6,"reasoning_effort":null,"t":"2026-12-11T16:42:09.125Z"}
+{"request":1,"model":"mock-big","toolResultsInPrompt":0,"messages":2,"reasoning_effort":null,"t":"2026-12-11T21:49:40.940Z"}
+{"request":2,"model":"mock-big","toolResultsInPrompt":1,"messages":4,"reasoning_effort":null,"t":"2026-12-11T21:49:40.999Z"}
+{"request":3,"model":"mock-big","toolResultsInPrompt":2,"messages":6,"reasoning_effort":null,"t":"2026-12-11T21:49:41.035Z"}

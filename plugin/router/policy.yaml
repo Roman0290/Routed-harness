@@ -42,8 +42,16 @@ switching:
   min_turns_between_switches: 2
 
 ceilings:
-  max_usd_per_task: 1.00         # list-price estimate (free tier pays $0)
-  latency_target_ms: 120000
+  max_usd_per_task: 1.00         # list-price estimate (free tier pays $0); sub-task spend counts too
+  latency_target_ms: 120000      # median of the last 3 calls above this on a stepped-up tier -> step down
+
+# Sub-tasks: the agent can hand a piece of work to a FRESH Pi process that gets only a written spec
+# (goal, files, what is already known, when it is done), never the parent's history.
+subtasks:
+  start_tier: cheap              # then the engine and the floors decide, as for a task
+  max_depth: 2                   # a sub-task may start one more level; deeper ones are refused
+  max_spec_chars: 6000           # a longer spec is refused: the spec must stay short
+  timeout_sec: 900               # the child process is stopped after this
 
 # `/route off` or ROUTER_MODE=off pins this tier for the rest of the run.
 off_switch:

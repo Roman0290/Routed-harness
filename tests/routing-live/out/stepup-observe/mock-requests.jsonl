@@ -1,4 +1,4 @@
-{"request":1,"model":"mock-small","toolResultsInPrompt":0,"messages":2,"reasoning_effort":null,"t":"2026-12-11T16:42:02.843Z"}
-{"request":2,"model":"mock-small","toolResultsInPrompt":1,"messages":4,"reasoning_effort":null,"t":"2026-12-11T16:42:02.887Z"}
-{"request":3,"model":"mock-small","toolResultsInPrompt":2,"messages":6,"reasoning_effort":null,"t":"2026-12-11T16:42:02.914Z"}
-{"request":4,"model":"mock-small","toolResultsInPrompt":3,"messages":8,"reasoning_effort":null,"t":"2026-12-11T16:42:02.935Z"}
+{"request":1,"model":"mock-small","toolResultsInPrompt":0,"messages":2,"reasoning_effort":null,"t":"2026-12-11T21:49:34.454Z"}
+{"request":2,"model":"mock-small","toolResultsInPrompt":1,"messages":4,"reasoning_effort":null,"t":"2026-12-11T21:49:34.501Z"}
+{"request":3,"model":"mock-small","toolResultsInPrompt":2,"messages":6,"reasoning_effort":null,"t":"2026-12-11T21:49:34.545Z"}
+{"request":4,"model":"mock-small","toolResultsInPrompt":3,"messages":8,"reasoning_effort":null,"t":"2026-12-11T21:49:34.569Z"}

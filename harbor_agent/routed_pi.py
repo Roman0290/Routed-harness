@@ -35,7 +35,7 @@ from harbor.environments.base import BaseEnvironment
 from harbor.models.agent.context import AgentContext
 
 PLUGIN_DIR = Path(__file__).resolve().parent.parent / "plugin" / "router"
-PLUGIN_FILES = ("index.ts", "pricing.ts", "policy.ts", "miniyaml.ts", "limiter.ts", "engine.ts", "decide.ts", "sigfix.ts", "policy.yaml")
+PLUGIN_FILES = ("index.ts", "pricing.ts", "policy.ts", "miniyaml.ts", "limiter.ts", "engine.ts", "decide.ts", "sigfix.ts", "subtask.ts", "policy.yaml")
 EXTENSION_NAME = "copperline-router"
 # Pi's default agent dir (~/.pi/agent) and the one Harbor sets via PI_CODING_AGENT_DIR
 # when it writes a custom models.json or MCP config.
@@ -60,7 +60,8 @@ def used_today(ledger_dir: str = LEDGER_DIR, now: datetime | None = None) -> dic
     pt = now.astimezone(ZoneInfo("America/Los_Angeles"))
     day_start = pt.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
     counts: Counter[str] = Counter()
-    for f in glob.glob(os.path.join(ledger_dir, "**", "agent", "router", "trace-*.jsonl"), recursive=True):
+    # "*trace-*" also counts sub-task children ("subtrace-d1-...jsonl"): they spend the same daily quota.
+    for f in glob.glob(os.path.join(ledger_dir, "**", "agent", "router", "*trace-*.jsonl"), recursive=True):
         with open(f, encoding="utf-8") as fh:
             for line in fh:
                 if '"kind":"request"' not in line:
@@ -87,6 +88,8 @@ class RoutedPi(Pi):
     def _router_config(self) -> dict:
         cfg: dict = {
             "mode": os.environ.get("ROUTER_MODE", "observe"),
+            # Decision engine by name (plugin/router/engine.ts): rules-v1 (configs D/D2) or features-v1 (config E).
+            "engine": os.environ.get("ROUTER_ENGINE", "rules-v1"),
             # Trace goes into the agent logs dir, which Harbor copies into the trial output.
             "traceDir": str(self.environment_logs_dir / "router"),
             "usedToday": used_today(),

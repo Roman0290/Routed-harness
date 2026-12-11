@@ -1,0 +1,1 @@
+{"t":"2026-12-11T21:49:40.779Z","policy":"d61e4046e068","kind":"plugin_loaded","plugin":"0.4.0","mode":"off","engine":"rules-v1","depth":0,"parentSession":null,"inheritedFloor":null,"pool":["mock/mock-big","mock/mock-small"],"usedToday":{},"policyPath":"/lt/policy.mock.yaml","policyError":null,"node":"v24.23.0","cwd":"/workspace"}

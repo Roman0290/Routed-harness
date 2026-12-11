@@ -1,0 +1,42 @@
+# Test policy for tests/subtask-live: the limiter-live mock policy plus a payments/ floor and a subtasks section.
+version: 1
+tiers:
+  - name: cheap
+    model: mock/mock-small
+  - name: strong
+    model: mock/mock-big
+start_tier: cheap
+floors:
+  - name: review-and-plan
+    when_task_kind: [review, plan]
+    min_tier: strong
+  - name: sensitive-paths
+    when_path_prefix: [payments/, auth/]
+    min_tier: strong
+step_up:
+  signals: [tool_error, failing_tests]
+  min_distinct_signals: 2
+  within_turns: 3
+step_down:
+  calm_turns: 4
+switching:
+  require_payback: true
+  max_breakeven_calls: 5
+  min_turns_between_switches: 2
+ceilings:
+  max_usd_per_task: 1.00
+  latency_target_ms: 120000
+off_switch:
+  pinned_tier: strong
+subtasks:
+  start_tier: cheap
+  max_depth: 2
+  max_spec_chars: 6000
+  timeout_sec: 120
+rate_limits:
+  mock:
+    requests_per_minute: 10
+    requests_per_day: 100
+    input_tokens_per_minute: 1000000
+    cooldown_after_429_sec: 30
+    cooldown_after_503_sec: 10

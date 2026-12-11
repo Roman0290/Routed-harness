@@ -28,6 +28,9 @@ export interface Policy {
   ceilings: { maxUsdPerTask: number; latencyTargetMs: number };
   offSwitch: { pinnedTier: string };
   rateLimits: Record<string, RateLimit>;
+  /** Sub-task routing (a fresh Pi process that gets only a written spec). null = the policy has no
+   *  `subtasks:` section, so the sub-task tool refuses every call (never a silent default). */
+  subtasks: { startTier: string; maxDepth: number; maxSpecChars: number; timeoutSec: number } | null;
   /** sha256 of the file text, first 12 hex chars: goes into every trace record. */
   hash: string;
 }
@@ -97,7 +100,7 @@ export function parsePolicy(text: string): Policy {
   let raw: YamlValue;
   try { raw = parseYaml(text); } catch (e) { throw new PolicyError([(e as Error).message]); }
 
-  const top = c.map("policy", raw, ["version", "tiers", "start_tier", "floors", "step_up", "step_down", "switching", "ceilings", "off_switch", "rate_limits"]);
+  const top = c.map("policy", raw, ["version", "tiers", "start_tier", "floors", "step_up", "step_down", "switching", "ceilings", "off_switch", "rate_limits"], ["subtasks"]);
   if (!top) throw new PolicyError(c.problems);
 
   if (top.version !== 1) c.fail("version", `must be 1 (this loader reads version 1), got ${JSON.stringify(top.version)}`);
@@ -157,6 +160,17 @@ export function parsePolicy(text: string): Policy {
   const os = c.map("off_switch", top.off_switch, ["pinned_tier"]);
   const offSwitch = { pinnedTier: tierRef("off_switch.pinned_tier", os?.pinned_tier) };
 
+  let subtasks: Policy["subtasks"] = null;
+  if ("subtasks" in top) {
+    const st = c.map("subtasks", top.subtasks, ["start_tier", "max_depth", "max_spec_chars", "timeout_sec"]);
+    subtasks = {
+      startTier: tierRef("subtasks.start_tier", st?.start_tier),
+      maxDepth: c.int("subtasks.max_depth", st?.max_depth, 1),
+      maxSpecChars: c.int("subtasks.max_spec_chars", st?.max_spec_chars, 200),
+      timeoutSec: c.int("subtasks.timeout_sec", st?.timeout_sec, 10),
+    };
+  }
+
   const rateLimits: Record<string, RateLimit> = {};
   // Keys are "provider/model" or "provider" (free), each value is strict.
   const rlRaw = top.rate_limits;
@@ -182,7 +196,7 @@ export function parsePolicy(text: string): Policy {
 
   if (c.problems.length) throw new PolicyError(c.problems);
   return {
-    version: 1, tiers, startTier, floors, stepUp, stepDown, switching, ceilings, offSwitch, rateLimits,
+    version: 1, tiers, startTier, floors, stepUp, stepDown, switching, ceilings, offSwitch, rateLimits, subtasks,
     hash: createHash("sha256").update(text).digest("hex").slice(0, 12),
   };
 }

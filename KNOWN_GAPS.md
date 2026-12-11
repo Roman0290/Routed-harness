@@ -1,6 +1,6 @@
 # KNOWN_GAPS.md: what is missing, weak or different from the brief
 
-Written 11 Dec 2026, before the held-out runs. Each gap says what it changes about the results.
+Written 11 Dec 2026 and updated 11 Dec, 22:00 UTC (after the second freeze), before any held-out run. Each gap says what it changes about the results.
 
 ## Missing
 
@@ -8,23 +8,26 @@ Written 11 Dec 2026, before the held-out runs. Each gap says what it changes abo
    task takes 50–80 calls, so not even one A task can finish in a day. We report config B (cheap only) and
    the routed config; "cost if all calls had gone to the strong model" is an **estimate**: the same tokens
    re-priced at Hydrogen's prices. It is **not** a measured pass rate for A.
-2. **Only one engine.** The plan had a second engine (a hosted decision model, or a second rules engine).
-   It was not built: the free quota could not pay for a decision model's calls, and the time went into the
-   fixes below. The engine interface exists ([engine.ts](plugin/router/engine.ts)); `rules-v1` is the only
-   implementation.
+2. **Engine 2 exists but was never run on a task (no config E).** `features-v1` (no LLM) was added on
+   11 Dec evening, after the provisional review. It has unit tests (`engines.test.ts`: same interface,
+   swapped without a policy change, floors hold after it) but no Harbor run. On hard-looking tasks it
+   starts on Hydrogen, whose free tier is 20 requests a day. So "does the engine matter?" is **not answered**.
 3. **Far fewer tasks than planned.** The plan had 20 tuning and 20 held-out tasks. With about 500 cheap
    calls a day, we ran 9 tuning tasks (config D) plus 1 rerun (D2), and 5 held-out tasks (given by the
    program team). With 5 tasks, an exact (Clopper-Pearson) 95% interval on a pass rate is very wide (for 1/5: 0.5%–72%). Any
    difference between configs on 5 tasks is **not** statistically meaningful.
 4. **Config D was run only once per task**, not 3 times. Run-to-run noise is not measured.
-5a. **No sub-task routing (requirement 4, second level).** The router works only between LLM calls in
-   one session. It never hands a sub-task to a fresh context with a written spec. So the cheapest
-   moment to switch (a fresh context with a cold cache) is not used, and there is no spec format to show.
+5a. **Sub-task routing is new and only tested offline.** The `subtask` tool (fresh Pi process plus a
+   written spec, depth limit 2, inherited floor) was added on 11 Dec evening. It is tested in real Pi 1.8.0
+   against a fake model server (`tests/subtask-live`), not on a real task. Whether the agent calls it on
+   held-out tasks is up to the model. If it never does, the held-out runs say nothing about sub-tasks.
+   Each child has its **own** per-minute limiter. The daily count is shared through the host ledger, but
+   only between Harbor trials. The parent waits while its child runs, so they never call at the same time.
 5b. **No reasoning-effort routing.** The router changes the model, never the thinking level. It logs the
    thinking level on every call (`thinking`, `effortChangedSincePrevCall`), but we did not test whether a
    change of effort keeps Gemini's cache.
-5c. **Configs C, E and F were not run.** C (pi-jev-router) needs a Vercel AI Gateway key. E needs the
-   second engine (gap 2). F (another harness) had no free-tier budget left.
+5c. **Configs A, C, E and F were not run.** A: see gap 1. C (pi-jev-router) needs a Vercel AI Gateway
+   key. E: see gap 2. F (another harness) had no free-tier budget left.
 5d. **Text in a task can raise the cost.** One review-like sentence puts a whole task on the strong model
    (RESULTS.md §4, 20/20 tasks). Floors stop text from lowering the tier, but not from raising it.
 
@@ -43,17 +46,24 @@ Written 11 Dec 2026, before the held-out runs. Each gap says what it changes abo
    On run 4 the median error was −1%, but single calls can be further off; the limiter corrects itself
    with the size the provider reports after each call.
 
+8b. **The "stay" estimate is too low by a median of 41%** (D2, 72 calls, RESULTS §5). It assumes the
+   whole previous prompt is cached. In fact the new tool output is not, and Google's implicit cache missed
+   completely on 6 of 72 calls. The error makes step-downs harder, not easier, so it is on the safe side.
+   But a claim of "accurate estimates" would be wrong.
 8a. **Returning to an earlier model is priced as a cold cache, but it is often warm.** In D2 the step-back
    to Flash-Lite read 53,979 cached tokens on its first call. The estimate over-states the cost of
    stepping down. It is safe (it can only hold a down-switch back), but it is not accurate.
 
 ## Different from the brief or the plan
 
-9. **Freeze: a git tag plus a fingerprint file.** The tag `week1-frozen` points at the commit made right
-   after the freeze. `runs/freeze.json` (11 Dec, 20:54 UTC) holds the sha256 of every plugin, policy and
-   agent file, and the held-out script refuses to run if any of them changed
-   ([scripts/freeze.py](scripts/freeze.py)). Files added after the freeze are tests and reports only
-   (`tests/injection/`, `tests/replay/`, the .md files).
+9. **Two freezes.** First freeze: 11 Dec 20:54 UTC (tag `week1-frozen`, record
+   `runs/freeze-v1-2026-12-11T2054Z.json`). After a provisional review the same evening, the plugin was
+   changed: engine 2, the latency rule, sub-task routing, and the inherited floor for sub-tasks. It was frozen
+   again at **21:54 UTC** (`runs/freeze.json`, tag `week1-frozen-v2`). **No held-out task had run, been
+   opened or been pulled into a run before the second freeze** (`runs/harbor-jobs/` has no held-out folder
+   at that time). The held-out config is called **D3** (D2 plus these changes; engine 1 unchanged), so it is
+   not confused with the tuned D2. The tuning runs (D, D2) used the first version: none of the new code ran
+   on a tuning task. The held-out script refuses to run if any of the 14 frozen files changed.
 10. **Harbor setup changes, used for every config the same way:**
     - Node and Pi 1.8.0 are installed once into a folder that is mounted read-only into each task
       container (`--ak skip_install=true`), because downloading Node inside each container failed on this

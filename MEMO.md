@@ -1,24 +1,59 @@
-# MEMO: Does model routing pay? (draft)
+# MEMO: Should Copperline route Pi's model calls?
 
-To: VP Engineering · From: TRP2 Week 1 · Status: **draft, 11 Dec 2026; final after the held-out runs**
-
-## Short answer
-
-_To be written after the held-out runs (12 Dec)._ "Routing does not pay (yet)" is an allowed answer.
-
-## What we know already
-
-- **The harness works end to end.** A Pi agent in Harbor starts on a cheap model, steps up to a strong one
-  after two different trouble signals, steps back down when calm, and logs and prices every decision. It
-  can be switched off with one command.
-- **Cost:** in the one fully working routed run, the strong model handled 4 of 79 calls. The list-price
-  estimate was $0.36, against about $1.24 if every call had gone to the strong model (paid: $0, free tier).
-- **Quality is not shown.** We could not afford a strong-only baseline on the free tier (20 strong calls
-  a day), and 5 held-out tasks are too few to detect any quality drop.
-- **The real risk was not routing, but the provider.** Google's free tier returned "overloaded" errors in
-  bursts, which ended 6 of 9 tuning tasks before we raised the retry limits. A switch between Gemini models
-  also broke until we added signature handling. Both are fixed and tested.
+To: VP Engineering · From: Agent tooling (TRP2 Week 1) · 11 Dec 2026 · Held-out numbers added 12 Dec
 
 ## Recommendation
 
-_After the held-out runs._
+**Do not switch routing on for every team yet. Turn it on in "observe" mode for one team for two
+weeks, with a paid strong-model baseline running next to it.** Then decide with real numbers.
+
+Routing looks cheap: in our one fully working routed task, the strong model handled 4 of 79 calls, and the
+task cost **$0.36 instead of about $1.24** at list prices, about 70% less. But that is **one task**. We
+could not measure what routing costs in failed tasks: the free tier gave us 20 strong-model calls a day,
+not enough for even one strong-only task, so there is no strong baseline to compare against. You asked
+for the honest answer. Today it is: **the saving is likely, and the quality cost is unknown.**
+
+_Held-out results (5 new tasks, 12 Dec): [added after the runs: pass rate of routed vs cheap-only, cost
+per passed task, with the uncertainty]. With 5 tasks, no difference in pass rate can be statistically
+significant, so these numbers show that the system works end to end, not that quality is kept._
+
+## What routing does
+
+- Every task starts on the **cheap** model.
+- It moves to the **strong** model when the agent shows two different kinds of trouble within 3 turns
+  (for example, a failed command **and** failing tests after an edit).
+- It goes back down after 4 calm turns, but only if the switch pays back within 5 calls.
+- **Payments and auth code, code reviews and plans always run on the strong model.** No text in a ticket
+  can lower this. We tested 100 injected sentences and none got through. A sentence *can* push a task up to
+  the strong model, which costs more but never less safety.
+- The agent can hand a small job to a fresh helper agent, which gets a short written brief, not the whole
+  conversation. The helper keeps the parent's payments/auth rule.
+
+## What an engineer will see
+
+- One line per decision, for example: *"Turn 72: step up to gemini-4-hydrogen: 2 different signals in the
+  last 3 turns: tool error, failing tests."*
+- `/route` shows the last decisions in plain words.
+- At the end of each task, a receipt: models used, cost, cache hit rate, and what the same work would have
+  cost on the strong model only (marked as an estimate).
+
+## How to turn it off
+
+- In a session: type **`/route off`**. Every following call runs on the strong model.
+- For a team: set **`PI_ROUTER_MODE=off`** (or `observe`, which only logs what it would do).
+- If the rules file is broken, the router **turns itself off** and says so. It never guesses.
+
+## What went wrong, and is fixed
+
+- Google's free tier returned "overloaded" errors in bursts, which ended 6 of 9 test tasks. Fixed with
+  longer retries.
+- Switching between Google models crashed the agent until we added a missing field to the requests. Fixed
+  and tested.
+- Both are provider problems, not routing problems, but **an engineer would have blamed the router**.
+
+## What it would take to decide
+
+A paid key to run the strong model alone on the same tasks (about **$1.24 per task** at list price), and
+**about 100 tasks** to reliably see a 10-point drop in pass rate (paired test, 80% power, if routing loses
+about 12% of tasks and wins 2%). That is roughly **$125 of strong-model baseline** plus the routed runs. The
+router, its rules file and every decision record are ready for that pilot.
