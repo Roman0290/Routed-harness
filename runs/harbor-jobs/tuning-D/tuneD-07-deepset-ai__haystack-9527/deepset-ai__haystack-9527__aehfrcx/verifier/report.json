@@ -1,0 +1,36 @@
+{
+  "fail_to_pass": {
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_wrapper_serialization": "FAILED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_async_serialization_deserialization": "FAILED"
+  },
+  "pass_to_pass": {
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_split_component_path": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_split_component_path_error": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_input_mapping_type": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_input_mapping_value": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_output_mapping_type": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_output_mapping_value": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_duplicate_output_names": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_explicit_input_mapping": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_explicit_output_mapping": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_auto_input_mapping": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_auto_output_mapping": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_auto_mapping_sockets": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_run": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_run_async": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_subclass_serialization": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_non_leaf_output": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_custom_super_component_to_dict": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_custom_super_component_from_dict": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_show_delegates_to_pipeline": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_draw_delegates_to_pipeline": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_show_with_default_parameters": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_draw_with_default_parameters": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_input_types_reconciliation": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_union_type_reconciliation": "PASSED",
+    "test/core/super_component/test_super_component.py::TestSuperComponent::test_input_types_with_any": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

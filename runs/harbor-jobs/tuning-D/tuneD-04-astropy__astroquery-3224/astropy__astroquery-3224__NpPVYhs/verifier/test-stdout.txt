@@ -1,0 +1,94 @@
+Updated 0 paths from ea400dd1
+Internet access disabled
+============================= test session starts ==============================
+collecting ... collected 15 items
+
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[radius0-00h42m44.330s +41d16m07.50s] FAILED [  6%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[radius0-coordinates1] PASSED [ 13%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[0d2m0s-00h42m44.330s +41d16m07.50s] FAILED [ 20%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[0d2m0s-coordinates1] PASSED [ 26%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[width0-00h42m44.330s +41d16m07.50s] FAILED [ 33%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[width0-coordinates1] PASSED [ 40%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[0d2m0s-00h42m44.330s +41d16m07.50s] FAILED [ 46%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[0d2m0s-coordinates1] PASSED [ 53%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_polygon[polygon0] FAILED [ 60%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_polygon[polygon1] FAILED [ 66%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_query_allsky FAILED        [ 73%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_spatial_invalid[random_nonsense] FAILED [ 80%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_spatial_invalid[invalid] FAILED [ 86%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_no_catalog PASSED          [ 93%]
+astroquery/ipac/irsa/tests/test_irsa.py::test_deprecated_namespace_import_warning PASSED [100%]
+
+=================================== FAILURES ===================================
+E   astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+/testbed/astroquery/utils/commons.py:66: astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+E   astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+/testbed/astroquery/utils/commons.py:66: astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+E   astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+/testbed/astroquery/utils/commons.py:66: astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+E   astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+/testbed/astroquery/utils/commons.py:66: astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+E   ValueError
+
+The above exception was the direct cause of the following exception:
+E   ValueError: syntax error parsing angle 'm31'
+
+The above exception was the direct cause of the following exception:
+E   ValueError: Cannot parse first argument data "m31" for attribute ra
+
+During handling of the above exception, another exception occurred:
+E   astropy.coordinates.name_resolve.NameResolveError: All Sesame queries failed. Unable to retrieve coordinates. See errors per URL below: 
+     https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?m31: An attempt was made to connect to the internet by a test that was not marked `remote_data`. The requested host was: cds.unistra.fr
+    http://vizier.cfa.harvard.edu/viz-bin/nph-sesame/SNV?m31: An attempt was made to connect to the internet by a test that was not marked `remote_data`. The requested host was: vizier.cfa.harvard.edu
+/opt/conda/envs/testbed/lib/python3.13/site-packages/astropy/coordinates/name_resolve.py:196: astropy.coordinates.name_resolve.NameResolveError: All Sesame queries failed. Unable to retrieve coordinates. See errors per URL below:
+E   ValueError
+
+The above exception was the direct cause of the following exception:
+E   ValueError: syntax error parsing angle 'm31'
+
+The above exception was the direct cause of the following exception:
+E   ValueError: Cannot parse first argument data "m31" for attribute ra
+
+During handling of the above exception, another exception occurred:
+E   astropy.coordinates.name_resolve.NameResolveError: All Sesame queries failed. Unable to retrieve coordinates. See errors per URL below: 
+     https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?m31: An attempt was made to connect to the internet by a test that was not marked `remote_data`. The requested host was: cds.unistra.fr
+    http://vizier.cfa.harvard.edu/viz-bin/nph-sesame/SNV?m31: An attempt was made to connect to the internet by a test that was not marked `remote_data`. The requested host was: vizier.cfa.harvard.edu
+/opt/conda/envs/testbed/lib/python3.13/site-packages/astropy/coordinates/name_resolve.py:196: astropy.coordinates.name_resolve.NameResolveError: All Sesame queries failed. Unable to retrieve coordinates. See errors per URL below:
+E   ValueError
+
+The above exception was the direct cause of the following exception:
+E   ValueError: syntax error parsing angle 'm31'
+
+The above exception was the direct cause of the following exception:
+E   ValueError: Cannot parse first argument data "m31" for attribute ra
+
+During handling of the above exception, another exception occurred:
+E   astropy.coordinates.name_resolve.NameResolveError: All Sesame queries failed. Unable to retrieve coordinates. See errors per URL below: 
+     https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?m31: An attempt was made to connect to the internet by a test that was not marked `remote_data`. The requested host was: cds.unistra.fr
+    http://vizier.cfa.harvard.edu/viz-bin/nph-sesame/SNV?m31: An attempt was made to connect to the internet by a test that was not marked `remote_data`. The requested host was: vizier.cfa.harvard.edu
+/opt/conda/envs/testbed/lib/python3.13/site-packages/astropy/coordinates/name_resolve.py:196: astropy.coordinates.name_resolve.NameResolveError: All Sesame queries failed. Unable to retrieve coordinates. See errors per URL below:
+E   astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+/testbed/astroquery/utils/commons.py:66: astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+E   astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+/testbed/astroquery/utils/commons.py:66: astroquery.exceptions.InputWarning: Coordinate string is being interpreted as an ICRS coordinate.
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[radius0-coordinates1]
+PASSED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[0d2m0s-coordinates1]
+PASSED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[width0-coordinates1]
+PASSED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[0d2m0s-coordinates1]
+PASSED astroquery/ipac/irsa/tests/test_irsa.py::test_no_catalog
+PASSED astroquery/ipac/irsa/tests/test_irsa.py::test_deprecated_namespace_import_warning
+FAILED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[radius0-00h42m44.330s +41d16m07.50s]
+FAILED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[0d2m0s-00h42m44.330s +41d16m07.50s]
+FAILED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[width0-00h42m44.330s +41d16m07.50s]
+FAILED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[0d2m0s-00h42m44.330s +41d16m07.50s]
+FAILED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_polygon[polygon0]
+FAILED astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_polygon[polygon1]
+FAILED astroquery/ipac/irsa/tests/test_irsa.py::test_query_allsky - astropy.c...
+FAILED astroquery/ipac/irsa/tests/test_irsa.py::test_spatial_invalid[random_nonsense]
+FAILED astroquery/ipac/irsa/tests/test_irsa.py::test_spatial_invalid[invalid]
+========================= 9 failed, 6 passed in 2.59s ==========================
+Updated 1 path from ea400dd1
+SWE-rebench results:
+FAILED

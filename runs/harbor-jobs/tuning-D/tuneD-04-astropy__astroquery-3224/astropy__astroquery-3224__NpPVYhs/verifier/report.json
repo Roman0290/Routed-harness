@@ -1,0 +1,18 @@
+{
+  "fail_to_pass": {
+    "astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_polygon[polygon0]": "FAILED",
+    "astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_polygon[polygon1]": "FAILED",
+    "astroquery/ipac/irsa/tests/test_irsa.py::test_query_allsky": "FAILED"
+  },
+  "pass_to_pass": {
+    "astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[radius0-coordinates1]": "PASSED",
+    "astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_cone[0d2m0s-coordinates1]": "PASSED",
+    "astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[width0-coordinates1]": "PASSED",
+    "astroquery/ipac/irsa/tests/test_irsa.py::test_query_region_box[0d2m0s-coordinates1]": "PASSED",
+    "astroquery/ipac/irsa/tests/test_irsa.py::test_no_catalog": "PASSED",
+    "astroquery/ipac/irsa/tests/test_irsa.py::test_deprecated_namespace_import_warning": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

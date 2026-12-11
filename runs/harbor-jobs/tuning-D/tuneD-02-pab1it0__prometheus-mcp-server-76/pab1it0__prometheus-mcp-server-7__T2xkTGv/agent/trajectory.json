@@ -1,0 +1,1301 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a2646e-5b35-766e-8f50-f174bd2803c8",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-3.5-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T09:28:04.465Z",
+      "source": "user",
+      "message": "[Bug]: get_metric_metadata\n### Pre-submission Checklist\n\n- [x] I have searched existing issues to ensure this bug hasn't been reported before\n- [x] I have checked the documentation and this appears to be a bug, not a configuration issue\n- [x] I can reproduce this issue consistently\n\n### Priority Level\n\nMedium - Moderate impact on functionality\n\n### Bug Description\n\nHi, \n\nThere is a bug in get_metric_metadata: \n\nhttps://github.com/pab1it0/prometheus-mcp-server/blob/main/src/prometheus_mcp_server/server.py#L274C18-L274C26\n\nFor most Prometheus versions, it should be `return data[\"data\"]` instead. \n\n\n### Steps to Reproduce\n\n1. Setup Prometheus\n2. Setup Prometheus MCP Server\n3. Tool call get_metric_metadata\n\n\n### Expected Behavior\n\nExpected to return metadata for one metric or all the metrics\n\n### Actual Behavior\n\n`KeyError: 'metadata'`\n\n### Affected Component\n\nPrometheus Integration (queries, metrics, API calls)\n\n### Operating System\n\nDocker Container\n\n### Python Version\n\n3.12\n\n### Prometheus MCP Server Version\n\nlatest\n\n### Prometheus Version\n\n_No response_\n\n### Transport Mode\n\nstdio (default)\n\n### Configuration\n\n```bash\n\n```\n\n### Error Logs\n\n```text\n\n```\n\n### PromQL Query (if applicable)\n\n```promql\n\n```\n\n### Workaround\n\n_No response_\n\n### Additional Context\n\n_No response_\n\n### Contribution\n\n- [ ] I would be willing to submit a pull request to fix this issue",
+      "extra": {
+        "pi_event_id": "aef205dc",
+        "pi_parent_id": "6c8815f6"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T09:28:09.968Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7bfdeda6",
+        "pi_parent_id": "aef205dc",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T09:28:22.305Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_12054614571929898172",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": null,
+            "command": "git status"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_12054614571929898172",
+            "content": "Not currently on any branch.\nnothing to commit, working tree clean",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1693,
+        "completion_tokens": 49,
+        "cached_tokens": 0,
+        "cost_usd": 0.0006303999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 30,
+          "pi_total_tokens": 1742
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "22191048",
+        "pi_parent_id": "4d2ba4a8",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "NMIba_zAN6rDvdIP_NLc-As",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T09:28:23.540Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5458967061378133474",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find . -name \"server.py\"",
+            "timeout": null
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5458967061378133474",
+            "content": "./src/prometheus_mcp_server/server.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1764,
+        "completion_tokens": 45,
+        "cached_tokens": 0,
+        "cost_usd": 0.0006416999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 1809
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5969b52c",
+        "pi_parent_id": "07d760c4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "NsIba8ScNaaWvdIPgvrVsQQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T09:28:24.936Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_146887270135017016",
+          "function_name": "read",
+          "arguments": {
+            "limit": 100,
+            "offset": 230,
+            "path": "src/prometheus_mcp_server/server.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_146887270135017016",
+            "content": "\"step\": step\n    }\n    \n    logger.info(\"Executing range query\", query=query, start=start, end=end, step=step)\n    data = make_prometheus_request(\"query_range\", params=params)\n    \n    result = {\n        \"resultType\": data[\"resultType\"],\n        \"result\": data[\"result\"]\n    }\n    \n    logger.info(\"Range query completed\", \n                query=query, \n                result_type=data[\"resultType\"], \n                result_count=len(data[\"result\"]) if isinstance(data[\"result\"], list) else 1)\n    \n    return result\n\n@mcp.tool(description=\"List all available metrics in Prometheus\")\nasync def list_metrics() -> List[str]:\n    \"\"\"Retrieve a list of all metric names available in Prometheus.\n    \n    Returns:\n        List of metric names as strings\n    \"\"\"\n    logger.info(\"Listing available metrics\")\n    data = make_prometheus_request(\"label/__name__/values\")\n    logger.info(\"Metrics list retrieved\", metric_count=len(data))\n    return data\n\n@mcp.tool(description=\"Get metadata for a specific metric\")\nasync def get_metric_metadata(metric: str) -> List[Dict[str, Any]]:\n    \"\"\"Get metadata about a specific metric.\n    \n    Args:\n        metric: The name of the metric to retrieve metadata for\n        \n    Returns:\n        List of metadata entries for the metric\n    \"\"\"\n    logger.info(\"Retrieving metric metadata\", metric=metric)\n    params = {\"metric\": metric}\n    data = make_prometheus_request(\"metadata\", params=params)\n    logger.info(\"Metric metadata retrieved\", metric=metric, metadata_count=len(data[\"metadata\"]))\n    return data[\"metadata\"]\n\n@mcp.tool(description=\"Get information about all scrape targets\")\nasync def get_targets() -> Dict[str, List[Dict[str, Any]]]:\n    \"\"\"Get information about all Prometheus scrape targets.\n    \n    Returns:\n        Dictionary with active and dropped targets information\n    \"\"\"\n    logger.info(\"Retrieving scrape targets information\")\n    data = make_prometheus_request(\"targets\")\n    \n    result = {\n        \"activeTargets\": data[\"activeTargets\"],\n        \"droppedTargets\": data[\"droppedTargets\"]\n    }\n    \n    logger.info(\"Scrape targets retrieved\", \n                active_targets=len(data[\"activeTargets\"]), \n                dropped_targets=len(data[\"droppedTargets\"]))\n    \n    return result\n\nif __name__ == \"__main__\":\n    logger.info(\"Starting Prometheus MCP Server\", mode=\"direct\")\n    mcp.run()",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1830,
+        "completion_tokens": 66,
+        "cached_tokens": 0,
+        "cost_usd": 0.000714,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 29,
+          "pi_total_tokens": 1896
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7bd4071f",
+        "pi_parent_id": "a92e51f9",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "OMIba-PMDJ3m7M8PvZXn-QM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-11T09:28:25.911Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5742675068813829319",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "limit": 100,
+            "path": "src/prometheus_mcp_server/server.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5742675068813829319",
+            "content": "#!/usr/bin/env python\n\nimport os\nimport json\nfrom typing import Any, Dict, List, Optional, Union\nfrom dataclasses import dataclass\nimport time\nfrom datetime import datetime, timedelta\nfrom enum import Enum\n\nimport dotenv\nimport requests\nfrom fastmcp import FastMCP\nfrom prometheus_mcp_server.logging_config import get_logger\n\ndotenv.load_dotenv()\nmcp = FastMCP(\"Prometheus MCP\")\n\n# Get logger instance\nlogger = get_logger()\n\n# Health check tool for Docker containers and monitoring\n@mcp.tool(description=\"Health check endpoint for container monitoring and status verification\")\nasync def health_check() -> Dict[str, Any]:\n    \"\"\"Return health status of the MCP server and Prometheus connection.\n    \n    Returns:\n        Health status including service information, configuration, and connectivity\n    \"\"\"\n    try:\n        health_status = {\n            \"status\": \"healthy\",\n            \"service\": \"prometheus-mcp-server\", \n            \"version\": \"1.2.3\",\n            \"timestamp\": datetime.utcnow().isoformat(),\n            \"transport\": config.mcp_server_config.mcp_server_transport if config.mcp_server_config else \"stdio\",\n            \"configuration\": {\n                \"prometheus_url_configured\": bool(config.url),\n                \"authentication_configured\": bool(config.username or config.token),\n                \"org_id_configured\": bool(config.org_id)\n            }\n        }\n        \n        # Test Prometheus connectivity if configured\n        if config.url:\n            try:\n                # Quick connectivity test\n                make_prometheus_request(\"query\", params={\"query\": \"up\", \"time\": str(int(time.time()))})\n                health_status[\"prometheus_connectivity\"] = \"healthy\"\n                health_status[\"prometheus_url\"] = config.url\n            except Exception as e:\n                health_status[\"prometheus_connectivity\"] = \"unhealthy\"\n                health_status[\"prometheus_error\"] = str(e)\n                health_status[\"status\"] = \"degraded\"\n        else:\n            health_status[\"status\"] = \"unhealthy\"\n            health_status[\"error\"] = \"PROMETHEUS_URL not configured\"\n        \n        logger.info(\"Health check completed\", status=health_status[\"status\"])\n        return health_status\n        \n    except Exception as e:\n        logger.error(\"Health check failed\", error=str(e))\n        return {\n            \"status\": \"unhealthy\",\n            \"service\": \"prometheus-mcp-server\",\n            \"error\": str(e),\n            \"timestamp\": datetime.utcnow().isoformat()\n        }\n\n\nclass TransportType(str, Enum):\n    \"\"\"Supported MCP server transport types.\"\"\"\n\n    STDIO = \"stdio\"\n    HTTP = \"http\"\n    SSE = \"sse\"\n\n    @classmethod\n    def values(cls) -> list[str]:\n        \"\"\"Get all valid transport values.\"\"\"\n        return [transport.value for transport in cls]\n\n@dataclass\nclass MCPServerConfig:\n    \"\"\"Global Configuration for MCP.\"\"\"\n    mcp_server_transport: TransportType = None\n    mcp_bind_host: str = None\n    mcp_bind_port: int = None\n\n    def __post_init__(self):\n        \"\"\"Validate mcp configuration.\"\"\"\n        if not self.mcp_server_transport:\n            raise ValueError(\"MCP SERVER TRANSPORT is required\")\n        if not self.mcp_bind_host:\n            raise ValueError(f\"MCP BIND HOST is required\")\n        if not self.mcp_bind_port:\n            raise ValueError(f\"MCP BIND PORT is required\")\n\n@dataclass\n\n[200 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2517,
+        "completion_tokens": 86,
+        "cached_tokens": 0,
+        "cost_usd": 0.0009701,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 51,
+          "pi_total_tokens": 2603
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "358ea1ae",
+        "pi_parent_id": "5ddd097b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "OcIba5KRF8GZvdIPmMDWgAg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-11T09:28:29.922Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15687987497485641534",
+          "function_name": "read",
+          "arguments": {
+            "offset": 101,
+            "limit": 130,
+            "path": "src/prometheus_mcp_server/server.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15687987497485641534",
+            "content": "class PrometheusConfig:\n    url: str\n    # Optional credentials\n    username: Optional[str] = None\n    password: Optional[str] = None\n    token: Optional[str] = None\n    # Optional Org ID for multi-tenant setups\n    org_id: Optional[str] = None\n    # Optional Custom MCP Server Configuration\n    mcp_server_config: Optional[MCPServerConfig] = None\n\nconfig = PrometheusConfig(\n    url=os.environ.get(\"PROMETHEUS_URL\", \"\"),\n    username=os.environ.get(\"PROMETHEUS_USERNAME\", \"\"),\n    password=os.environ.get(\"PROMETHEUS_PASSWORD\", \"\"),\n    token=os.environ.get(\"PROMETHEUS_TOKEN\", \"\"),\n    org_id=os.environ.get(\"ORG_ID\", \"\"),\n    mcp_server_config=MCPServerConfig(\n        mcp_server_transport=os.environ.get(\"PROMETHEUS_MCP_SERVER_TRANSPORT\", \"stdio\").lower(),\n        mcp_bind_host=os.environ.get(\"PROMETHEUS_MCP_BIND_HOST\", \"127.0.0.1\"),\n        mcp_bind_port=int(os.environ.get(\"PROMETHEUS_MCP_BIND_PORT\", \"8080\"))\n    )\n)\n\ndef get_prometheus_auth():\n    \"\"\"Get authentication for Prometheus based on provided credentials.\"\"\"\n    if config.token:\n        return {\"Authorization\": f\"Bearer {config.token}\"}\n    elif config.username and config.password:\n        return requests.auth.HTTPBasicAuth(config.username, config.password)\n    return None\n\ndef make_prometheus_request(endpoint, params=None):\n    \"\"\"Make a request to the Prometheus API with proper authentication and headers.\"\"\"\n    if not config.url:\n        logger.error(\"Prometheus configuration missing\", error=\"PROMETHEUS_URL not set\")\n        raise ValueError(\"Prometheus configuration is missing. Please set PROMETHEUS_URL environment variable.\")\n\n    url = f\"{config.url.rstrip('/')}/api/v1/{endpoint}\"\n    auth = get_prometheus_auth()\n    headers = {}\n\n    if isinstance(auth, dict):  # Token auth is passed via headers\n        headers.update(auth)\n        auth = None  # Clear auth for requests.get if it's already in headers\n    \n    # Add OrgID header if specified\n    if config.org_id:\n        headers[\"X-Scope-OrgID\"] = config.org_id\n\n    try:\n        logger.debug(\"Making Prometheus API request\", endpoint=endpoint, url=url, params=params)\n        \n        # Make the request with appropriate headers and auth\n        response = requests.get(url, params=params, auth=auth, headers=headers)\n        \n        response.raise_for_status()\n        result = response.json()\n        \n        if result[\"status\"] != \"success\":\n            error_msg = result.get('error', 'Unknown error')\n            logger.error(\"Prometheus API returned error\", endpoint=endpoint, error=error_msg, status=result[\"status\"])\n            raise ValueError(f\"Prometheus API error: {error_msg}\")\n        \n        data_field = result.get(\"data\", {})\n        if isinstance(data_field, dict):\n            result_type = data_field.get(\"resultType\")\n        else:\n            result_type = \"list\"\n        logger.debug(\"Prometheus API request successful\", endpoint=endpoint, result_type=result_type)\n        return result[\"data\"]\n    \n    except requests.exceptions.RequestException as e:\n        logger.error(\"HTTP request to Prometheus failed\", endpoint=endpoint, url=url, error=str(e), error_type=type(e).__name__)\n        raise\n    except json.JSONDecodeError as e:\n        logger.error(\"Failed to parse Prometheus response as JSON\", endpoint=endpoint, url=url, error=str(e))\n        raise ValueError(f\"Invalid JSON response from Prometheus: {str(e)}\")\n    except Exception as e:\n        logger.error(\"Unexpected error during Prometheus request\", endpoint=endpoint, url=url, error=str(e), error_type=type(e).__name__)\n        raise\n\n@mcp.tool(description=\"Execute a PromQL instant query against Prometheus\")\nasync def execute_query(query: str, time: Optional[str] = None) -> Dict[str, Any]:\n    \"\"\"Execute an instant query against Prometheus.\n    \n    Args:\n        query: PromQL query string\n        time: Optional RFC3339 or Unix timestamp (default: current time)\n        \n    Returns:\n        Query result with type (vector, matrix, scalar, string) and values\n    \"\"\"\n    params = {\"query\": query}\n    if time:\n        params[\"time\"] = time\n    \n    logger.info(\"Executing instant query\", query=query, time=time)\n    data = make_prometheus_request(\"query\", params=params)\n    \n    result = {\n        \"resultType\": data[\"resultType\"],\n        \"result\": data[\"result\"]\n    }\n    \n    logger.info(\"Instant query completed\", \n                query=query, \n                result_type=data[\"resultType\"], \n                result_count=len(data[\"result\"]) if isinstance(data[\"result\"], list) else 1)\n    \n    return result\n\n@mcp.tool(description=\"Execute a PromQL range query with start time, end time, and step interval\")\nasync def execute_range_query(query: str, start: str, end: str, step: str) -> Dict[str, Any]:\n    \"\"\"Execute a range query against Prometheus.\n    \n    Args:\n        query: PromQL query string\n        start: Start time as RFC3339 or Unix timestamp\n        end: End time as RFC3339 or Unix timestamp\n        step: Query resolution step width (e.g., '15s', '1m', '1h')\n        \n    Returns:\n        Range query result with type (usually matrix) and values over time\n    \"\"\"\n    params = {\n        \"query\": query,\n        \"start\": start,\n        \"end\": end,\n        \"step\": step\n\n[70 more lines in file. Use offset=231 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3475,
+        "completion_tokens": 66,
+        "cached_tokens": 0,
+        "cost_usd": 0.0012075,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 29,
+          "pi_total_tokens": 3541
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4f86e6de",
+        "pi_parent_id": "bd7f38ef",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "OsIba-u3Ieyf3boPgPXu2AQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-11T09:28:31.148Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4237e4f7",
+        "pi_parent_id": "45b3542b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-11T09:28:43.739Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5808201141851664371",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "pytest"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5808201141851664371",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nconfigfile: pyproject.toml\ntestpaths: tests\nplugins: asyncio-1.3.0, anyio-4.13.0, cov-7.1.0, mock-3.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 74 items\n\ntests/test_docker_integration.py sssssssssssss                           [ 17%]\ntests/test_logging_config.py ....                                        [ 22%]\ntests/test_main.py ...............                                       [ 43%]\ntests/test_mcp_protocol_compliance.py ................F....              [ 71%]\ntests/test_server.py ...............                                     [ 91%]\ntests/test_tools.py ......                                               [100%]\n\n=================================== FAILURES ===================================\n_________ TestMCPProtocolVersioning.test_tool_descriptions_are_present _________\n\nself = <test_mcp_protocol_compliance.TestMCPProtocolVersioning object at 0x73bf657f5f90>\nmock_request = <MagicMock name='make_prometheus_request' id='127265875711312'>\n\n    @patch('test_mcp_protocol_compliance.make_prometheus_request')\n    @pytest.mark.asyncio\n    async def test_tool_descriptions_are_present(self, mock_request):\n        \"\"\"Test that all MCP tools have proper descriptions.\"\"\"\n        # All tools should be registered with descriptions\n        tools = [\n            execute_query,\n            execute_range_query,\n            list_metrics,\n            get_metric_metadata,\n            get_targets,\n            health_check\n        ]\n    \n        for tool in tools:\n            # Each tool should have a description (FastMCP tools have description attribute)\n>           assert hasattr(tool, 'description')\nE           AssertionError: assert False\nE            +  where False = hasattr(<function execute_query at 0x73bf66c8a200>, 'description')\n\ntests/test_mcp_protocol_compliance.py:448: AssertionError\n=============================== warnings summary ===============================\ntests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_health_check_tool_signature\ntests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_configuration_errors\ntests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_connectivity_errors\ntests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_error_response_format\n  /testbed/tests/test_mcp_protocol_compliance.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    \"timestamp\": datetime.utcnow().isoformat(),\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.13.13-final-0 _______________\n\nName                                          Stmts   Miss Branch BrPart  Cover   Missing\n-----------------------------------------------------------------------------------------\nsrc/prometheus_mcp_server/__init__.py             1      0      0      0 100.0%\nsrc/prometheus_mcp_server/logging_config.py      11      0      0      0 100.0%\nsrc/prometheus_mcp_server/main.py                40      1     16      2  94.6%   12, 38->50\nsrc/prometheus_mcp_server/server.py             135     18     18      0  86.9%   30-64\n-----------------------------------------------------------------------------------------\nTOTAL                                           187     19     34      2  89.6%\nRequired test coverage of 89.0% reached. Total coverage: 89.59%\n=========================== short test summary info ============================\nFAILED tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_tool_descriptions_are_present\n============= 1 failed, 60 passed, 13 skipped, 4 warnings in 4.01s =============\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5010,
+        "completion_tokens": 194,
+        "cached_tokens": 2007,
+        "cost_usd": 0.00144611,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 175,
+          "pi_total_tokens": 5204
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5bc944de",
+        "pi_parent_id": "8741efa2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "SsIba-3jKpzaxs0P8p6FuAs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-11T09:28:54.801Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Investigating metric metadata bug**\n\nI am diving into the `get_metric_metadata` implementation and its corresponding tests to isolate the specific failure described in the bug report. By tracing the code path in that module, I aim to pinpoint where the metadata retrieval breaks down and formulate a precise fix.\n\n**Analyzing Prometheus API metadata response**\n\nI am examining the Prometheus API documentation alongside our `get_metric_metadata` tool implementation. By inspecting the `make_prometheus_request` helper, I noticed a discrepancy in how we access the nested payload. I need to verify whether `data[\"metadata\"]` aligns with the actual structure returned by the endpoint.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5705865188805392317",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "git grep \"get_metric_metadata\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5705865188805392317",
+            "content": "README.md:| `get_metric_metadata` | Discovery | Get metadata for a specific metric |\ndocs/api_reference.md:#### `get_metric_metadata`\ndocs/api_reference.md:Used by `get_metric_metadata` to retrieve metadata about metrics.\ndocs/usage.md:#### `get_metric_metadata`\ndocs/usage.md:Use the get_metric_metadata tool to get information about the 'http_requests_total' metric.\ndocs/usage.md:3. `get_metric_metadata` to understand what each metric represents\nsrc/prometheus_mcp_server/server.py:async def get_metric_metadata(metric: str) -> List[Dict[str, Any]]:\ntests/test_mcp_protocol_compliance.py:    execute_query, execute_range_query, list_metrics, get_metric_metadata, get_targets, health_check\ntests/test_mcp_protocol_compliance.py:async def get_metric_metadata_wrapper(metric: str):\ntests/test_mcp_protocol_compliance.py:    \"\"\"Wrapper to test get_metric_metadata functionality.\"\"\"\ntests/test_mcp_protocol_compliance.py:    async def test_get_metric_metadata_tool_signature(self, mock_request, mock_metadata_response):\ntests/test_mcp_protocol_compliance.py:        \"\"\"Test get_metric_metadata tool has correct MCP signature.\"\"\"\ntests/test_mcp_protocol_compliance.py:        result = await get_metric_metadata_wrapper(\"up\")\ntests/test_mcp_protocol_compliance.py:            {\"metadata\": {\"metric1\": [{\"type\": \"gauge\", \"help\": \"test\"}]}},  # get_metric_metadata\ntests/test_mcp_protocol_compliance.py:            (get_metric_metadata_wrapper, (\"metric1\",)),\ntests/test_mcp_protocol_compliance.py:            get_metric_metadata,\ntests/test_tools.py:from prometheus_mcp_server.server import mcp, execute_query, execute_range_query, list_metrics, get_metric_metadata, get_targets\ntests/test_tools.py:async def test_get_metric_metadata(mock_make_request):\ntests/test_tools.py:    \"\"\"Test the get_metric_metadata tool.\"\"\"\ntests/test_tools.py:        result = await client.call_tool(\"get_metric_metadata\", {\"metric\":\"up\"})",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6314,
+        "completion_tokens": 763,
+        "cached_tokens": 4024,
+        "cost_usd": 0.00271522,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 736,
+          "pi_total_tokens": 7077
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3902cfbf",
+        "pi_parent_id": "daf8cbf4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "VMIba9CUJsGZvdIPmMDWgAg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-11T09:28:56.954Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_743147582153685868",
+          "function_name": "read",
+          "arguments": {
+            "limit": 100,
+            "path": "tests/test_tools.py",
+            "offset": 1
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_743147582153685868",
+            "content": "\"\"\"Tests for the MCP tools functionality.\"\"\"\n\nimport pytest\nimport json\nfrom unittest.mock import patch, MagicMock\nfrom fastmcp import Client\nfrom prometheus_mcp_server.server import mcp, execute_query, execute_range_query, list_metrics, get_metric_metadata, get_targets\n\n@pytest.fixture\ndef mock_make_request():\n    \"\"\"Mock the make_prometheus_request function.\"\"\"\n    with patch(\"prometheus_mcp_server.server.make_prometheus_request\") as mock:\n        yield mock\n\n@pytest.mark.asyncio\nasync def test_execute_query(mock_make_request):\n    \"\"\"Test the execute_query tool.\"\"\"\n    # Setup\n    mock_make_request.return_value = {\n        \"resultType\": \"vector\",\n        \"result\": [{\"metric\": {\"__name__\": \"up\"}, \"value\": [1617898448.214, \"1\"]}]\n    }\n\n    async with Client(mcp) as client:\n        # Execute\n        result = await client.call_tool(\"execute_query\", {\"query\":\"up\"})\n\n        # Verify\n        mock_make_request.assert_called_once_with(\"query\", params={\"query\": \"up\"})\n        assert result.data[\"resultType\"] == \"vector\"\n        assert len(result.data[\"result\"]) == 1\n\n@pytest.mark.asyncio\nasync def test_execute_query_with_time(mock_make_request):\n    \"\"\"Test the execute_query tool with a specified time.\"\"\"\n    # Setup\n    mock_make_request.return_value = {\n        \"resultType\": \"vector\",\n        \"result\": [{\"metric\": {\"__name__\": \"up\"}, \"value\": [1617898448.214, \"1\"]}]\n    }\n\n    async with Client(mcp) as client:\n        # Execute\n        result = await client.call_tool(\"execute_query\", {\"query\":\"up\", \"time\":\"2023-01-01T00:00:00Z\"})\n        \n        # Verify\n        mock_make_request.assert_called_once_with(\"query\", params={\"query\": \"up\", \"time\": \"2023-01-01T00:00:00Z\"})\n        assert result.data[\"resultType\"] == \"vector\"\n\n@pytest.mark.asyncio\nasync def test_execute_range_query(mock_make_request):\n    \"\"\"Test the execute_range_query tool.\"\"\"\n    # Setup\n    mock_make_request.return_value = {\n        \"resultType\": \"matrix\",\n        \"result\": [{\n            \"metric\": {\"__name__\": \"up\"},\n            \"values\": [\n                [1617898400, \"1\"],\n                [1617898415, \"1\"]\n            ]\n        }]\n    }\n\n    async with Client(mcp) as client:\n        # Execute\n        result = await client.call_tool(\n            \"execute_range_query\",{\n            \"query\": \"up\", \n            \"start\": \"2023-01-01T00:00:00Z\", \n            \"end\": \"2023-01-01T01:00:00Z\", \n            \"step\": \"15s\"\n        })\n\n        # Verify\n        mock_make_request.assert_called_once_with(\"query_range\", params={\n            \"query\": \"up\",\n            \"start\": \"2023-01-01T00:00:00Z\",\n            \"end\": \"2023-01-01T01:00:00Z\",\n            \"step\": \"15s\"\n        })\n        assert result.data[\"resultType\"] == \"matrix\"\n        assert len(result.data[\"result\"]) == 1\n        assert len(result.data[\"result\"][0][\"values\"]) == 2\n\n@pytest.mark.asyncio\nasync def test_list_metrics(mock_make_request):\n    \"\"\"Test the list_metrics tool.\"\"\"\n    # Setup\n    mock_make_request.return_value = [\"up\", \"go_goroutines\", \"http_requests_total\"]\n\n    async with Client(mcp) as client:\n        # Execute\n        result = await client.call_tool(\"list_metrics\", {})\n\n        # Verify\n        mock_make_request.assert_called_once_with(\"label/__name__/values\")\n        assert result.data == [\"up\", \"go_goroutines\", \"http_requests_total\"]\n\n@pytest.mark.asyncio\n\n[44 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7794,
+        "completion_tokens": 66,
+        "cached_tokens": 4102,
+        "cost_usd": 0.00139566,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 36,
+          "pi_total_tokens": 7860
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "16c13e61",
+        "pi_parent_id": "4048fc34",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "WMIba-L8CeS7kdUPsrHcsQg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-11T09:28:58.790Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8033707091367948978",
+          "function_name": "read",
+          "arguments": {
+            "path": "tests/test_tools.py",
+            "limit": 50,
+            "offset": 101
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8033707091367948978",
+            "content": "async def test_get_metric_metadata(mock_make_request):\n    \"\"\"Test the get_metric_metadata tool.\"\"\"\n    # Setup\n    mock_make_request.return_value = {\"metadata\": [\n        {\"metric\": \"up\", \"type\": \"gauge\", \"help\": \"Up indicates if the scrape was successful\", \"unit\": \"\"}\n    ]}\n\n    async with Client(mcp) as client:\n        # Execute\n        result = await client.call_tool(\"get_metric_metadata\", {\"metric\":\"up\"})\n\n        payload = result.content[0].text\n        json_data = json.loads(payload)\n\n        # Verify\n        mock_make_request.assert_called_once_with(\"metadata\", params={\"metric\": \"up\"})\n        assert len(json_data) == 1\n        assert json_data[0][\"metric\"] == \"up\"\n        assert json_data[0][\"type\"] == \"gauge\"\n\n@pytest.mark.asyncio\nasync def test_get_targets(mock_make_request):\n    \"\"\"Test the get_targets tool.\"\"\"\n    # Setup\n    mock_make_request.return_value = {\n        \"activeTargets\": [\n            {\"discoveredLabels\": {\"__address__\": \"localhost:9090\"}, \"labels\": {\"job\": \"prometheus\"}, \"health\": \"up\"}\n        ],\n        \"droppedTargets\": []\n    }\n\n    async with Client(mcp) as client:\n        # Execute\n        result = await client.call_tool(\"get_targets\",{})\n\n        payload = result.content[0].text\n        json_data = json.loads(payload)\n\n        # Verify\n        mock_make_request.assert_called_once_with(\"targets\")\n        assert len(json_data[\"activeTargets\"]) == 1\n        assert json_data[\"activeTargets\"][0][\"health\"] == \"up\"\n        assert len(json_data[\"droppedTargets\"]) == 0",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8986,
+        "completion_tokens": 54,
+        "cached_tokens": 6146,
+        "cost_usd": 0.00117138,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 23,
+          "pi_total_tokens": 9040
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5231ff86",
+        "pi_parent_id": "cb0d984d",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "WcIba-a-PLbdxs0Pl4DQoAU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-11T09:29:00.251Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1611780500602419168",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "path": "tests/test_mcp_protocol_compliance.py",
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1611780500602419168",
+            "content": "\"\"\"Tests for MCP protocol compliance and tool functionality.\"\"\"\n\nimport pytest\nimport json\nimport asyncio\nfrom unittest.mock import patch, MagicMock, AsyncMock\nfrom datetime import datetime\nfrom prometheus_mcp_server import server\nfrom prometheus_mcp_server.server import (\n    make_prometheus_request, get_prometheus_auth, config, TransportType,\n    execute_query, execute_range_query, list_metrics, get_metric_metadata, get_targets, health_check\n)\n\n# Test the MCP tools by testing them through async wrappers\nasync def execute_query_wrapper(query: str, time=None):\n    \"\"\"Wrapper to test execute_query functionality.\"\"\"\n    params = {\"query\": query}\n    if time:\n        params[\"time\"] = time\n    data = make_prometheus_request(\"query\", params=params)\n    return {\"resultType\": data[\"resultType\"], \"result\": data[\"result\"]}\n\nasync def execute_range_query_wrapper(query: str, start: str, end: str, step: str):\n    \"\"\"Wrapper to test execute_range_query functionality.\"\"\"  \n    params = {\"query\": query, \"start\": start, \"end\": end, \"step\": step}\n    data = make_prometheus_request(\"query_range\", params=params)\n    return {\"resultType\": data[\"resultType\"], \"result\": data[\"result\"]}\n\nasync def list_metrics_wrapper():\n    \"\"\"Wrapper to test list_metrics functionality.\"\"\"\n    return make_prometheus_request(\"label/__name__/values\")\n\nasync def get_metric_metadata_wrapper(metric: str):\n    \"\"\"Wrapper to test get_metric_metadata functionality.\"\"\"\n    params = {\"metric\": metric}\n    data = make_prometheus_request(\"metadata\", params=params)\n    return data[\"metadata\"][metric]\n\nasync def get_targets_wrapper():\n    \"\"\"Wrapper to test get_targets functionality.\"\"\"\n    data = make_prometheus_request(\"targets\")\n    return {\"activeTargets\": data[\"activeTargets\"], \"droppedTargets\": data[\"droppedTargets\"]}\n\nasync def health_check_wrapper():\n    \"\"\"Wrapper to test health_check functionality.\"\"\"\n    try:\n        health_status = {\n            \"status\": \"healthy\",\n            \"service\": \"prometheus-mcp-server\", \n            \"version\": \"1.2.3\",\n            \"timestamp\": datetime.utcnow().isoformat(),\n            \"transport\": config.mcp_server_config.mcp_server_transport if config.mcp_server_config else \"stdio\",\n            \"configuration\": {\n                \"prometheus_url_configured\": bool(config.url),\n                \"authentication_configured\": bool(config.username or config.token),\n                \"org_id_configured\": bool(config.org_id)\n            }\n        }\n        \n        if config.url:\n            try:\n                make_prometheus_request(\"query\", params={\"query\": \"up\", \"time\": str(int(datetime.utcnow().timestamp()))})\n                health_status[\"prometheus_connectivity\"] = \"healthy\"\n                health_status[\"prometheus_url\"] = config.url\n            except Exception as e:\n                health_status[\"prometheus_connectivity\"] = \"unhealthy\"\n                health_status[\"prometheus_error\"] = str(e)\n                health_status[\"status\"] = \"degraded\"\n        else:\n            health_status[\"status\"] = \"unhealthy\"\n            health_status[\"error\"] = \"PROMETHEUS_URL not configured\"\n        \n        return health_status\n    except Exception as e:\n        return {\n            \"status\": \"unhealthy\",\n            \"service\": \"prometheus-mcp-server\",\n            \"error\": str(e),\n            \"timestamp\": datetime.utcnow().isoformat()\n        }\n\n\n@pytest.fixture\ndef mock_prometheus_response():\n    \"\"\"Mock successful Prometheus API response.\"\"\"\n    return {\n        \"status\": \"success\",\n        \"data\": {\n            \"resultType\": \"vector\",\n            \"result\": [\n                {\n                    \"metric\": {\"__name__\": \"up\", \"instance\": \"localhost:9090\"},\n                    \"value\": [1609459200, \"1\"]\n                }\n            ]\n        }\n    }\n\n\n@pytest.fixture\n\n[425 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9493,
+        "completion_tokens": 62,
+        "cached_tokens": 6139,
+        "cost_usd": 0.0013453699999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 27,
+          "pi_total_tokens": 9555
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b69535c7",
+        "pi_parent_id": "2727d671",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "W8Iba9ixMs3RxN8P1Ie-kQw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-11T09:29:01.793Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "eed2a20e",
+        "pi_parent_id": "3bac7159",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-11T09:29:14.053Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_7711649340390286305",
+          "function_name": "read",
+          "arguments": {
+            "path": "tests/test_mcp_protocol_compliance.py",
+            "limit": 150,
+            "offset": 250
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_7711649340390286305",
+            "content": "mock_request.side_effect = ValueError(\"Prometheus API error: query timeout\")\n        \n        with pytest.raises(ValueError):\n            await execute_query_wrapper(\"invalid_query{\")\n    \n    @patch('test_mcp_protocol_compliance.make_prometheus_request')\n    @pytest.mark.asyncio\n    async def test_execute_range_query_handles_network_errors(self, mock_request):\n        \"\"\"Test execute_range_query handles network errors gracefully.\"\"\"\n        import requests\n        mock_request.side_effect = requests.exceptions.ConnectionError(\"Connection refused\")\n        \n        with pytest.raises(requests.exceptions.ConnectionError):\n            await execute_range_query_wrapper(\"up\", \"now-1h\", \"now\", \"1m\")\n    \n    @patch('test_mcp_protocol_compliance.make_prometheus_request')\n    @pytest.mark.asyncio\n    async def test_health_check_handles_configuration_errors(self, mock_request):\n        \"\"\"Test health_check handles configuration errors gracefully.\"\"\"\n        # Test with missing Prometheus URL\n        original_url = config.url\n        config.url = \"\"\n        \n        try:\n            result = await health_check_wrapper()\n            assert result[\"status\"] == \"unhealthy\" \n            assert \"error\" in result or \"PROMETHEUS_URL\" in str(result)\n        finally:\n            config.url = original_url\n    \n    @patch('test_mcp_protocol_compliance.make_prometheus_request')\n    @pytest.mark.asyncio\n    async def test_health_check_handles_connectivity_errors(self, mock_request):\n        \"\"\"Test health_check handles Prometheus connectivity errors.\"\"\"\n        mock_request.side_effect = Exception(\"Connection timeout\")\n        \n        result = await health_check_wrapper()\n        assert result[\"status\"] in [\"unhealthy\", \"degraded\"]\n        assert \"prometheus_connectivity\" in result or \"error\" in result\n\n\nclass TestMCPDataFormats:\n    \"\"\"Test MCP tool data format compliance.\"\"\"\n    \n    @patch('test_mcp_protocol_compliance.make_prometheus_request')\n    @pytest.mark.asyncio\n    async def test_execute_query_returns_valid_json(self, mock_request, mock_prometheus_response):\n        \"\"\"Test execute_query returns JSON-serializable data.\"\"\"\n        mock_request.return_value = mock_prometheus_response[\"data\"]\n        \n        result = await execute_query_wrapper(\"up\")\n        \n        # Verify JSON serializability\n        json_str = json.dumps(result)\n        assert json_str is not None\n        \n        # Verify structure\n        parsed = json.loads(json_str)\n        assert \"resultType\" in parsed\n        assert \"result\" in parsed\n    \n    @patch('test_mcp_protocol_compliance.make_prometheus_request')\n    @pytest.mark.asyncio\n    async def test_all_tools_return_json_serializable_data(self, mock_request):\n        \"\"\"Test all MCP tools return JSON-serializable data.\"\"\"\n        # Setup various mock responses\n        mock_request.side_effect = [\n            {\"resultType\": \"vector\", \"result\": []},  # execute_query\n            {\"resultType\": \"matrix\", \"result\": []},  # execute_range_query\n            [\"metric1\", \"metric2\"],  # list_metrics\n            {\"metadata\": {\"metric1\": [{\"type\": \"gauge\", \"help\": \"test\"}]}},  # get_metric_metadata\n            {\"activeTargets\": [], \"droppedTargets\": []},  # get_targets\n        ]\n        \n        # Test all tools\n        tools_and_calls = [\n            (execute_query_wrapper, (\"up\",)),\n            (execute_range_query_wrapper, (\"up\", \"now-1h\", \"now\", \"1m\")),\n            (list_metrics_wrapper, ()),\n            (get_metric_metadata_wrapper, (\"metric1\",)),\n            (get_targets_wrapper, ()),\n        ]\n        \n        for tool, args in tools_and_calls:\n            result = await tool(*args)\n            \n            # Verify JSON serializability\n            try:\n                json_str = json.dumps(result)\n                assert json_str is not None\n            except (TypeError, ValueError) as e:\n                pytest.fail(f\"Tool {tool.__name__} returned non-JSON-serializable data: {e}\")\n\n\nclass TestMCPServerConfiguration:\n    \"\"\"Test MCP server configuration compliance.\"\"\"\n    \n    def test_transport_type_validation(self):\n        \"\"\"Test transport type validation works correctly.\"\"\"\n        # Valid transport types\n        valid_transports = [\"stdio\", \"http\", \"sse\"]\n        for transport in valid_transports:\n            assert transport in TransportType.values()\n        \n        # Invalid transport types should not be in values\n        invalid_transports = [\"tcp\", \"websocket\", \"grpc\"]\n        for transport in invalid_transports:\n            assert transport not in TransportType.values()\n    \n    def test_server_config_validation(self):\n        \"\"\"Test server configuration validation.\"\"\"\n        from prometheus_mcp_server.server import MCPServerConfig, PrometheusConfig\n        \n        # Valid configuration\n        mcp_config = MCPServerConfig(\n            mcp_server_transport=\"http\",\n            mcp_bind_host=\"127.0.0.1\", \n            mcp_bind_port=8080\n        )\n        assert mcp_config.mcp_server_transport == \"http\"\n        \n        # Test Prometheus config\n        prometheus_config = PrometheusConfig(\n            url=\"http://prometheus:9090\",\n            mcp_server_config=mcp_config\n        )\n        assert prometheus_config.url == \"http://prometheus:9090\"\n    \n    def test_authentication_configuration(self):\n        \"\"\"Test authentication configuration options.\"\"\"\n        from prometheus_mcp_server.server import get_prometheus_auth\n        \n        # Test with no authentication\n        original_config = {\n            'username': config.username,\n            'password': config.password, \n            'token': config.token\n        }\n        \n        try:\n            config.username = \"\"\n            config.password = \"\"\n            config.token = \"\"\n            \n            auth = get_prometheus_auth()\n            assert auth is None\n            \n            # Test with basic auth\n            config.username = \"testuser\"\n            config.password = \"testpass\"\n\n[126 more lines in file. Use offset=400 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10557,
+        "completion_tokens": 73,
+        "cached_tokens": 8178,
+        "cost_usd": 0.00114154,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 36,
+          "pi_total_tokens": 10630
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b560c05c",
+        "pi_parent_id": "146e64df",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "acIba5nlJ6vaxs0PqKLT2QM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-11T09:29:15.691Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "36218531",
+        "pi_parent_id": "213577f2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-11T09:29:29.926Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Investigating the metadata retrieval bug**\n\nI am examining the Prometheus metadata API output alongside the implementation of `get_metric_metadata` in `server.py`. By closely reviewing the bug report details, I am identifying the exact discrepancies causing the failure, allowing me to pinpoint where the response handling logic needs correction.\n\n**Analyzing the API response structure**\n\nI see that the standard Prometheus metadata endpoint wraps its payload inside a nested dictionary. Since `make_prometheus_request` already unwraps the top-level data field, I need to adjust how I parse the inner metric mapping to correctly prevent the persistent KeyError during lookups.\n\n**Debugging the metadata return value**\n\nI am tracing the response structure to fix the KeyError in `get_metric_metadata`. Since `make_prometheus_request` already unwraps the outer envelope, I am assessing whether returning the inner payload requires adjusting how we access the expected metric dictionaries, ensuring compatibility with standard Prometheus API versions.",
+      "metrics": {
+        "prompt_tokens": 10991,
+        "completion_tokens": 912,
+        "cached_tokens": 0,
+        "cost_usd": 0.0055773,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 912,
+          "pi_total_tokens": 11903
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "fdbe2443",
+        "pi_parent_id": "14a15749",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "d8Iba7OtHeLp7M8P88bJoQM",
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-11T09:29:36.582Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "04d40215",
+        "pi_parent_id": "0a6c021c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-11T09:29:51.637Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14654989001230105633",
+          "function_name": "read",
+          "arguments": {
+            "path": "tests/test_mcp_protocol_compliance.py",
+            "limit": 50,
+            "offset": 420
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14654989001230105633",
+            "content": "class TestMCPProtocolVersioning:\n    \"\"\"Test MCP protocol versioning and capabilities.\"\"\"\n    \n    def test_mcp_server_info(self):\n        \"\"\"Test MCP server provides correct server information.\"\"\"\n        # Test FastMCP server instantiation\n        from prometheus_mcp_server.server import mcp\n        \n        assert mcp is not None\n        # FastMCP should have a name\n        assert hasattr(mcp, 'name') or hasattr(mcp, '_name')\n    \n    @patch('test_mcp_protocol_compliance.make_prometheus_request')\n    @pytest.mark.asyncio\n    async def test_tool_descriptions_are_present(self, mock_request):\n        \"\"\"Test that all MCP tools have proper descriptions.\"\"\"\n        # All tools should be registered with descriptions\n        tools = [\n            execute_query,\n            execute_range_query,\n            list_metrics,\n            get_metric_metadata,\n            get_targets,\n            health_check\n        ]\n        \n        for tool in tools:\n            # Each tool should have a description (FastMCP tools have description attribute)\n            assert hasattr(tool, 'description')\n            assert tool.description is not None and tool.description.strip() != \"\"\n    \n    def test_server_capabilities(self):\n        \"\"\"Test server declares proper MCP capabilities.\"\"\"\n        # Test that the server supports the expected transports\n        transports = [\"stdio\", \"http\", \"sse\"]\n        \n        for transport in transports:\n            assert transport in TransportType.values()\n    \n    @pytest.mark.asyncio\n    async def test_error_response_format(self):\n        \"\"\"Test that error responses follow MCP format.\"\"\"\n        # Test with invalid configuration to trigger errors\n        original_url = config.url\n        config.url = \"\"\n        \n        try:\n            result = await health_check_wrapper()\n            \n            # Error responses should be structured\n\n[56 more lines in file. Use offset=470 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12181,
+        "completion_tokens": 182,
+        "cached_tokens": 8173,
+        "cost_usd": 0.0019025899999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 146,
+          "pi_total_tokens": 12363
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1a6937a6",
+        "pi_parent_id": "fa67849d",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "jsIba7jlCK-okdUPl7LW8Qw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 20,
+      "timestamp": "2026-12-11T09:29:54.405Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10158984832949208859",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "pip list"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10158984832949208859",
+            "content": "Package                 Version\n----------------------- --------\nanaconda-anon-usage     0.4.4\narchspec                0.2.3\nargcomplete             3.5.3\nboltons                 23.0.0\nBrotli                  1.0.9\ncertifi                 2024.7.4\ncffi                    1.16.0\ncharset-normalizer      3.3.2\nconda                   24.7.1\nconda-content-trust     0.2.0\nconda-libmamba-solver   24.7.0\nconda-package-handling  2.3.0\nconda_package_streaming 0.10.0\ncryptography            42.0.5\ndecorator               4.4.2\ndistro                  1.9.0\nflake8                  5.0.4\nfrozendict              2.4.2\ngitdb                   4.0.12\nGitPython               3.1.44\nidna                    3.7\njsonpatch               1.33\njsonpointer             2.1\nlibmambapy              1.5.8\nmccabe                  0.7.0\nmenuinst                2.1.2\npackaging               24.1\npip                     24.2\nplatformdirs            3.10.0\npluggy                  1.0.0\npycodestyle             2.9.1\npycosat                 0.6.6\npycparser               2.21\npyflakes                2.5.0\nPySocks                 1.7.1\nrequests                2.32.3\nruamel.yaml             0.17.21\nsetuptools              72.1.0\nsimplejson              3.20.1\nsix                     1.17.0\nsmmap                   5.0.2\ntqdm                    4.66.4\ntruststore              0.8.0\ntyping_extensions       4.12.2\nurllib3                 2.2.2\nwheel                   0.43.0\nytsaurus-client         0.13.24\nytsaurus-yson           0.4.5\nzstandard               0.22.0",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12828,
+        "completion_tokens": 118,
+        "cached_tokens": 10210,
+        "cost_usd": 0.0013867,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 98,
+          "pi_total_tokens": 12946
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "bcc36c75",
+        "pi_parent_id": "111fe8e8",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "kcIba_u6I6aWvdIPgvrVsQQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 21,
+      "timestamp": "2026-12-11T09:29:56.870Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6126359954897182263",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "path": "pyproject.toml",
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6126359954897182263",
+            "content": "[project]\nname = \"prometheus_mcp_server\"\nversion = \"1.3.0\"\ndescription = \"MCP server for Prometheus integration\"\nreadme = \"README.md\"\nrequires-python = \">=3.10\"\ndependencies = [\n    \"mcp[cli]\",\n    \"prometheus-api-client\",\n    \"python-dotenv\",\n    \"pyproject-toml>=0.1.0\",\n    \"requests\",\n    \"structlog>=23.0.0\",\n    \"fastmcp>=2.11.3\",\n]\n\n[project.optional-dependencies]\ndev = [\n    \"pytest>=7.0.0\",\n    \"pytest-cov>=4.0.0\",\n    \"pytest-asyncio>=0.21.0\",\n    \"pytest-mock>=3.10.0\",\n    \"docker>=7.0.0\",\n    \"requests>=2.31.0\",\n]\n\n[project.scripts]\nprometheus-mcp-server = \"prometheus_mcp_server.main:run_server\"\n\n[tool.setuptools]\npackages = [\"prometheus_mcp_server\"]\npackage-dir = {\"\" = \"src\"}\n\n[build-system]\nrequires = [\"setuptools>=61.0\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = \"test_*.py\"\npython_functions = \"test_*\"\npython_classes = \"Test*\"\naddopts = \"--cov=src --cov-report=term-missing\"\n\n[tool.coverage.run]\nsource = [\"src/prometheus_mcp_server\"]\nomit = [\"*/__pycache__/*\", \"*/tests/*\", \"*/.venv/*\", \"*/venv/*\"]\nbranch = true\n\n[tool.coverage.report]\nexclude_lines = [\n    \"pragma: no cover\",\n    \"def __repr__\",\n    \"if self.debug:\",\n    \"raise NotImplementedError\",\n    \"if __name__ == .__main__.:\",\n    \"pass\",\n    \"raise ImportError\"\n]\nprecision = 1\nshow_missing = true\nskip_covered = false\nfail_under = 89\n\n[tool.coverage.json]\nshow_contexts = true\n\n[tool.coverage.xml]\noutput = \"coverage.xml\"",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13454,
+        "completion_tokens": 71,
+        "cached_tokens": 10204,
+        "cost_usd": 0.0014586199999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 44,
+          "pi_total_tokens": 13525
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5581a58f",
+        "pi_parent_id": "f68d0d13",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "lMIba4q8D4jbxs0Ph7PY0Q4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 22,
+      "timestamp": "2026-12-11T09:29:59.526Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_933866436922418943",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "python -c \"import fastmcp; print(fastmcp.__file__)\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_933866436922418943",
+            "content": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'fastmcp'\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14086,
+        "completion_tokens": 134,
+        "cached_tokens": 10198,
+        "cost_usd": 0.00180734,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 98,
+          "pi_total_tokens": 14220
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ae900aa0",
+        "pi_parent_id": "5540d8a8",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "lsIba637HvDdxs0Pyc2PgA0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 23,
+      "timestamp": "2026-12-11T09:30:01.473Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11352141175684511339",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "which pytest; which python; pip --version"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11352141175684511339",
+            "content": "/opt/conda/envs/testbed/bin/pytest\n/opt/conda/bin/python\npip 24.2 from /opt/conda/lib/python3.12/site-packages/pip (python 3.12)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14272,
+        "completion_tokens": 94,
+        "cached_tokens": 12230,
+        "cost_usd": 0.0012144999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 67,
+          "pi_total_tokens": 14366
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "11f239e1",
+        "pi_parent_id": "72d58e45",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "mMIba5_xKbf9vdIPhIbemQU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 24,
+      "timestamp": "2026-12-11T09:30:03.320Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_960843645047195465",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "/opt/conda/envs/testbed/bin/python -c \"import fastmcp; print(fastmcp.__file__)\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_960843645047195465",
+            "content": "/opt/conda/envs/testbed/lib/python3.13/site-packages/fastmcp/__init__.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14434,
+        "completion_tokens": 93,
+        "cached_tokens": 12222,
+        "cost_usd": 0.00126276,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 45,
+          "pi_total_tokens": 14527
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a18336a4",
+        "pi_parent_id": "fa96ee04",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "msIba9XmMY6DkdUPxoLo-Ac",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 25,
+      "timestamp": "2026-12-11T09:30:07.006Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Executing pytest in the testbed**\n\nI have identified Python 3.13 as our test environment and am now executing the test suite using our specific binary path. With that baseline established, I am turning my complete attention back to the bug report concerning get_metric_metadata to carefully review the user's specific problem description.",
+      "metrics": {
+        "prompt_tokens": 12880,
+        "completion_tokens": 253,
+        "cached_tokens": 0,
+        "cost_usd": 0.0044965,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 253,
+          "pi_total_tokens": 13133
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "eb43163c",
+        "pi_parent_id": "7710f032",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "ncIba8G0EJnYxs0PhOrA4Qg",
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 26,
+      "timestamp": "2026-12-11T09:30:11.308Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "85f8ec6e",
+        "pi_parent_id": "803ed02c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 27,
+      "timestamp": "2026-12-11T09:30:23.502Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6947410265788572119",
+          "function_name": "bash",
+          "arguments": {
+            "command": "/opt/conda/envs/testbed/bin/pytest",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6947410265788572119",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nconfigfile: pyproject.toml\ntestpaths: tests\nplugins: asyncio-1.3.0, anyio-4.13.0, cov-7.1.0, mock-3.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 74 items\n\ntests/test_docker_integration.py sssssssssssss                           [ 17%]\ntests/test_logging_config.py ....                                        [ 22%]\ntests/test_main.py ...............                                       [ 43%]\ntests/test_mcp_protocol_compliance.py ................F....              [ 71%]\ntests/test_server.py ...............                                     [ 91%]\ntests/test_tools.py ......                                               [100%]\n\n=================================== FAILURES ===================================\n_________ TestMCPProtocolVersioning.test_tool_descriptions_are_present _________\n\nself = <test_mcp_protocol_compliance.TestMCPProtocolVersioning object at 0x76ee8e4de490>\nmock_request = <MagicMock name='make_prometheus_request' id='130766960849792'>\n\n    @patch('test_mcp_protocol_compliance.make_prometheus_request')\n    @pytest.mark.asyncio\n    async def test_tool_descriptions_are_present(self, mock_request):\n        \"\"\"Test that all MCP tools have proper descriptions.\"\"\"\n        # All tools should be registered with descriptions\n        tools = [\n            execute_query,\n            execute_range_query,\n            list_metrics,\n            get_metric_metadata,\n            get_targets,\n            health_check\n        ]\n    \n        for tool in tools:\n            # Each tool should have a description (FastMCP tools have description attribute)\n>           assert hasattr(tool, 'description')\nE           AssertionError: assert False\nE            +  where False = hasattr(<function execute_query at 0x76ee8e5009a0>, 'description')\n\ntests/test_mcp_protocol_compliance.py:448: AssertionError\n=============================== warnings summary ===============================\ntests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_health_check_tool_signature\ntests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_configuration_errors\ntests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_connectivity_errors\ntests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_error_response_format\n  /testbed/tests/test_mcp_protocol_compliance.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    \"timestamp\": datetime.utcnow().isoformat(),\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.13.13-final-0 _______________\n\nName                                          Stmts   Miss Branch BrPart  Cover   Missing\n-----------------------------------------------------------------------------------------\nsrc/prometheus_mcp_server/__init__.py             1      0      0      0 100.0%\nsrc/prometheus_mcp_server/logging_config.py      11      0      0      0 100.0%\nsrc/prometheus_mcp_server/main.py                40      1     16      2  94.6%   12, 38->50\nsrc/prometheus_mcp_server/server.py             135     18     18      0  86.9%   30-64\n-----------------------------------------------------------------------------------------\nTOTAL                                           187     19     34      2  89.6%\nRequired test coverage of 89.0% reached. Total coverage: 89.59%\n=========================== short test summary info ============================\nFAILED tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_tool_descriptions_are_present\n============= 1 failed, 60 passed, 13 skipped, 4 warnings in 1.58s =============\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14568,
+        "completion_tokens": 67,
+        "cached_tokens": 12215,
+        "cost_usd": 0.00123985,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 36,
+          "pi_total_tokens": 14635
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b4c26a5f",
+        "pi_parent_id": "62f13323",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "rsIba_utOfOYkdUP7r2BiA4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 28,
+      "timestamp": "2026-12-11T09:30:27.290Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8550c549",
+        "pi_parent_id": "8e915cd3",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 29,
+      "timestamp": "2026-12-11T09:30:40.193Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "517b1e2b",
+        "pi_parent_id": "63610938",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 30,
+      "timestamp": "2026-12-11T09:30:52.492Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "829cd573",
+        "pi_parent_id": "df4898a9",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 31,
+      "timestamp": "2026-12-11T09:31:04.790Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "de6b3521",
+        "pi_parent_id": "fac170c1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 179127,
+    "total_completion_tokens": 3448,
+    "total_cached_tokens": 106048,
+    "total_cost_usd": 0.03372514,
+    "total_steps": 31,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 2890,
+      "pi_total_tokens": 182575
+    }
+  }
+}

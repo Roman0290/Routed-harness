@@ -1,0 +1,78 @@
+Updated 1 path from 390d913
+/tmp/test_patch.diff:16: trailing whitespace.
+            periods=5, 
+/tmp/test_patch.diff:20: trailing whitespace.
+    
+/tmp/test_patch.diff:43: trailing whitespace.
+        std_kg = resampled.std() 
+warning: 3 lines add whitespace errors.
+============================= test session starts ==============================
+collecting ... collected 26 items
+
+pint_pandas/testsuite/test_issues.py::TestIssue165::test_force_ndarray_like PASSED [  3%]
+pint_pandas/testsuite/test_issues.py::TestIssue21::test_offset_concat PASSED [  7%]
+pint_pandas/testsuite/test_issues.py::TestIssue68::test_assignment_add_empty PASSED [ 11%]
+pint_pandas/testsuite/test_issues.py::TestIssue80::test_div SKIPPED      [ 15%]
+pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[min] PASSED [ 19%]
+pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[max] PASSED [ 23%]
+pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[sum] PASSED [ 26%]
+pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[mean] PASSED [ 30%]
+pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[median] PASSED [ 34%]
+pint_pandas/testsuite/test_issues.py::test_issue_86 PASSED               [ 38%]
+pint_pandas/testsuite/test_issues.py::test_issue_71 PASSED               [ 42%]
+pint_pandas/testsuite/test_issues.py::test_issue_88 PASSED               [ 46%]
+pint_pandas/testsuite/test_issues.py::test_issue_127 PASSED              [ 50%]
+pint_pandas/testsuite/test_issues.py::TestIssue174::test_sum PASSED      [ 53%]
+pint_pandas/testsuite/test_issues.py::test_issue_194[dtype0] PASSED      [ 57%]
+pint_pandas/testsuite/test_issues.py::test_issue_194[float] PASSED       [ 61%]
+pint_pandas/testsuite/test_issues.py::TestIssue202::test_dequantify_duplicate_col_names PASSED [ 65%]
+pint_pandas/testsuite/test_issues.py::TestIssue217::test_roundtrip PASSED [ 69%]
+pint_pandas/testsuite/test_issues.py::TestIssue225::test_roundtrip PASSED [ 73%]
+pint_pandas/testsuite/test_issues.py::TestIssue137::test_eval PASSED     [ 76%]
+pint_pandas/testsuite/test_issues.py::TestIssue137::test_mixed_df PASSED [ 80%]
+pint_pandas/testsuite/test_issues.py::TestIssue246::test_issue246 PASSED [ 84%]
+pint_pandas/testsuite/test_issues.py::TestArrayFunction::test_issue255 PASSED [ 88%]
+pint_pandas/testsuite/test_issues.py::TestArrayFunction::test_issue108 PASSED [ 92%]
+pint_pandas/testsuite/test_issues.py::TestIssue267::test_missing_values PASSED [ 96%]
+pint_pandas/testsuite/test_issues.py::TestIssue285::test_issue285 FAILED [100%]
+
+=================================== FAILURES ===================================
+E   NotImplementedError: function is not implemented for this dtype: pint[kilogram][Float64]
+/opt/conda/envs/testbed/lib/python3.12/site-packages/pandas/core/arrays/base.py:2824: NotImplementedError: function is not implemented for this dtype: pint[kilogram][Float64]
+==================================== PASSES ====================================
+________________________ TestIssue21.test_offset_concat ________________________
+----------------------------- Captured stdout call -----------------------------
+<PintArray>
+[0, 1, 2, 3, 4]
+Length: 5, dtype: pint[degree_Celsius][Int64]
+=========================== short test summary info ============================
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue165::test_force_ndarray_like
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue21::test_offset_concat
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue68::test_assignment_add_empty
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[min]
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[max]
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[sum]
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[mean]
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[median]
+PASSED pint_pandas/testsuite/test_issues.py::test_issue_86
+PASSED pint_pandas/testsuite/test_issues.py::test_issue_71
+PASSED pint_pandas/testsuite/test_issues.py::test_issue_88
+PASSED pint_pandas/testsuite/test_issues.py::test_issue_127
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue174::test_sum
+PASSED pint_pandas/testsuite/test_issues.py::test_issue_194[dtype0]
+PASSED pint_pandas/testsuite/test_issues.py::test_issue_194[float]
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue202::test_dequantify_duplicate_col_names
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue217::test_roundtrip
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue225::test_roundtrip
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue137::test_eval
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue137::test_mixed_df
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue246::test_issue246
+PASSED pint_pandas/testsuite/test_issues.py::TestArrayFunction::test_issue255
+PASSED pint_pandas/testsuite/test_issues.py::TestArrayFunction::test_issue108
+PASSED pint_pandas/testsuite/test_issues.py::TestIssue267::test_missing_values
+SKIPPED [1] pint_pandas/testsuite/test_issues.py:118: This test is not reliable
+FAILED pint_pandas/testsuite/test_issues.py::TestIssue285::test_issue285 - No...
+=================== 1 failed, 24 passed, 1 skipped in 1.57s ====================
+Updated 1 path from 390d913
+SWE-rebench results:
+FAILED

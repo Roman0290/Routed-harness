@@ -1,0 +1,44 @@
+{
+    "schema_version": 1,
+    "id": "4b3cd503-46d8-411c-8f88-1d81134d4640",
+    "started_at": "2026-12-11T12:48:06.795785",
+    "updated_at": "2026-12-11T18:21:15.939203",
+    "finished_at": "2026-12-11T18:21:15.939203",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__gemini-3.5-flash-lite__adhoc": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "astropy__astroquery-3224__eFoYF2v"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "astropy__astroquery-3224__eFoYF2v"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 1135381,
+        "n_cache_tokens": 983882,
+        "n_output_tokens": 6007,
+        "cost_usd": 0.08998366
+    }
+}

@@ -1,0 +1,91 @@
+Updated 1 path from a5c71bc
+============================= test session starts ==============================
+collecting ... collected 39 items
+
+tests/test_generator_tables.py::test_fancy_coltypes[postgresql] PASSED   [  2%]
+tests/test_generator_tables.py::test_boolean_detection PASSED            [  5%]
+tests/test_generator_tables.py::test_arrays[postgresql] PASSED           [  7%]
+tests/test_generator_tables.py::test_jsonb[postgresql] PASSED            [ 10%]
+tests/test_generator_tables.py::test_jsonb_default[postgresql] PASSED    [ 12%]
+tests/test_generator_tables.py::test_enum_detection PASSED               [ 15%]
+tests/test_generator_tables.py::test_column_adaptation[postgresql] PASSED [ 17%]
+tests/test_generator_tables.py::test_mysql_column_types[mysql] FAILED    [ 20%]
+tests/test_generator_tables.py::test_constraints PASSED                  [ 23%]
+tests/test_generator_tables.py::test_indexes PASSED                      [ 25%]
+tests/test_generator_tables.py::test_table_comment PASSED                [ 28%]
+tests/test_generator_tables.py::test_table_name_identifiers PASSED       [ 30%]
+tests/test_generator_tables.py::test_option_noindexes[generator0] PASSED [ 33%]
+tests/test_generator_tables.py::test_option_noconstraints[generator0] PASSED [ 35%]
+tests/test_generator_tables.py::test_option_nocomments[generator0] PASSED [ 38%]
+tests/test_generator_tables.py::test_computed_column[None-] PASSED       [ 41%]
+tests/test_generator_tables.py::test_computed_column[False-, persisted=False] PASSED [ 43%]
+tests/test_generator_tables.py::test_computed_column[True-, persisted=True] PASSED [ 46%]
+tests/test_generator_tables.py::test_schema PASSED                       [ 48%]
+tests/test_generator_tables.py::test_foreign_key_options PASSED          [ 51%]
+tests/test_generator_tables.py::test_pk_default PASSED                   [ 53%]
+tests/test_generator_tables.py::test_mysql_timestamp[mysql] PASSED       [ 56%]
+tests/test_generator_tables.py::test_mysql_integer_display_width[mysql] PASSED [ 58%]
+tests/test_generator_tables.py::test_mysql_tinytext[mysql] PASSED        [ 61%]
+tests/test_generator_tables.py::test_mysql_mediumtext[mysql] PASSED      [ 64%]
+tests/test_generator_tables.py::test_mysql_longtext[mysql] PASSED        [ 66%]
+tests/test_generator_tables.py::test_schema_boolean PASSED               [ 69%]
+tests/test_generator_tables.py::test_server_default_multiline PASSED     [ 71%]
+tests/test_generator_tables.py::test_server_default_colon PASSED         [ 74%]
+tests/test_generator_tables.py::test_null_type PASSED                    [ 76%]
+tests/test_generator_tables.py::test_identity_column PASSED              [ 79%]
+tests/test_generator_tables.py::test_multiline_column_comment PASSED     [ 82%]
+tests/test_generator_tables.py::test_multiline_table_comment PASSED      [ 84%]
+tests/test_generator_tables.py::test_postgresql_sequence_standard_name[postgresql] PASSED [ 87%]
+tests/test_generator_tables.py::test_postgresql_sequence_nonstandard_name[postgresql] PASSED [ 89%]
+tests/test_generator_tables.py::test_postgresql_sequence_with_schema[postgresql-myschema-test_seq] PASSED [ 92%]
+tests/test_generator_tables.py::test_postgresql_sequence_with_schema[postgresql-myschema-"test_seq"] PASSED [ 94%]
+tests/test_generator_tables.py::test_postgresql_sequence_with_schema[postgresql-"my.schema"-test_seq] PASSED [ 97%]
+tests/test_generator_tables.py::test_postgresql_sequence_with_schema[postgresql-"my.schema"-"test_seq"] PASSED [100%]
+
+=================================== FAILURES ===================================
+/testbed/tests/conftest.py:28: assert "from sqlalch... 'two'))\n)\n" == "from sqlalch... 'two'))\n)\n"
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_generator_tables.py::test_fancy_coltypes[postgresql]
+PASSED tests/test_generator_tables.py::test_boolean_detection
+PASSED tests/test_generator_tables.py::test_arrays[postgresql]
+PASSED tests/test_generator_tables.py::test_jsonb[postgresql]
+PASSED tests/test_generator_tables.py::test_jsonb_default[postgresql]
+PASSED tests/test_generator_tables.py::test_enum_detection
+PASSED tests/test_generator_tables.py::test_column_adaptation[postgresql]
+PASSED tests/test_generator_tables.py::test_constraints
+PASSED tests/test_generator_tables.py::test_indexes
+PASSED tests/test_generator_tables.py::test_table_comment
+PASSED tests/test_generator_tables.py::test_table_name_identifiers
+PASSED tests/test_generator_tables.py::test_option_noindexes[generator0]
+PASSED tests/test_generator_tables.py::test_option_noconstraints[generator0]
+PASSED tests/test_generator_tables.py::test_option_nocomments[generator0]
+PASSED tests/test_generator_tables.py::test_computed_column[None-]
+PASSED tests/test_generator_tables.py::test_computed_column[False-, persisted=False]
+PASSED tests/test_generator_tables.py::test_computed_column[True-, persisted=True]
+PASSED tests/test_generator_tables.py::test_schema
+PASSED tests/test_generator_tables.py::test_foreign_key_options
+PASSED tests/test_generator_tables.py::test_pk_default
+PASSED tests/test_generator_tables.py::test_mysql_timestamp[mysql]
+PASSED tests/test_generator_tables.py::test_mysql_integer_display_width[mysql]
+PASSED tests/test_generator_tables.py::test_mysql_tinytext[mysql]
+PASSED tests/test_generator_tables.py::test_mysql_mediumtext[mysql]
+PASSED tests/test_generator_tables.py::test_mysql_longtext[mysql]
+PASSED tests/test_generator_tables.py::test_schema_boolean
+PASSED tests/test_generator_tables.py::test_server_default_multiline
+PASSED tests/test_generator_tables.py::test_server_default_colon
+PASSED tests/test_generator_tables.py::test_null_type
+PASSED tests/test_generator_tables.py::test_identity_column
+PASSED tests/test_generator_tables.py::test_multiline_column_comment
+PASSED tests/test_generator_tables.py::test_multiline_table_comment
+PASSED tests/test_generator_tables.py::test_postgresql_sequence_standard_name[postgresql]
+PASSED tests/test_generator_tables.py::test_postgresql_sequence_nonstandard_name[postgresql]
+PASSED tests/test_generator_tables.py::test_postgresql_sequence_with_schema[postgresql-myschema-test_seq]
+PASSED tests/test_generator_tables.py::test_postgresql_sequence_with_schema[postgresql-myschema-"test_seq"]
+PASSED tests/test_generator_tables.py::test_postgresql_sequence_with_schema[postgresql-"my.schema"-test_seq]
+PASSED tests/test_generator_tables.py::test_postgresql_sequence_with_schema[postgresql-"my.schema"-"test_seq"]
+FAILED tests/test_generator_tables.py::test_mysql_column_types[mysql] - asser...
+========================= 1 failed, 38 passed in 2.87s =========================
+Updated 1 path from a5c71bc
+SWE-rebench results:
+FAILED

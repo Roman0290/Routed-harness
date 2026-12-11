@@ -1,0 +1,141 @@
+Updated 0 paths from 04fb2ae
+============================= test session starts ==============================
+collecting ... collected 27 items
+
+tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_execute_query_tool_signature PASSED [  3%]
+tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_execute_range_query_tool_signature PASSED [  7%]
+tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_list_metrics_tool_signature PASSED [ 11%]
+tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_get_metric_metadata_tool_signature PASSED [ 14%]
+tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_get_targets_tool_signature PASSED [ 18%]
+tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_health_check_tool_signature PASSED [ 22%]
+tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_execute_query_handles_prometheus_errors PASSED [ 25%]
+tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_execute_range_query_handles_network_errors PASSED [ 29%]
+tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_configuration_errors PASSED [ 33%]
+tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_connectivity_errors PASSED [ 37%]
+tests/test_mcp_protocol_compliance.py::TestMCPDataFormats::test_execute_query_returns_valid_json PASSED [ 40%]
+tests/test_mcp_protocol_compliance.py::TestMCPDataFormats::test_all_tools_return_json_serializable_data PASSED [ 44%]
+tests/test_mcp_protocol_compliance.py::TestMCPServerConfiguration::test_transport_type_validation PASSED [ 48%]
+tests/test_mcp_protocol_compliance.py::TestMCPServerConfiguration::test_server_config_validation PASSED [ 51%]
+tests/test_mcp_protocol_compliance.py::TestMCPServerConfiguration::test_authentication_configuration PASSED [ 55%]
+tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_mcp_server_info PASSED [ 59%]
+tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_tool_descriptions_are_present FAILED [ 62%]
+tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_server_capabilities PASSED [ 66%]
+tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_error_response_format PASSED [ 70%]
+tests/test_mcp_protocol_compliance.py::TestMCPConcurrencyAndPerformance::test_concurrent_tool_execution PASSED [ 74%]
+tests/test_mcp_protocol_compliance.py::TestMCPConcurrencyAndPerformance::test_tool_timeout_handling PASSED [ 77%]
+tests/test_tools.py::test_execute_query PASSED                           [ 81%]
+tests/test_tools.py::test_execute_query_with_time PASSED                 [ 85%]
+tests/test_tools.py::test_execute_range_query PASSED                     [ 88%]
+tests/test_tools.py::test_list_metrics PASSED                            [ 92%]
+tests/test_tools.py::test_get_metric_metadata FAILED                     [ 96%]
+tests/test_tools.py::test_get_targets PASSED                             [100%]
+ERROR: Coverage failure: total of 42.5 is less than fail-under=89.0
+
+
+=================================== FAILURES ===================================
+E   AssertionError: assert False
+     +  where False = hasattr(<function execute_query at 0x747ef705e7a0>, 'description')
+/testbed/tests/test_mcp_protocol_compliance.py:450: AssertionError: assert False
+E   fastmcp.exceptions.ToolError: Error calling tool 'get_metric_metadata': list indices must be integers or slices, not str
+----------------------------- Captured stdout call -----------------------------
+2026-12-11 09:31:07 [info     ] Retrieving metric metadata     metric=up
+----------------------------- Captured stderr call -----------------------------
+[12/11/26 09:31:07] Error calling tool 'get_metric_metadata'                    
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /opt/conda/envs/testbed/lib/python3.13/site-packages/fas │
+                    │ tmcp/server/server.py:1240 in call_tool                  │
+                    │                                                          │
+                    │ /opt/conda/envs/testbed/lib/python3.13/site-packages/fas │
+                    │ tmcp/tools/base.py:377 in _run                           │
+                    │                                                          │
+                    │ /opt/conda/envs/testbed/lib/python3.13/site-packages/fas │
+                    │ tmcp/tools/function_tool.py:278 in run                   │
+                    │                                                          │
+                    │ /testbed/src/prometheus_mcp_server/server.py:273 in      │
+                    │ get_metric_metadata                                      │
+                    │                                                          │
+                    │   270 │   logger.info("Retrieving metric metadata", metr │
+                    │   271 │   params = {"metric": metric}                    │
+                    │   272 │   data = make_prometheus_request("metadata", par │
+                    │ ❱ 273 │   logger.info("Metric metadata retrieved", metri │
+                    │       metadata_count=len(data["metadata"]))              │
+                    │   274 │   return data["metadata"]                        │
+                    │   275                                                    │
+                    │   276 @mcp.tool(description="Get information about all s │
+                    ╰──────────────────────────────────────────────────────────╯
+                    TypeError: list indices must be integers or slices, not str 
+/opt/conda/envs/testbed/lib/python3.13/site-packages/fastmcp/client/mixins/tools.py:393: fastmcp.exceptions.ToolError: Error calling tool 'get_metric_metadata': list indices must be integers or slices, not str
+=============================== warnings summary ===============================
+tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_health_check_tool_signature
+tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_configuration_errors
+tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_connectivity_errors
+tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_error_response_format
+  /testbed/tests/test_mcp_protocol_compliance.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "timestamp": datetime.utcnow().isoformat(),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+______________________________ test_execute_query ______________________________
+----------------------------- Captured stdout call -----------------------------
+2026-12-11 09:31:07 [info     ] Executing instant query        query=up time=None
+2026-12-11 09:31:07 [info     ] Instant query completed        query=up result_count=1 result_type=vector
+_________________________ test_execute_query_with_time _________________________
+----------------------------- Captured stdout call -----------------------------
+2026-12-11 09:31:07 [info     ] Executing instant query        query=up time=2023-01-01T00:00:00Z
+2026-12-11 09:31:07 [info     ] Instant query completed        query=up result_count=1 result_type=vector
+___________________________ test_execute_range_query ___________________________
+----------------------------- Captured stdout call -----------------------------
+2026-12-11 09:31:07 [info     ] Executing range query          end=2023-01-01T01:00:00Z query=up start=2023-01-01T00:00:00Z step=15s
+2026-12-11 09:31:07 [info     ] Range query completed          query=up result_count=1 result_type=matrix
+______________________________ test_list_metrics _______________________________
+----------------------------- Captured stdout call -----------------------------
+2026-12-11 09:31:07 [info     ] Listing available metrics
+2026-12-11 09:31:07 [info     ] Metrics list retrieved         metric_count=3
+_______________________________ test_get_targets _______________________________
+----------------------------- Captured stdout call -----------------------------
+2026-12-11 09:31:07 [info     ] Retrieving scrape targets information
+2026-12-11 09:31:07 [info     ] Scrape targets retrieved       active_targets=1 dropped_targets=0
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.13-final-0 _______________
+
+Name                                          Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------------
+src/prometheus_mcp_server/__init__.py             1      0      0      0 100.0%
+src/prometheus_mcp_server/logging_config.py      11      4      0      0  63.6%   17-43
+src/prometheus_mcp_server/main.py                40     40     16      0   0.0%   2-84
+src/prometheus_mcp_server/server.py             135     54     18      3  56.2%   30-64, 94, 96, 98, 135-181, 274
+-----------------------------------------------------------------------------------------
+TOTAL                                           187     98     34      3  42.5%
+FAIL Required test coverage of 89.0% not reached. Total coverage: 42.53%
+=========================== short test summary info ============================
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_execute_query_tool_signature
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_execute_range_query_tool_signature
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_list_metrics_tool_signature
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_get_metric_metadata_tool_signature
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_get_targets_tool_signature
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_health_check_tool_signature
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_execute_query_handles_prometheus_errors
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_execute_range_query_handles_network_errors
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_configuration_errors
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_connectivity_errors
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPDataFormats::test_execute_query_returns_valid_json
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPDataFormats::test_all_tools_return_json_serializable_data
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPServerConfiguration::test_transport_type_validation
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPServerConfiguration::test_server_config_validation
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPServerConfiguration::test_authentication_configuration
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_mcp_server_info
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_server_capabilities
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_error_response_format
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPConcurrencyAndPerformance::test_concurrent_tool_execution
+PASSED tests/test_mcp_protocol_compliance.py::TestMCPConcurrencyAndPerformance::test_tool_timeout_handling
+PASSED tests/test_tools.py::test_execute_query
+PASSED tests/test_tools.py::test_execute_query_with_time
+PASSED tests/test_tools.py::test_execute_range_query
+PASSED tests/test_tools.py::test_list_metrics
+PASSED tests/test_tools.py::test_get_targets
+FAILED tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_tool_descriptions_are_present
+FAILED tests/test_tools.py::test_get_metric_metadata - fastmcp.exceptions.Too...
+=================== 2 failed, 25 passed, 4 warnings in 1.53s ===================
+Updated 2 paths from 04fb2ae
+SWE-rebench results:
+FAILED

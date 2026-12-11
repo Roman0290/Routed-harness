@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1108, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 808, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment pab1it0__prometheus-mcp-server-76. Command: docker compose --project-name pab1it0__prometheus-mcp-server-7__8beauzy__env --project-directory /home/romina/Desktop/tenacias/harbor-datasets/swe-rebench-leaderboard/swe-rebench-leaderboard/pab1it0__prometheus-mcp-server-76/environment -f /tmp/tmp33ycg5ya/pab1it0__prometheus-mcp-server-7__8bEAUZy__env-docker-compose-resources.json -f /home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmponltahur/docker-compose-environment.json -f /tmp/tmp9jaabu8c/docker-compose-mounts.json build. Return code: 1. Stdout:  Image pab1it0__prometheus-mcp-server-7__8beauzy__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 800B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 297B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest
+#3 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76/manifests/latest": net/http: TLS handshake timeout
+------
+ > [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest:
+------
+Dockerfile:1
+
+--------------------
+
+   1 | >>> FROM swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest
+
+   2 |     
+
+   3 |     ENV _JAVA_OPTIONS=""
+
+--------------------
+
+failed to solve: swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest: failed to resolve source metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest: failed to do request: Head "https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76/manifests/latest": net/http: TLS handshake timeout
+
+. Stderr: None. 

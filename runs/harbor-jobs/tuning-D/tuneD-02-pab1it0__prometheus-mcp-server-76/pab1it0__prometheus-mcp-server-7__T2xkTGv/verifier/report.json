@@ -1,0 +1,35 @@
+{
+  "fail_to_pass": {
+    "tests/test_tools.py::test_get_metric_metadata": "FAILED"
+  },
+  "pass_to_pass": {
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_execute_query_tool_signature": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_execute_range_query_tool_signature": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_list_metrics_tool_signature": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_get_metric_metadata_tool_signature": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_get_targets_tool_signature": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolCompliance::test_health_check_tool_signature": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_execute_query_handles_prometheus_errors": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_execute_range_query_handles_network_errors": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_configuration_errors": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPToolErrorHandling::test_health_check_handles_connectivity_errors": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPDataFormats::test_execute_query_returns_valid_json": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPDataFormats::test_all_tools_return_json_serializable_data": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPServerConfiguration::test_transport_type_validation": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPServerConfiguration::test_server_config_validation": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPServerConfiguration::test_authentication_configuration": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_mcp_server_info": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_server_capabilities": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPProtocolVersioning::test_error_response_format": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPConcurrencyAndPerformance::test_concurrent_tool_execution": "PASSED",
+    "tests/test_mcp_protocol_compliance.py::TestMCPConcurrencyAndPerformance::test_tool_timeout_handling": "PASSED",
+    "tests/test_tools.py::test_execute_query": "PASSED",
+    "tests/test_tools.py::test_execute_query_with_time": "PASSED",
+    "tests/test_tools.py::test_execute_range_query": "PASSED",
+    "tests/test_tools.py::test_list_metrics": "PASSED",
+    "tests/test_tools.py::test_get_targets": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

@@ -1,0 +1,795 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a265b3-ca75-7226-bb56-e6c80fc4eb62",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-3.5-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T15:23:32.722Z",
+      "source": "user",
+      "message": "ENH: make `spatial` kwarg case insensitive\nIt's internal to astroquery, so there is no reason to be strict with the case. It affects the `irsa` module, `heasarc` has the same keyword but it's already been made case insensitive.",
+      "extra": {
+        "pi_event_id": "c0e028b2",
+        "pi_parent_id": "0b361e6d"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T15:23:40.357Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "39acf3d9",
+        "pi_parent_id": "c0e028b2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T15:23:52.623Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ba53da8b",
+        "pi_parent_id": "3c0df081",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T15:24:05.951Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9413427571792173414",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git status",
+            "timeout": null
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9413427571792173414",
+            "content": "Not currently on any branch.\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   setup.cfg\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1399,
+        "completion_tokens": 124,
+        "cached_tokens": 0,
+        "cost_usd": 0.0007297,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 105,
+          "pi_total_tokens": 1523
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8f777e54",
+        "pi_parent_id": "11ee86bb",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "lhUca8qwArqCkdUP4cm1yAU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T15:24:08.701Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1062663829711682287",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "git grep -i spatial"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1062663829711682287",
+            "content": "astroquery/mast/tests/data/missions.extjs:\"ExtendedProperties\":{\"cc.order\":9,\"histObj\":{\"hist\":{\"hist\":[{\"key\":0,\"count\":8382},{\"key\":2.4827585823827585,\"count\":6832},{\"key\":4.965517164765517,\"count\":15121},{\"key\":7.4482757471482754,\"count\":14017},{\"key\":9.9310343295310339,\"count\":46598},{\"key\":12.413792911913792,\"count\":29314},{\"key\":14.896551494296551,\"count\":28970},{\"key\":17.37931007667931,\"count\":23108},{\"key\":19.862068659062068,\"count\":15256},{\"key\":22.344827241444825,\"count\":19257},{\"key\":24.827585823827583,\"count\":5957},{\"key\":27.310344406210344,\"count\":6043},{\"key\":29.793102988593102,\"count\":6598},{\"key\":32.275861570975863,\"count\":9929},{\"key\":34.758620153358621,\"count\":11130},{\"key\":37.241378735741378,\"count\":7685},{\"key\":39.724137318124136,\"count\":10901},{\"key\":42.206895900506893,\"count\":4281},{\"key\":44.689654482889651,\"count\":5393},{\"key\":47.172413065272409,\"count\":7631},{\"key\":49.655171647655166,\"count\":11755},{\"key\":52.137930230037931,\"count\":70321},{\"key\":54.620688812420688,\"count\":29730},{\"key\":57.103447394803446,\"count\":32660},{\"key\":59.586205977186204,\"count\":23573},{\"key\":62.068964559568961,\"count\":17006},{\"key\":64.551723141951726,\"count\":15501},{\"key\":67.034481724334483,\"count\":11449},{\"key\":69.517240306717241,\"count\":5915},{\"key\":71.9999988891,\"count\":8079},{\"key\":74.482757471482756,\"count\":12011},{\"key\":76.965516053865514,\"count\":12639},{\"key\":79.448274636248271,\"count\":8456},{\"key\":81.931033218631029,\"count\":28306},{\"key\":84.413791801013787,\"count\":14736},{\"key\":86.896550383396544,\"count\":12321},{\"key\":89.3793089657793,\"count\":6149},{\"key\":91.862067548162059,\"count\":13864},{\"key\":94.344826130544817,\"count\":13321},{\"key\":96.827584712927575,\"count\":12521},{\"key\":99.310343295310332,\"count\":10091},{\"key\":101.7931018776931,\"count\":7849},{\"key\":104.27586046007586,\"count\":6412},{\"key\":106.75861904245862,\"count\":4358},{\"key\":109.24137762484138,\"count\":6626},{\"key\":111.72413620722413,\"count\":8901},{\"key\":114.20689478960689,\"count\":13436},{\"key\":116.68965337198965,\"count\":6815},{\"key\":119.17241195437241,\"count\":5205},{\"key\":121.65517053675516,\"count\":21817},{\"key\":124.13792911913792,\"count\":25047},{\"key\":126.62068770152068,\"count\":33307},{\"key\":129.10344628390345,\"count\":35509},{\"key\":131.58620486628621,\"count\":39154},{\"key\":134.06896344866897,\"count\":15811},{\"key\":136.55172203105172,\"count\":13626},{\"key\":139.03448061343448,\"count\":6767},{\"key\":141.51723919581724,\"count\":5930},{\"key\":143.9999977782,\"count\":7110},{\"key\":146.48275636058275,\"count\":10956},{\"key\":148.96551494296551,\"count\":30101},{\"key\":151.44827352534827,\"count\":7048},{\"key\":153.93103210773103,\"count\":10645},{\"key\":156.41379069011379,\"count\":7231},{\"key\":158.89654927249654,\"count\":15581},{\"key\":161.3793078548793,\"count\":18418},{\"key\":163.86206643726206,\"count\":12750},{\"key\":166.34482501964482,\"count\":25989},{\"key\":168.82758360202757,\"count\":30058},{\"key\":171.31034218441033,\"count\":33356},{\"key\":173.79310076679309,\"count\":29433},{\"key\":176.27585934917585,\"count\":28879},{\"key\":178.7586179315586,\"count\":24365},{\"key\":181.24137651394136,\"count\":24270},{\"key\":183.72413509632412,\"count\":35133},{\"key\":186.20689367870688,\"count\":42476},{\"key\":188.68965226108963,\"count\":61936},{\"key\":191.17241084347239,\"count\":18025},{\"key\":193.65516942585515,\"count\":15025},{\"key\":196.13792800823791,\"count\":17713},{\"key\":198.62068659062066,\"count\":32690},{\"key\":201.10344517300345,\"count\":54234},{\"key\":203.58620375538621,\"count\":55245},{\"key\":206.06896233776897,\"count\":39917},{\"key\":208.55172092015172,\"count\":33731},{\"key\":211.03447950253448,\"count\":15097},{\"key\":213.51723808491724,\"count\":20999},{\"key\":215.9999966673,\"count\":11603},{\"key\":218.48275524968275,\"count\":13568},{\"key\":220.96551383206551,\"count\":5713},{\"key\":223.44827241444827,\"count\":7476},{\"key\":225.93103099683103,\"count\":6412},{\"key\":228.41378957921378,\"count\":8653},{\"key\":230.89654816159654,\"count\":3346},{\"key\":233.3793067439793,\"count\":6424},{\"key\":235.86206532636206,\"count\":8191},{\"key\":238.34482390874481,\"count\":19559},{\"key\":240.82758249112757,\"count\":20134},{\"key\":243.31034107351033,\"count\":22288},{\"key\":245.79309965589309,\"count\":34298},{\"key\":248.27585823827584,\"count\":17750},{\"key\":250.7586168206586,\"count\":15292},{\"key\":253.24137540304136,\"count\":12337},{\"key\":255.72413398542412,\"count\":7719},{\"key\":258.2068925678069,\"count\":14425},{\"key\":260.68965115018966,\"count\":6166},{\"key\":263.17240973257242,\"count\":8613},{\"key\":265.65516831495518,\"count\":14345},{\"key\":268.13792689733793,\"count\":12691},{\"key\":270.62068547972069,\"count\":9465},{\"key\":273.10344406210345,\"count\":10890},{\"key\":275.58620264448621,\"count\":5780},{\"key\":278.06896122686896,\"count\":9727},{\"key\":280.55171980925172,\"count\":30421},{\"key\":283.03447839163448,\"count\":32949},{\"key\":285.51723697401724,\"count\":37601},{\"key\":287.9999955564,\"count\":46104},{\"key\":290.48275413878275,\"count\":47342},{\"key\":292.96551272116551,\"count\":47755},{\"key\":295.44827130354827,\"count\":45045},{\"key\":297.931029885931,\"count\":25533},{\"key\":300.41378846831378,\"count\":8685},{\"key\":302.89654705069654,\"count\":5680},{\"key\":305.3793056330793,\"count\":5547},{\"key\":307.86206421546206,\"count\":7667},{\"key\":310.34482279784481,\"count\":7264},{\"key\":312.82758138022757,\"count\":6668},{\"key\":315.31033996261033,\"count\":6788},{\"key\":317.79309854499309,\"count\":6503},{\"key\":320.27585712737584,\"count\":6395},{\"key\":322.7586157097586,\"count\":8465},{\"key\":325.24137429214136,\"count\":7145},{\"key\":327.72413287452412,\"count\":14720},{\"key\":330.20689145690687,\"count\":29759},{\"key\":332.68965003928963,\"count\":29510},{\"key\":335.17240862167239,\"count\":28279},{\"key\":337.65516720405515,\"count\":32675},{\"key\":340.1379257864379,\"count\":13686},{\"key\":342.62068436882066,\"count\":16387},{\"key\":345.10344295120342,\"count\":6921},{\"key\":347.58620153358618,\"count\":6935},{\"key\":350.06896011596893,\"count\":9217},{\"key\":352.55171869835169,\"count\":8886},{\"key\":355.03447728073445,\"count\":7462},{\"key\":357.51723586311721,\"count\":5371}]},\"min\":0,\"max\":359.9999944454,\"type\":\"numeric\"},\"vot.name\":\"s_ra\",\"vot.utype\":\"ObsPointing.char.spatialaxis.coverage.location.coord.position2d.value2.c1\",\"vot.datatype\":\"double\",\"vot.ID\":\"s_ra\",\"vot.unit\":\"deg\",\"cc.defaultFacet\":true,\"cc.width\":110,\"vot.ucd\":\"pos.eq.ra;meta.main\",\"cc.prefilterOrder\":11,\"cc.openByDefault\":true,\"cc.text\":\"RA\",\"vot.description\":\"Observation RA\"}},\nastroquery/mast/tests/data/missions.extjs:\"ExtendedProperties\":{\"cc.order\":10,\"histObj\":{\"hist\":{\"hist\":[{\"key\":-89.99900000001,\"count\":53},{\"key\":-88.7576344827678,\"count\":29},{\"key\":-87.516268965525583,\"count\":122},{\"key\":-86.274903448283382,\"count\":216},{\"key\":-85.033537931041167,\"count\":684},{\"key\":-83.792172413798966,\"count\":420},{\"key\":-82.550806896556765,\"count\":615},{\"key\":-81.309441379314549,\"count\":568},{\"key\":-80.068075862072348,\"count\":744},{\"key\":-78.826710344830133,\"count\":1371},{\"key\":-77.585344827587932,\"count\":2545},{\"key\":-76.34397931034573,\"count\":2884},{\"key\":-75.102613793103515,\"count\":5883},{\"key\":-73.861248275861314,\"count\":9766},{\"key\":-72.6198827586191,\"count\":14225},{\"key\":-71.3785172413769,\"count\":5628},{\"key\":-70.1371517241347,\"count\":19772},{\"key\":-68.895786206892481,\"count\":7021},{\"key\":-67.65442068965028,\"count\":7931},{\"key\":-66.413055172408065,\"count\":6443},{\"key\":-65.171689655165864,\"count\":6140},{\"key\":-63.930324137923655,\"count\":4774},{\"key\":-62.688958620681447,\"count\":5458},{\"key\":-61.447593103439246,\"count\":15446},{\"key\":-60.206227586197031,\"count\":13343},{\"key\":-58.96486206895483,\"count\":5027},{\"key\":-57.723496551712621,\"count\":4048},{\"key\":-56.482131034470413,\"count\":4523},{\"key\":-55.240765517228205,\"count\":4667},{\"key\":-53.999399999986,\"count\":5637},{\"key\":-52.758034482743795,\"count\":5039},{\"key\":-51.516668965501587,\"count\":9711},{\"key\":-50.275303448259379,\"count\":3020},{\"key\":-49.033937931017171,\"count\":3650},{\"key\":-47.792572413774963,\"count\":9535},{\"key\":-46.551206896532761,\"count\":7520},{\"key\":-45.309841379290553,\"count\":8718},{\"key\":-44.068475862048345,\"count\":11698},{\"key\":-42.827110344806137,\"count\":8251},{\"key\":-41.585744827563929,\"count\":6306},{\"key\":-40.344379310321727,\"count\":6187},{\"key\":-39.103013793079519,\"count\":5929},{\"key\":-37.861648275837311,\"count\":9225},{\"key\":-36.6202827585951,\"count\":8708},{\"key\":-35.378917241352895,\"count\":8594},{\"key\":-34.137551724110686,\"count\":6946},{\"key\":-32.896186206868485,\"count\":11703},{\"key\":-31.654820689626277,\"count\":6917},{\"key\":-30.413455172384069,\"count\":20015},{\"key\":-29.17208965514186,\"count\":29976},{\"key\":-27.930724137899652,\"count\":57433},{\"key\":-26.689358620657451,\"count\":21470},{\"key\":-25.447993103415243,\"count\":28436},{\"key\":-24.206627586173028,\"count\":24481},{\"key\":-22.965262068930826,\"count\":24069},{\"key\":-21.723896551688625,\"count\":22192},{\"key\":-20.48253103444641,\"count\":21170},{\"key\":-19.241165517204209,\"count\":22628},{\"key\":-17.999799999961994,\"count\":32753},{\"key\":-16.758434482719792,\"count\":36829},{\"key\":-15.517068965477591,\"count\":31545},{\"key\":-14.275703448235376,\"count\":33112},{\"key\":-13.034337930993175,\"count\":32371},{\"key\":-11.79297241375096,\"count\":41324},{\"key\":-10.551606896508758,\"count\":49509},{\"key\":-9.3102413792665573,\"count\":47670},{\"key\":-8.0688758620243419,\"count\":40660},{\"key\":-6.8275103447821408,\"count\":40832},{\"key\":-5.5861448275399255,\"count\":54523},{\"key\":-4.3447793102977244,\"count\":30622},{\"key\":-3.1034137930555232,\"count\":25582},{\"key\":-1.8620482758133079,\"count\":40297},{\"key\":-0.62068275857110677,\"count\":46824},{\"key\":0.62068275867110856,\"count\":46871},{\"key\":1.8620482759133097,\"count\":51653},{\"key\":3.1034137931555108,\"count\":32208},{\"key\":4.3447793103977261,\"count\":36061},{\"key\":5.5861448276399273,\"count\":29182},{\"key\":6.8275103448821426,\"count\":29109},{\"key\":8.0688758621243437,\"count\":22793},{\"key\":9.3102413793665448,\"count\":26041},{\"key\":10.55160689660876,\"count\":32373},{\"key\":11.792972413850961,\"count\":40909},{\"key\":13.034337931093177,\"count\":33100},{\"key\":14.275703448335378,\"count\":28996},{\"key\":15.517068965577593,\"count\":39527},{\"key\":16.758434482819794,\"count\":42324},{\"key\":17.999800000061995,\"count\":43223},{\"key\":19.241165517304211,\"count\":47805},{\"key\":20.482531034546412,\"count\":29000},{\"key\":21.723896551788627,\"count\":36113},{\"key\":22.965262069030828,\"count\":32721},{\"key\":24.206627586273029,\"count\":27698},{\"key\":25.447993103515245,\"count\":16496},{\"key\":26.689358620757446,\"count\":14788},{\"key\":27.930724137999661,\"count\":18665},{\"key\":29.172089655241862,\"count\":19502},{\"key\":30.413455172484063,\"count\":16650},{\"key\":31.654820689726279,\"count\":12843},{\"key\":32.89618620696848,\"count\":15314},{\"key\":34.137551724210695,\"count\":13739},{\"key\":35.378917241452896,\"count\":13004},{\"key\":36.6202827586951,\"count\":17842},{\"key\":37.861648275937313,\"count\":29021},{\"key\":39.103013793179514,\"count\":34595},{\"key\":40.344379310421715,\"count\":52649},{\"key\":41.585744827663945,\"count\":44631},{\"key\":42.827110344906146,\"count\":36612},{\"key\":44.068475862148347,\"count\":31215},{\"key\":45.309841379390548,\"count\":32146},{\"key\":46.551206896632749,\"count\":34516},{\"key\":47.792572413874979,\"count\":27166},{\"key\":49.03393793111718,\"count\":24411},{\"key\":50.275303448359381,\"count\":15708},{\"key\":51.516668965601582,\"count\":13785},{\"key\":52.758034482843783,\"count\":12444},{\"key\":53.999400000086013,\"count\":13442},{\"key\":55.240765517328214,\"count\":8449},{\"key\":56.482131034570415,\"count\":7158},{\"key\":57.723496551812616,\"count\":8726},{\"key\":58.964862069054817,\"count\":12621},{\"key\":60.206227586297047,\"count\":6308},{\"key\":61.447593103539248,\"count\":36568},{\"key\":62.688958620781449,\"count\":4728},{\"key\":63.93032413802365,\"count\":7803},{\"key\":65.171689655265851,\"count\":7489},{\"key\":66.413055172508081,\"count\":5299},{\"key\":67.654420689750282,\"count\":4802},{\"key\":68.895786206992483,\"count\":9706},{\"key\":70.137151724234684,\"count\":11892},{\"key\":71.378517241476885,\"count\":3024},{\"key\":72.619882758719115,\"count\":2931},{\"key\":73.861248275961316,\"count\":3594},{\"key\":75.102613793203517,\"count\":1354},{\"key\":76.343979310445718,\"count\":3114},{\"key\":77.585344827687919,\"count\":3511},{\"key\":78.826710344930149,\"count\":1956},{\"key\":80.06807586217235,\"count\":2445},{\"key\":81.309441379414551,\"count\":2439},{\"key\":82.550806896656752,\"count\":1293},{\"key\":83.792172413898953,\"count\":301},{\"key\":85.033537931141183,\"count\":3166},{\"key\":86.274903448383384,\"count\":146},{\"key\":87.516268965625585,\"count\":107},{\"key\":88.757634482867786,\"count\":234}]},\"min\":-89.99900000001,\"max\":89.99900000001,\"type\":\"numeric\"},\"vot.name\":\"s_dec\",\"vot.utype\":\"ObsPointing.char.spatialaxis.coverage.location.coord.position2d.value2.c2\",\"vot.datatype\":\"double\",\"vot.ID\":\"s_dec\",\"vot.unit\":\"deg\",\"cc.defaultFacet\":true,\"cc.width\":110,\"vot.ucd\":\"pos.eq.dec;meta.main\",\"cc.prefilterOrder\":12,\"cc.openByDefault\":true,\"cc.text\":\"Dec\",\"vot.description\":\"Observation DEC\"}},\nastroquery/mast/tests/data/missions.extjs:\"ExtendedProperties\":{\"vot.description\":\"STC/S Footprint\",\"vot.arraysize\":\"*\",\"vot.utype\":\"ObsPointing.char.spatialaxis.coverage.support.area\",\"vot.unit\":\"deg\",\"cc.visible\":false,\"vot.ID\":\"s_region\",\"vot.name\":\"s_region\",\"vot.datatype\":\"char\",\"vot.ucd\":\"pos;obs.field\",\"cc.autoFacetRule\":\"never\"}},\nastroquery/mocserver/tests/test_mocserver.py:def test_polygon_spatial_request():\nastroquery/mocserver/tests/test_mocserver.py:def test_cone_search_spatial_request():\nastroquery/utils/tap/xmlparser/tests/data/test_job_results.xml:<FIELD datatype=\"double\" name=\"ra\" ucd=\"pos.eq.ra;meta.main\" unit=\"Angle[deg]\" utype=\"Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C1\">\nastroquery/utils/tap/xmlparser/tests/data/test_job_results.xml:<FIELD datatype=\"double\" name=\"dec\" ucd=\"pos.eq.dec;meta.main\" unit=\"Angle[deg]\" utype=\"Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C2\">\ndocs/alma/alma.rst:      Angular resolution (arcsec)       spatial_resolution                  spatial_resolution\ndocs/alma/alma.rst:      Largest angular scale (arcsec)    spatial_scale_max                   spatial_scale_max\ndocs/alma/alma.rst:    'obs_release_date', 'spatial_resolution', 'frequency_support', 'frequency',\ndocs/alma/alma.rst:    'spatial_scale_max', 'qa2_passed', 'bib_reference', 'science_keyword',\ndocs/alma/alma.rst:One can also query by keyword, spatial resolution, etc:\ndocs/alma/alma.rst:    >>> Alma.query_tap(\"select * from ivoa.obscore WHERE spatial_resolution<=0.1 AND science_keyword \"\ndocs/alma/alma.rst:      s_resolution         double          deg        typical spatial resolution\ndocs/alma/alma.rst:      s_xel1               int                        Number of elements along the first spatial axis\ndocs/alma/alma.rst:      s_xel2               int                        Number of elements along the second spatial axis\ndocs/alma/alma.rst:      spatial_resolution   double          arcsec     Average of the maximum and minimum spatial resolution values of all spectral windows\ndocs/alma/alma.rst:      spatial_scale_max    double          arcsec     Due to the fact that radio antennas can not be placed infinitely close, measurements do have a smallest separation which translates into a maximal angular distance beyond which features can not be resolved reliably any more. Adding observations with the ALMA Total Power array can add those missing largest scales.\ndocs/casda/casda.rst:The cutout support in AstroQuery allows both spatial and spectral cutouts.\ndocs/casda/casda.rst:To produce a spatial cutout, pass in a coordinate and either a radius or a height and a width to the\ndocs/casda/casda.rst:Spatial and spectral parameters can be combined to produce sub-cubes.\ndocs/esa/iso/iso.rst:jointly covered wavelengths from 2.5 to around 240 microns with spatial resolutions ranging from 1.5\ndocs/gaia/gaia.rst:  Utype: Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C1\ndocs/gaia/gaia.rst:  Utype: Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C2\ndocs/heasarc/heasarc.rst:    >>> Heasarc.query_region(pos, catalog='xmmmaster', spatial='box', width=0.5*u.deg)\ndocs/heasarc/heasarc.rst:    >>> Heasarc.query_region(catalog='xmmmaster', spatial='polygon',\ndocs/ipac/irsa/irsa.rst:    table_index schema_name             table_name                              description                  ... irsa_access_flag irsa_nrows irsa_odbc_datasource irsa_spatial_idx_name\ndocs/ipac/irsa/irsa.rst:A cone search query is performed by setting the ``spatial`` keyword to\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Cone\",\ndocs/ipac/irsa/irsa.rst:Polygon queries can be performed by setting ``spatial='Polygon'``. The search\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\",\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\",\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"HIP 12\", catalog=\"allwise_p3as_psd\", spatial=\"Cone\", columns=\"ra,dec,w1mpro\")\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"HIP 12\", catalog=\"allwise_p3as_psd\", spatial=\"Cone\", async_job=True)\ndocs/mocserver/mocserver.rst:by hierarchically grouped HEALPix cells. It other words, a Spatial MOC is a set of\ndocs/mocserver/mocserver.rst:The MOC Server is a service of astronomical resources organized by spatial and/or\ndocs/mocserver/mocserver.rst:``moc_type`` that will tell if the MOC is a spatial moc (``smoc``), a temporal moc \ndocs/mocserver/mocserver.rst:  string that contains the information about both the spatial order and the time order.\ndocs/mocserver/mocserver.rst:  Here, we requested a spatial order of 7 (roughly 27') and a time order of 26 (roughly\n\n[Showing lines 135-173 of 173 (50.0KB limit). Full output: /tmp/pi-bash-d4b2af9ef14ccec0.log]",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1609,
+        "completion_tokens": 40,
+        "cached_tokens": 0,
+        "cost_usd": 0.0005827,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 1649
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "76b64b5d",
+        "pi_parent_id": "f9ec220b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "mRUca75905uR1Q_41JnAAQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-11T15:24:12.490Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11931845351022233920",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git grep -i spatial astroquery/ipac/irsa astroquery/heasarc",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11931845351022233920",
+            "content": "astroquery/heasarc/core.py:                     spatial='cone', width=None, polygon=None, add_offset=False,\nastroquery/heasarc/core.py:            a cone or box search. Required if spatial is ``'cone'`` or\nastroquery/heasarc/core.py:            ``'box'``. Ignored if spatial is ``'polygon'`` or ``'all-sky'``.\nastroquery/heasarc/core.py:        spatial : str\nastroquery/heasarc/core.py:            Type of spatial query: ``'cone'``, ``'box'``, ``'polygon'``, and\nastroquery/heasarc/core.py:            spatial == ``'cone'``].\nastroquery/heasarc/core.py:            spatial == ``'box'``.]\nastroquery/heasarc/core.py:        polygon : list, [Required for spatial is ``'polygon'``]\nastroquery/heasarc/core.py:            If True and spatial=='cone', add a search_offset column that\nastroquery/heasarc/core.py:        if spatial.lower() == 'all-sky':\nastroquery/heasarc/core.py:        elif spatial.lower() == 'polygon':\nastroquery/heasarc/core.py:            if spatial.lower() == 'cone':\nastroquery/heasarc/core.py:            elif spatial.lower() == 'box':\nastroquery/heasarc/core.py:                raise ValueError(\"Unrecognized spatial query type. Must be one\"\nastroquery/heasarc/core.py:        return self.query_region(pos, catalog=mission, spatial='cone',\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"cone\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"box\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"polygon\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"polygon\",\nastroquery/heasarc/tests/test_heasarc.py:        catalog=\"suzamaster\", spatial=\"all-sky\", columns=\"*\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"all-sky\",\nastroquery/heasarc/tests/test_heasarc.py:@pytest.mark.parametrize(\"spatial\", [\"space\", \"invalid\"])\nastroquery/heasarc/tests/test_heasarc.py:def test_spatial_invalid(spatial):\nastroquery/heasarc/tests/test_heasarc.py:            OBJ_LIST[0], catalog=\"invalid_spatial\", columns=\"*\", spatial=spatial\nastroquery/heasarc/tests/test_heasarc.py:        Heasarc.query_region(\"m31\", spatial=\"cone\", columns=\"*\")\nastroquery/heasarc/tests/test_heasarc_remote.py:            spatial=\"cone\",\nastroquery/heasarc/tests/test_heasarc_remote.py:            spatial=\"box\",\nastroquery/heasarc/tests/test_heasarc_remote.py:                catalog=\"suzamaster\", spatial=\"polygon\", polygon=polygon\nastroquery/ipac/irsa/core.py:                  field_of_view=None, spatial_resolution=None,\nastroquery/ipac/irsa/core.py:            spatial_resolution=spatial_resolution,\nastroquery/ipac/irsa/core.py:    def query_region(self, coordinates=None, *, catalog=None, spatial='Cone',\nastroquery/ipac/irsa/core.py:            Required if spatial is ``'Cone'`` or ``'Box'``. Ignored if spatial is ``'Polygon'`` or\nastroquery/ipac/irsa/core.py:        spatial : str\nastroquery/ipac/irsa/core.py:            Type of spatial query: ``'Cone'``, ``'Box'``, ``'Polygon'``, and\nastroquery/ipac/irsa/core.py:        radius : str or `~astropy.units.Quantity` object, [optional for spatial is ``'Cone'``]\nastroquery/ipac/irsa/core.py:        width : str, `~astropy.units.Quantity` object [Required for spatial is ``'Box'``.]\nastroquery/ipac/irsa/core.py:        polygon : list, [Required for spatial is ``'Polygon'``]\nastroquery/ipac/irsa/core.py:        if spatial == 'All-Sky':\nastroquery/ipac/irsa/core.py:        elif spatial == 'Polygon':\nastroquery/ipac/irsa/core.py:            if spatial == 'Cone':\nastroquery/ipac/irsa/core.py:            elif spatial == 'Box':\nastroquery/ipac/irsa/core.py:                raise ValueError(\"Unrecognized spatial query type. Must be one of \"\nastroquery/ipac/irsa/ibe/core.py:            Spatial relationship between search box and image footprint.\nastroquery/ipac/irsa/ibe/core.py:            Spatial relationship between search box and image footprint.\nastroquery/ipac/irsa/tests/data/MOST_full_with_tarballs.html:.spatialsearch {\nastroquery/ipac/irsa/tests/data/MOST_regular.html:.spatialsearch {\nastroquery/ipac/irsa/tests/test_irsa.py:    query = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Cone', radius=radius,\nastroquery/ipac/irsa/tests/test_irsa.py:    query = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Box', width=2 * u.arcmin,\nastroquery/ipac/irsa/tests/test_irsa.py:    query1 = Irsa.query_region(catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon,\nastroquery/ipac/irsa/tests/test_irsa.py:    query2 = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon,\nastroquery/ipac/irsa/tests/test_irsa.py:    query1 = Irsa.query_region(catalog=\"fp_psc\", spatial=\"All-Sky\", get_query_payload=True)\nastroquery/ipac/irsa/tests/test_irsa.py:    query2 = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"All-Sky\", get_query_payload=True)\nastroquery/ipac/irsa/tests/test_irsa.py:@pytest.mark.parametrize('spatial', ['cone', 'box', 'polygon', 'all-Sky', 'All-sky', 'invalid'])\nastroquery/ipac/irsa/tests/test_irsa.py:def test_spatial_invalid(spatial):\nastroquery/ipac/irsa/tests/test_irsa.py:        Irsa.query_region(OBJ_LIST[0], catalog='invalid_spatial', spatial=spatial)\nastroquery/ipac/irsa/tests/test_irsa.py:        Irsa.query_region(\"m31\", spatial='Cone')\nastroquery/ipac/irsa/tests/test_irsa_remote.py:        result = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Cone')\nastroquery/ipac/irsa/tests/test_irsa_remote.py:            \"00h42m44.330s +41d16m07.50s\", catalog='fp_psc', spatial='Box', width=0.5 * u.arcmin)\nastroquery/ipac/irsa/tests/test_irsa_remote.py:            result = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11767,
+        "completion_tokens": 66,
+        "cached_tokens": 0,
+        "cost_usd": 0.0036950999999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 29,
+          "pi_total_tokens": 11833
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1388d602",
+        "pi_parent_id": "9439ed57",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "nBUca7GmHc-c28oPsYGF-Ak",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-11T15:24:14.846Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9909174283039883001",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git grep 'spatial='",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9909174283039883001",
+            "content": "astroquery/heasarc/core.py:                     spatial='cone', width=None, polygon=None, add_offset=False,\nastroquery/heasarc/core.py:            If True and spatial=='cone', add a search_offset column that\nastroquery/heasarc/core.py:        return self.query_region(pos, catalog=mission, spatial='cone',\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"cone\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"box\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"polygon\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"polygon\",\nastroquery/heasarc/tests/test_heasarc.py:        catalog=\"suzamaster\", spatial=\"all-sky\", columns=\"*\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"all-sky\",\nastroquery/heasarc/tests/test_heasarc.py:            OBJ_LIST[0], catalog=\"invalid_spatial\", columns=\"*\", spatial=spatial\nastroquery/heasarc/tests/test_heasarc.py:        Heasarc.query_region(\"m31\", spatial=\"cone\", columns=\"*\")\nastroquery/heasarc/tests/test_heasarc_remote.py:            spatial=\"cone\",\nastroquery/heasarc/tests/test_heasarc_remote.py:            spatial=\"box\",\nastroquery/heasarc/tests/test_heasarc_remote.py:                catalog=\"suzamaster\", spatial=\"polygon\", polygon=polygon\nastroquery/ipac/irsa/core.py:    def query_region(self, coordinates=None, *, catalog=None, spatial='Cone',\nastroquery/ipac/irsa/tests/test_irsa.py:    query = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Cone', radius=radius,\nastroquery/ipac/irsa/tests/test_irsa.py:    query = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Box', width=2 * u.arcmin,\nastroquery/ipac/irsa/tests/test_irsa.py:    query1 = Irsa.query_region(catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon,\nastroquery/ipac/irsa/tests/test_irsa.py:    query2 = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon,\nastroquery/ipac/irsa/tests/test_irsa.py:    query1 = Irsa.query_region(catalog=\"fp_psc\", spatial=\"All-Sky\", get_query_payload=True)\nastroquery/ipac/irsa/tests/test_irsa.py:    query2 = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"All-Sky\", get_query_payload=True)\nastroquery/ipac/irsa/tests/test_irsa.py:        Irsa.query_region(OBJ_LIST[0], catalog='invalid_spatial', spatial=spatial)\nastroquery/ipac/irsa/tests/test_irsa.py:        Irsa.query_region(\"m31\", spatial='Cone')\nastroquery/ipac/irsa/tests/test_irsa_remote.py:        result = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Cone')\nastroquery/ipac/irsa/tests/test_irsa_remote.py:            \"00h42m44.330s +41d16m07.50s\", catalog='fp_psc', spatial='Box', width=0.5 * u.arcmin)\nastroquery/ipac/irsa/tests/test_irsa_remote.py:            result = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon)\ndocs/heasarc/heasarc.rst:    >>> Heasarc.query_region(pos, catalog='xmmmaster', spatial='box', width=0.5*u.deg)\ndocs/heasarc/heasarc.rst:    >>> Heasarc.query_region(catalog='xmmmaster', spatial='polygon',\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Cone\",\ndocs/ipac/irsa/irsa.rst:Polygon queries can be performed by setting ``spatial='Polygon'``. The search\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\",\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\",\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"HIP 12\", catalog=\"allwise_p3as_psd\", spatial=\"Cone\", columns=\"ra,dec,w1mpro\")\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"HIP 12\", catalog=\"allwise_p3as_psd\", spatial=\"Cone\", async_job=True)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13729,
+        "completion_tokens": 68,
+        "cached_tokens": 10179,
+        "cost_usd": 0.0015403699999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 45,
+          "pi_total_tokens": 13797
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "95c8f753",
+        "pi_parent_id": "993ee319",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "nhUca7e4B5brkdUPsMGasAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-11T15:24:16.229Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11341324597357350993",
+          "function_name": "read",
+          "arguments": {
+            "path": "astroquery/heasarc/core.py",
+            "offset": 1,
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11341324597357350993",
+            "content": "import os\n\nimport shutil\nimport requests\nimport tarfile\nimport warnings\nimport numpy as np\nfrom astropy.table import Table\nfrom astropy import coordinates\nfrom astropy import units as u\nfrom astropy.utils.decorators import deprecated, deprecated_renamed_argument\n\nimport pyvo\n\nfrom astroquery import log\nfrom ..query import BaseQuery, BaseVOQuery\nfrom ..utils import commons, parse_coordinates\nfrom ..exceptions import InvalidQueryError, NoResultsWarning\nfrom . import conf\n\n__all__ = ['Heasarc', 'HeasarcClass']\n\n\nclass HeasarcClass(BaseVOQuery, BaseQuery):\n    \"\"\"Class for accessing HEASARC data with VO protocol using the Xamin backend.\n\n\n    \"\"\"\n\n    # we can move url to Config later\n    VO_URL = conf.VO_URL\n    TAR_URL = conf.TAR_URL\n    S3_BUCKET = conf.S3_BUCKET\n    timeout = conf.timeout\n\n    def __init__(self):\n        \"\"\"Initialize some basic useful variables\"\"\"\n        super().__init__()\n        self._tap = None\n        self._datalink = None\n        self._meta_info = None\n        self._session = None\n\n    @property\n    def tap(self):\n        \"\"\"TAP service\"\"\"\n        if self._tap is None:\n            self._tap = pyvo.dal.TAPService(\n                f'{self.VO_URL}/tap', session=self._session\n            )\n            self._session = self._tap._session\n        return self._tap\n\n    @property\n    def _meta(self):\n        \"\"\"Queries and holds meta-information about the catalogs.\n\n        This is a table that holds useful information such as\n        the list of default columns per catalog, the reasonable default\n        search radius per table that is appropriate for a mission etc.\n        Instead of making a server call for each catalog for that type information,\n        we do a single one and then post-process the resulting table.\n\n        These are not meant to be used directly by the user.\n        \"\"\"\n        if self._meta_info is None:\n            query = (\n                \"SELECT split_part(name, '.', 1) AS table, \"\n                \"split_part(name, '.', 2) AS par, \"\n                \"CAST(value AS DECIMAL) AS value \"\n                \"FROM metainfo \"\n                \"WHERE (type = 'parameter' and relation = 'order') \"\n                \"OR relation LIKE 'defaultSearchRadius' \"\n                \"ORDER BY value\"\n            )\n            self._meta_info = self.query_tap(query).to_table()\n            self._meta_info['value'] = np.array(\n                self._meta_info['value'], np.float32)\n            self._meta_info = self._meta_info[self._meta_info['value'] > 0]\n        return self._meta_info\n\n    def _get_default_columns(self, catalog_name):\n        \"\"\"Get a list of default columns for a catalog\n\n        Parameters\n        ----------\n        catalog_name : str\n            The name of catalog as a str\n\n        Return\n        ------\n        a list of column names\n\n        \"\"\"\n        meta = self._meta[\n            (self._meta['table'] == catalog_name)\n            & (self._meta['par'] != '')\n        ]\n        meta.sort('value')\n\n[652 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15107,
+        "completion_tokens": 101,
+        "cached_tokens": 12213,
+        "cost_usd": 0.00148709,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 68,
+          "pi_total_tokens": 15208
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9fcad007",
+        "pi_parent_id": "34808bd1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "oBUca___KZqM28oPjNTnsAg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-11T15:24:17.403Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c1223721",
+        "pi_parent_id": "16f4f02d",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-11T15:24:29.386Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13685158947300536316",
+          "function_name": "read",
+          "arguments": {
+            "path": "astroquery/heasarc/core.py",
+            "offset": 101,
+            "limit": 150
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13685158947300536316",
+            "content": "defaults = meta['par']\n        return list(defaults)\n\n    def get_default_radius(self, catalog_name):\n        \"\"\"Get a mission-appropriate default radius for a catalog\n\n        Parameters\n        ----------\n        catalog_name : str\n            The name of catalog as a str\n\n        Returns\n        -------\n        The radius as `~astropy.units.Quantity`\n\n        \"\"\"\n        meta = self._meta[\n            (self._meta['table'] == catalog_name)\n            & (self._meta['par'] == '')\n        ]\n        radius = np.float32(meta['value'][0]) * u.arcmin\n        return radius\n\n    def _set_session(self, session):\n        \"\"\"Set requests.Session to use when querying the data\n\n        Parameters\n        ----------\n        session : `~requests.Session`\n            The requests.Session to use\n\n        \"\"\"\n        if not isinstance(session, requests.Session):\n            raise ValueError('session is not a `~requests.Session` instance')\n\n        self._session = session\n\n    def list_catalogs(self, *, master=False, keywords=None):\n        \"\"\"Return a table of all available catalogs with two columns\n        (name, description)\n\n        Parameters\n        ----------\n        master : bool\n            Select only master catalogs. Default is False\n        keywords : str or list\n            a str or a list of str of keywords used as search\n            terms for catalogs. Words with a str separated by a space\n            are AND'ed, while words in a list are OR'ed\n\n        Returns\n        -------\n        `~astropy.table.Table` with columns: name, description\n\n        \"\"\"\n        if keywords is not None:\n            if not isinstance(keywords, list):\n                keywords = [keywords]\n            if not all([isinstance(wrd, str) for wrd in keywords]):\n                raise ValueError('non-str found in keywords elements')\n\n        # use 'mast' to include both 'master' and 'mastr'\n        names, desc = [], []\n        for lab, tab in self.tap.tables.items():\n            if 'TAP' in lab or (master and 'mast' not in lab):\n                continue\n            if keywords is not None:\n                matched = any(\n                    [\n                        all([wrd.lower() in f'{lab} {tab.description}'.lower()\n                            for wrd in wrds.split()])\n                        for wrds in keywords\n                    ]\n                )\n                if not matched:\n                    continue\n            names.append(lab)\n            desc.append(tab.description)\n        return Table({'name': names, 'description': desc})\n\n    @deprecated(\n        since='0.4.8',\n        alternative='list_catalogs',\n    )\n    def query_mission_list(self, *, cache=True, get_query_payload=False):\n        \"\"\"Returns a list of all available mission catalogs with descriptions.\n\n        This method is deprecated, and is included only for limited\n        backward compatibility with the old astroquery.Heasarc that uses\n        the Browse interface. Please use `list_catalogs` instead.\n\n        \"\"\"\n        return self.list_catalogs(master=False)\n\n    def list_columns(self, catalog_name, full=False):\n        \"\"\"Return the columns available in catalog_name as a table\n\n        Parameters\n        ----------\n        catalog_name : str\n            The name of catalog as a str\n        full : bool\n            If True, return all columns, otherwise, return the standard list\n            of columns\n\n        Returns\n        -------\n        result : `~astropy.table.Table`\n            A table with columns: name, description, unit\n\n        \"\"\"\n        tables = self.tap.tables\n        if catalog_name not in tables.keys():\n            msg = (f'{catalog_name} is not available as a public catalog. '\n                   'Try passing keywords to `~Heasarc.list_catalogs` to find '\n                   'the catalog name')\n            raise ValueError(msg)\n\n        default_cols = self._get_default_columns(catalog_name)\n\n        names, desc, unit = [], [], []\n        for col in tables[catalog_name].columns:\n            if full or col.name in default_cols:\n                names.append(col.name)\n                desc.append(col.description)\n                unit.append(col.unit or '')\n        cols = Table({'name': names, 'description': desc, 'unit': unit})\n\n        return cols\n\n    @deprecated(\n        since='0.4.8',\n        alternative='list_columns',\n    )\n    def query_mission_cols(self, mission, *, cache=True,\n                           get_query_payload=False, **kwargs):\n        \"\"\"Query around a specific object within a given mission catalog\n\n        NOTE: This method is deprecated, and is included only for limited\n        backward compatibility with the old astroquery.Heasarc that uses\n        the Browse interface. Please use `list_columns` instead.\n\n        Parameters\n        ----------\n        mission : str\n            Mission catalog (short name) to search from\n        fields : str, optional\n            Return format for columns from the server available options:\n            * Standard      : Return default catalog columns\n            * All (default) : Return all catalog columns\n\n[502 more lines in file. Use offset=251 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16002,
+        "completion_tokens": 60,
+        "cached_tokens": 12210,
+        "cost_usd": 0.0016538999999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 25,
+          "pi_total_tokens": 16062
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c42599bf",
+        "pi_parent_id": "e12bea97",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "rRUca6K7NZDpkdUP16_uyAM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-11T15:24:30.928Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11615664321990960719",
+          "function_name": "read",
+          "arguments": {
+            "path": "astroquery/heasarc/core.py",
+            "offset": 251,
+            "limit": 200
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11615664321990960719",
+            "content": "* <custom>      : User defined csv list of columns to be returned\n        cache : bool, optional\n            Defaults to True. If set overrides global caching behavior.\n            See :ref:`caching documentation <astroquery_cache>`.\n        All other parameters have no effect\n\n        \"\"\"\n        fields = kwargs.get('fields', 'All')\n        full = fields != 'Standard'\n        cols = self.list_columns(mission, full=full)\n        cols = [col.upper() for col in cols['name'] if '__' not in col]\n        return cols\n\n    def query_tap(self, query, *, maxrec=None):\n        \"\"\"\n        Send query to HEASARC's Xamin TAP using ADQL.\n        Results in `~pyvo.dal.TAPResults` format.\n        result.to_table gives `~astropy.table.Table` format.\n\n        Parameters\n        ----------\n        query : str\n            ADQL query to be executed\n        maxrec : int\n            maximum number of records to return\n\n        Returns\n        -------\n        result : `~pyvo.dal.TAPResults`\n            TAP query result.\n        result.to_table : `~astropy.table.Table`\n            TAP query result as `~astropy.table.Table`\n        result.to_qtable : `~astropy.table.QTable`\n            TAP query result as `~astropy.table.QTable`\n\n        \"\"\"\n        log.debug(f'TAP query: {query}')\n        self._saved_query = query\n        return self.tap.search(query, language='ADQL', maxrec=maxrec)\n\n    @deprecated_renamed_argument(\n        ('mission', 'fields', 'resultmax', 'entry', 'coordsys', 'equinox',\n         'displaymode', 'action', 'sortvar', 'cache'),\n        ('catalog', 'columns', 'maxrec', None, None, None,\n         None, None, None, None),\n        since=['0.4.8']*10,\n        arg_in_kwargs=(False, True, True, True, True, True,\n                       True, True, True, False)\n    )\n    def query_region(self, position=None, catalog=None, radius=None, *,\n                     spatial='cone', width=None, polygon=None, add_offset=False,\n                     get_query_payload=False, columns=None, cache=False,\n                     verbose=False, maxrec=None,\n                     **kwargs):\n        \"\"\"Queries the HEASARC TAP server around a coordinate and returns a\n        `~astropy.table.Table` object.\n\n        Parameters\n        ----------\n        position : str, `astropy.coordinates` object\n            Gives the position of the center of the cone or box if performing\n            a cone or box search. Required if spatial is ``'cone'`` or\n            ``'box'``. Ignored if spatial is ``'polygon'`` or ``'all-sky'``.\n        catalog : str\n            The catalog to query. To list the available catalogs, use\n            :meth:`~astroquery.heasarc.HeasarcClass.list_catalogs`.\n        spatial : str\n            Type of spatial query: ``'cone'``, ``'box'``, ``'polygon'``, and\n            ``'all-sky'``. Defaults to ``'cone'``.\n        radius : str or `~astropy.units.Quantity` object, [optional for\n            spatial == ``'cone'``].\n            The string must be parsable by `~astropy.coordinates.Angle`. The\n            appropriate `~astropy.units.Quantity` object from\n            `astropy.units` may also be used. If None, a default value\n            appropriate for the selected catalog is used. To see the default\n            radius for the catalog, see\n            `get_default_radius`.\n        width : str, `~astropy.units.Quantity` object [Required for\n            spatial == ``'box'``.]\n            The string must be parsable by `~astropy.coordinates.Angle`. The\n            appropriate `~astropy.units.Quantity` object from `astropy.units`\n            may also be used.\n        polygon : list, [Required for spatial is ``'polygon'``]\n            A list of ``(ra, dec)`` pairs (as tuples), in decimal degrees,\n            outlining the polygon to search in. It can also be a list of\n            `astropy.coordinates` object or strings that can be parsed by\n            `astropy.coordinates.ICRS`.\n        add_offset: bool\n            If True and spatial=='cone', add a search_offset column that\n            indicates the separation (in arcmin) between the requested\n            coordinate and the entry coordinates in the catalog. Default is False.\n        get_query_payload : bool, optional\n            If `True` then returns the generated ADQL query as str.\n            Defaults to `False`.\n        columns : str, optional\n            Target column list with value separated by a comma(,).\n            Use * for all the columns. The default is to return a subset\n            of the columns that are generally the most useful.\n        verbose : bool, optional\n            If False, suppress vo warnings.\n        maxrec : int, optional\n            Maximum number of records\n\n\n        Returns\n        -------\n        table : A `~astropy.table.Table` object.\n        \"\"\"\n        # if verbose is False then suppress any VOTable related warnings\n        if not verbose:\n            commons.suppress_vo_warnings()\n\n        if catalog is None:\n            raise InvalidQueryError(\"catalog name is required! Use 'xray' \"\n                                    \"to search the master X-ray catalog\")\n\n        if columns is None:\n            columns = ', '.join(self._get_default_columns(catalog))\n            if '__row' not in columns:\n                columns += ',__row'\n\n        if spatial.lower() == 'all-sky':\n            where = ''\n        elif spatial.lower() == 'polygon':\n            try:\n                coords_list = [parse_coordinates(coord).icrs\n                               for coord in polygon]\n            except TypeError:\n                try:\n                    coords_list = [coordinates.SkyCoord(*coord).icrs\n                                   for coord in polygon]\n                except u.UnitTypeError:\n                    warnings.warn(\"Polygon endpoints are being interpreted as \"\n                                  \"RA/Dec pairs specified in decimal degree \"\n                                  \"units.\")\n                    coords_list = [\n                        coordinates.SkyCoord(*coord, unit='deg').icrs\n                        for coord in polygon\n                    ]\n\n            coords_str = [f'{coord.ra.deg},{coord.dec.deg}'\n                          for coord in coords_list]\n            where = (\" WHERE CONTAINS(POINT('ICRS',ra,dec),\"\n                     f\"POLYGON('ICRS',{','.join(coords_str)}))=1\")\n        else:\n            coords_icrs = parse_coordinates(position).icrs\n            ra, dec = coords_icrs.ra.deg, coords_icrs.dec.deg\n\n            if spatial.lower() == 'cone':\n                if radius is None:\n                    radius = self.get_default_radius(catalog)\n                elif isinstance(radius, str):\n                    radius = coordinates.Angle(radius)\n                where = (\" WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE(\"\n                         f\"'ICRS',{ra},{dec},{radius.to(u.deg).value}))=1\")\n                # add search_offset for the case of cone\n                if add_offset:\n                    columns += (\",DISTANCE(POINT('ICRS',ra,dec), \"\n                                f\"POINT('ICRS',{ra},{dec})) as search_offset\")\n            elif spatial.lower() == 'box':\n                if isinstance(width, str):\n                    width = coordinates.Angle(width)\n                where = (\" WHERE CONTAINS(POINT('ICRS',ra,dec),\"\n                         f\"BOX('ICRS',{ra},{dec},{width.to(u.deg).value},\"\n                         f\"{width.to(u.deg).value}))=1\")\n            else:\n                raise ValueError(\"Unrecognized spatial query type. Must be one\"\n                                 \" of 'cone', 'box', 'polygon', or 'all-sky'.\")\n\n        adql = f'SELECT {columns} FROM {catalog}{where}'\n\n        if get_query_payload:\n            return adql\n        response = self.query_tap(query=adql, maxrec=maxrec)\n\n        # save the response in case we want to use it later\n        self._last_result = response\n        self._last_catalog_name = catalog\n\n        table = response.to_table()\n        if add_offset:\n            table['search_offset'].unit = u.arcmin\n        if len(table) == 0:\n            warnings.warn(\n                NoResultsWarning(\"No matching rows were found in the query.\")\n            )\n        return table\n\n    @deprecated(\n        since='0.4.8',\n        alternative='query_region'\n    )\n    def query_object(self, object_name, mission, *,\n                     cache=True, get_query_payload=False,\n                     **kwargs):\n        \"\"\"Query around a specific object within a given mission catalog\n\n        Parameters\n        ----------\n        object_name : str\n\n[302 more lines in file. Use offset=451 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17291,
+        "completion_tokens": 62,
+        "cached_tokens": 14243,
+        "cost_usd": 0.0014966900000000002,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 27,
+          "pi_total_tokens": 17353
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a35b11eb",
+        "pi_parent_id": "73c4c828",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "rxUca7KXDYKrkdUPkMiesAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-11T15:24:34.098Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13862636960938569865",
+          "function_name": "read",
+          "arguments": {
+            "limit": 200,
+            "offset": 1,
+            "path": "astroquery/ipac/irsa/core.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13862636960938569865",
+            "content": "# Licensed under a 3-clause BSD style license - see LICENSE.rst\n\"\"\"\nIRSA\n====\n\n\nModule to query the IRSA archive.\n\"\"\"\n\nimport warnings\nfrom astropy.coordinates import SkyCoord, Angle\nfrom astropy import units as u\nfrom astropy.utils.decorators import deprecated_renamed_argument\n\nfrom pyvo.dal import TAPService\n\nfrom pyvo.dal.sia2 import SIA2Service, SIA2_PARAMETERS_DESC\n\nfrom astroquery import log\nfrom astroquery.query import BaseVOQuery\nfrom astroquery.utils.commons import parse_coordinates\nfrom astroquery.ipac.irsa import conf\nfrom astroquery.exceptions import InvalidQueryError\n\n\n__all__ = ['Irsa', 'IrsaClass']\n\n\nclass IrsaClass(BaseVOQuery):\n\n    def __init__(self):\n        super().__init__()\n        self.sia_url = conf.sia_url\n        self.tap_url = conf.tap_url\n        self._sia = None\n        self._tap = None\n\n    @property\n    def sia(self):\n        if not self._sia:\n            self._sia = SIA2Service(baseurl=self.sia_url, session=self._session)\n        return self._sia\n\n    @property\n    def tap(self):\n        if not self._tap:\n            self._tap = TAPService(baseurl=self.tap_url, session=self._session)\n        return self._tap\n\n    def query_tap(self, query, *, async_job=False, maxrec=None):\n        \"\"\"\n        Send query to IRSA TAP. Results in `~pyvo.dal.TAPResults` format.\n        result.to_qtable in `~astropy.table.QTable` format\n\n        Parameters\n        ----------\n        query : str\n            ADQL query to be executed\n        async_job : bool, optional\n            if True query is run in asynchronous mode\n        maxrec : int, optional\n            maximum number of records to return\n\n        Returns\n        -------\n        result : `~pyvo.dal.TAPResults`\n            TAP query result.\n        result.to_table : `~astropy.table.Table`\n            TAP query result as `~astropy.table.Table`\n        result.to_qtable : `~astropy.table.QTable`\n            TAP query result as `~astropy.table.QTable`\n\n        \"\"\"\n        log.debug(f'Query is run in async mode: {async_job}\\n TAP query: {query}')\n\n        if async_job:\n            return self.tap.run_async(query, language='ADQL', maxrec=maxrec)\n        else:\n            return self.tap.run_sync(query, language='ADQL', maxrec=maxrec)\n\n    def query_sia(self, *, pos=None, band=None, time=None, pol=None,\n                  field_of_view=None, spatial_resolution=None,\n                  spectral_resolving_power=None, exptime=None,\n                  timeres=None, publisher_did=None,\n                  facility=None, collection=None,\n                  instrument=None, data_type=None,\n                  calib_level=None, target_name=None,\n                  res_format=None, maxrec=None,\n                  **kwargs):\n        \"\"\"\n        Use standard SIA2 attributes to query the IRSA SIA service.\n\n        Parameters\n        ----------\n        _SIA2_PARAMETERS\n\n        Returns\n        -------\n        Results in `pyvo.dal.SIAResults` format.\n        result.to_table() in Astropy table format\n        \"\"\"\n        return self.sia.search(\n            pos=pos,\n            band=band,\n            time=time,\n            pol=pol,\n            field_of_view=field_of_view,\n            spatial_resolution=spatial_resolution,\n            spectral_resolving_power=spectral_resolving_power,\n            exptime=exptime,\n            timeres=timeres,\n            publisher_did=publisher_did,\n            facility=facility,\n            collection=collection,\n            instrument=instrument,\n            data_type=data_type,\n            calib_level=calib_level,\n            target_name=target_name,\n            res_format=res_format,\n            maxrec=maxrec,\n            **kwargs)\n\n    query_sia.__doc__ = query_sia.__doc__.replace('_SIA2_PARAMETERS', SIA2_PARAMETERS_DESC)\n\n    def list_collections(self, servicetype=None):\n        \"\"\"\n        Return information of available IRSA SIAv2 collections to be used in ``query_sia`` queries.\n\n        Parameters\n        ----------\n        servicetype : str or None\n            Service type to list collections for. Returns all collections when not provided.\n            Currently supported service types are: 'SIA', 'SSA'.\n\n        Returns\n        -------\n        collections : A `~astropy.table.Table` object.\n            A table listing all the possible collections for IRSA SIA queries.\n        \"\"\"\n\n        if not servicetype:\n            query = \"SELECT DISTINCT collection from caom.observation ORDER by collection\"\n        else:\n            servicetype = servicetype.upper()\n            if servicetype == 'SIA':\n                query = (\"SELECT DISTINCT o.collection FROM caom.observation o \"\n                         \"JOIN caom.plane p ON o.obsid = p.obsid \"\n                         \"WHERE (p.dataproducttype = 'image' OR p.dataproducttype = 'cube') \"\n                         \"order by collection\")\n            elif servicetype == 'SSA':\n                query = (\"SELECT DISTINCT o.collection FROM caom.observation o \"\n                         \"JOIN caom.plane p ON o.obsid = p.obsid \"\n                         \"WHERE (p.dataproducttype = 'spectrum' OR p.dataproducttype = 'cube') \"\n                         \"order by collection\")\n            else:\n                raise ValueError(\"if specified, servicetype should be 'SIA' or 'SSA'\")\n\n        collections = self.query_tap(query=query)\n        return collections.to_table()\n\n    @deprecated_renamed_argument((\"selcols\", \"cache\", \"verbose\"), (\"columns\", None, None), since=\"0.4.7\")\n    def query_region(self, coordinates=None, *, catalog=None, spatial='Cone',\n                     radius=10 * u.arcsec, width=None, polygon=None,\n                     get_query_payload=False, columns='*', async_job=False,\n                     verbose=False, cache=True):\n        \"\"\"\n        Queries the IRSA TAP server around a coordinate and returns a `~astropy.table.Table` object.\n\n        Parameters\n        ----------\n        coordinates : str, `astropy.coordinates` object\n            Gives the position of the center of the cone or box if performing a cone or box search.\n            Required if spatial is ``'Cone'`` or ``'Box'``. Ignored if spatial is ``'Polygon'`` or\n            ``'All-Sky'``.\n        catalog : str\n            The catalog to be used. To list the available catalogs, use\n            :meth:`~astroquery.ipac.irsa.IrsaClass.list_catalogs`.\n        spatial : str\n            Type of spatial query: ``'Cone'``, ``'Box'``, ``'Polygon'``, and\n            ``'All-Sky'``. Defaults to ``'Cone'``.\n        radius : str or `~astropy.units.Quantity` object, [optional for spatial is ``'Cone'``]\n            The string must be parsable by `~astropy.coordinates.Angle`. The\n            appropriate `~astropy.units.Quantity` object from\n            `astropy.units` may also be used. Defaults to 10 arcsec.\n        width : str, `~astropy.units.Quantity` object [Required for spatial is ``'Box'``.]\n            The string must be parsable by `~astropy.coordinates.Angle`. The\n            appropriate `~astropy.units.Quantity` object from `astropy.units`\n            may also be used.\n        polygon : list, [Required for spatial is ``'Polygon'``]\n            A list of ``(ra, dec)`` pairs (as tuples), in decimal degrees,\n            outlining the polygon to search in. It can also be a list of\n            `astropy.coordinates` object or strings that can be parsed by\n            `astropy.coordinates.ICRS`.\n        get_query_payload : bool, optional\n            If `True` then returns the dictionary sent as the HTTP request.\n            Defaults to `False`.\n        columns : str, optional\n            Target column list with value separated by a comma(,)\n        async_job : bool, optional\n            if True query is run in asynchronous mode\n\n[81 more lines in file. Use offset=201 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19514,
+        "completion_tokens": 87,
+        "cached_tokens": 16282,
+        "cost_usd": 0.00167556,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 52,
+          "pi_total_tokens": 19601
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d8efd829",
+        "pi_parent_id": "4b68f873",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "sRUca9f5JJHcxs0P0pPhgQE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-11T15:24:35.829Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11342114804891736508",
+          "function_name": "read",
+          "arguments": {
+            "path": "astroquery/ipac/irsa/core.py",
+            "offset": 201,
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11342114804891736508",
+            "content": "Returns\n        -------\n        table : A `~astropy.table.Table` object.\n        \"\"\"\n        if catalog is None:\n            raise InvalidQueryError(\"Catalog name is required!\")\n\n        adql = f'SELECT {columns} FROM {catalog}'\n\n        if spatial == 'All-Sky':\n            where = ''\n        elif spatial == 'Polygon':\n            try:\n                coordinates_list = [parse_coordinates(coord).icrs for coord in polygon]\n            except TypeError:\n                # to handle the input cases that worked before\n                try:\n                    coordinates_list = [SkyCoord(*coord).icrs for coord in polygon]\n                except u.UnitTypeError:\n                    warnings.warn(\"Polygon endpoints are being interpreted as \"\n                                  \"RA/Dec pairs specified in decimal degree units.\")\n                    coordinates_list = [SkyCoord(*coord, unit='deg').icrs for coord in polygon]\n\n            coordinates_str = [f'{coord.ra.deg},{coord.dec.deg}' for coord in coordinates_list]\n            where = (\" WHERE CONTAINS(POINT('ICRS',ra,dec),\"\n                     f\"POLYGON('ICRS',{','.join(coordinates_str)}))=1\")\n        else:\n            coords_icrs = parse_coordinates(coordinates).icrs\n            ra, dec = coords_icrs.ra.deg, coords_icrs.dec.deg\n\n            if spatial == 'Cone':\n                if isinstance(radius, str):\n                    radius = Angle(radius)\n                where = (\" WHERE CONTAINS(POINT('ICRS',ra,dec),\"\n                         f\"CIRCLE('ICRS',{ra},{dec},{radius.to(u.deg).value}))=1\")\n            elif spatial == 'Box':\n                if isinstance(width, str):\n                    width = Angle(width)\n                where = (\" WHERE CONTAINS(POINT('ICRS',ra,dec),\"\n                         f\"BOX('ICRS',{ra},{dec},{width.to(u.deg).value},{width.to(u.deg).value}))=1\")\n            else:\n                raise ValueError(\"Unrecognized spatial query type. Must be one of \"\n                                 \"'Cone', 'Box', 'Polygon', or 'All-Sky'.\")\n\n        adql += where\n\n        if get_query_payload:\n            return adql\n        response = self.query_tap(query=adql, async_job=async_job)\n\n        return response.to_table()\n\n    @deprecated_renamed_argument(\"cache\", None, since=\"0.4.7\")\n    def list_catalogs(self, full=False, cache=False):\n        \"\"\"\n        Return information of available IRSA catalogs.\n\n        Parameters\n        ----------\n        full : bool\n            If True returns the full schema VOTable. If False returns a dictionary of the table names and\n            their description.\n        \"\"\"\n        tap_tables = Irsa.query_tap(\"SELECT * FROM TAP_SCHEMA.tables\")\n\n        if full:\n            return tap_tables\n        else:\n            return {tap_table['table_name']: tap_table['description'] for tap_table in tap_tables}\n\n    # TODO, deprecate this as legacy\n    def print_catalogs(self):\n        catalogs = self.list_catalogs()\n\n        for catname in catalogs:\n            print(\"{:30s}  {:s}\".format(catname, catalogs[catname]))\n\n\nIrsa = IrsaClass()",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 21640,
+        "completion_tokens": 66,
+        "cached_tokens": 18320,
+        "cost_usd": 0.0017105999999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 29,
+          "pi_total_tokens": 21706
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "56890565",
+        "pi_parent_id": "8a722ae9",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "tBUca4inC9a1kdUPt5nZiQc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-11T15:24:37.580Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11066342294736096438",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "git grep 'spatial' astroquery/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11066342294736096438",
+            "content": "astroquery/alma/core.py:    'spatial_scale_max': 'Largest angular scale',\nastroquery/alma/core.py:        'Angular resolution (arcsec)': ['spatial_resolution',\nastroquery/alma/core.py:                                        'spatial_resolution', _gen_numeric_sql],\nastroquery/alma/core.py:        'Largest angular scale (arcsec)': ['spatial_scale_max',\nastroquery/alma/core.py:                                           'spatial_scale_max', _gen_numeric_sql],\nastroquery/alma/core.py:                  field_of_view=None, spatial_resolution=None,\nastroquery/alma/core.py:            spatial_resolution=spatial_resolution,\nastroquery/alma/tests/data/alma-empty.txt:obs_publisher_did obs_collection facility_name instrument_name obs_id dataproduct_type calib_level target_name s_ra s_dec s_fov s_region s_resolution t_min t_max t_exptime t_resolution em_min em_max em_res_power pol_states o_ucd access_url access_format proposal_id data_rights gal_longitude gal_latitude band_list em_resolution bandwidth antenna_arrays is_mosaic obs_release_date spatial_resolution frequency_support frequency velocity_resolution obs_creator_name pub_title first_author authors pub_abstract publication_year proposal_abstract schedblock_name proposal_authors sensitivity_10kms cont_sensitivity_bandwidth pwv group_ous_uid member_ous_uid asdm_uid obs_title type scan_intent science_observation spatial_scale_max qa2_passed bib_reference science_keyword scientific_category lastModified\nastroquery/alma/tests/data/alma-onerow.txt:obs_publisher_did obs_collection facility_name instrument_name obs_id dataproduct_type calib_level target_name s_ra s_dec s_fov s_region s_resolution t_min t_max t_exptime t_resolution em_min em_max em_res_power pol_states o_ucd access_url access_format proposal_id data_rights gal_longitude gal_latitude band_list em_resolution bandwidth antenna_arrays is_mosaic obs_release_date spatial_resolution frequency_support frequency velocity_resolution obs_creator_name pub_title first_author authors pub_abstract publication_year proposal_abstract schedblock_name proposal_authors sensitivity_10kms cont_sensitivity_bandwidth pwv group_ous_uid member_ous_uid asdm_uid obs_title type scan_intent science_observation spatial_scale_max qa2_passed bib_reference science_keyword scientific_category spectral_resolution lastModified\nastroquery/alma/tests/test_alma.py:                       spatial_resolution=None, spectral_resolving_power=None,\nastroquery/alma/tests/test_alma.py:        res_format=res_format, spatial_resolution=spatial_resolution,\nastroquery/alma/tests/test_alma.py:    assert (_gen_sql({\"spatial_resolution\": \"<0.1\", \"science_keyword\": test_keywords})\nastroquery/alma/tests/test_alma.py:            == common_select + (\"spatial_resolution<=0.1 AND (science_keyword='High-mass star formation' \"\nastroquery/casda/core.py:        produce a spatial cutout at that location from each data file specified in the table. If a band or channel pair\nastroquery/casda/core.py:        to produce subcubes with restrictions in both spectral and spatial axes.\nastroquery/casda/tests/data/box.xml: <DESCRIPTION>Resolution min value on spatial axis (FHWM of PSF)</DESCRIPTION>\nastroquery/casda/tests/data/box.xml: <DESCRIPTION>Resolution max value on spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/box.xml: <DESCRIPTION>Ucd for the nature of the spatial axis (pos or u,v data)</DESCRIPTION>\nastroquery/casda/tests/data/box.xml: <DESCRIPTION>Unit used for spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/cone.xml: <DESCRIPTION>Resolution min value on spatial axis (FHWM of PSF)</DESCRIPTION>\nastroquery/casda/tests/data/cone.xml: <DESCRIPTION>Resolution max value on spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/cone.xml: <DESCRIPTION>Ucd for the nature of the spatial axis (pos or u,v data)</DESCRIPTION>\nastroquery/casda/tests/data/cone.xml: <DESCRIPTION>Unit used for spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/partial_unreleased.xml: <DESCRIPTION>Resolution min value on spatial axis (FHWM of PSF)</DESCRIPTION>\nastroquery/casda/tests/data/partial_unreleased.xml: <DESCRIPTION>Resolution max value on spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/partial_unreleased.xml: <DESCRIPTION>Ucd for the nature of the spatial axis (pos or u,v data)</DESCRIPTION>\nastroquery/casda/tests/data/partial_unreleased.xml: <DESCRIPTION>Unit used for spatial axis</DESCRIPTION>\nastroquery/heasarc/core.py:                     spatial='cone', width=None, polygon=None, add_offset=False,\nastroquery/heasarc/core.py:            a cone or box search. Required if spatial is ``'cone'`` or\nastroquery/heasarc/core.py:            ``'box'``. Ignored if spatial is ``'polygon'`` or ``'all-sky'``.\nastroquery/heasarc/core.py:        spatial : str\nastroquery/heasarc/core.py:            Type of spatial query: ``'cone'``, ``'box'``, ``'polygon'``, and\nastroquery/heasarc/core.py:            spatial == ``'cone'``].\nastroquery/heasarc/core.py:            spatial == ``'box'``.]\nastroquery/heasarc/core.py:        polygon : list, [Required for spatial is ``'polygon'``]\nastroquery/heasarc/core.py:            If True and spatial=='cone', add a search_offset column that\nastroquery/heasarc/core.py:        if spatial.lower() == 'all-sky':\nastroquery/heasarc/core.py:        elif spatial.lower() == 'polygon':\nastroquery/heasarc/core.py:            if spatial.lower() == 'cone':\nastroquery/heasarc/core.py:            elif spatial.lower() == 'box':\nastroquery/heasarc/core.py:                raise ValueError(\"Unrecognized spatial query type. Must be one\"\nastroquery/heasarc/core.py:        return self.query_region(pos, catalog=mission, spatial='cone',\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"cone\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"box\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"polygon\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"polygon\",\nastroquery/heasarc/tests/test_heasarc.py:        catalog=\"suzamaster\", spatial=\"all-sky\", columns=\"*\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"all-sky\",\nastroquery/heasarc/tests/test_heasarc.py:@pytest.mark.parametrize(\"spatial\", [\"space\", \"invalid\"])\nastroquery/heasarc/tests/test_heasarc.py:def test_spatial_invalid(spatial):\nastroquery/heasarc/tests/test_heasarc.py:            OBJ_LIST[0], catalog=\"invalid_spatial\", columns=\"*\", spatial=spatial\nastroquery/heasarc/tests/test_heasarc.py:        Heasarc.query_region(\"m31\", spatial=\"cone\", columns=\"*\")\nastroquery/heasarc/tests/test_heasarc_remote.py:            spatial=\"cone\",\nastroquery/heasarc/tests/test_heasarc_remote.py:            spatial=\"box\",\nastroquery/heasarc/tests/test_heasarc_remote.py:                catalog=\"suzamaster\", spatial=\"polygon\", polygon=polygon\nastroquery/ipac/irsa/core.py:                  field_of_view=None, spatial_resolution=None,\nastroquery/ipac/irsa/core.py:            spatial_resolution=spatial_resolution,\nastroquery/ipac/irsa/core.py:    def query_region(self, coordinates=None, *, catalog=None, spatial='Cone',\nastroquery/ipac/irsa/core.py:            Required if spatial is ``'Cone'`` or ``'Box'``. Ignored if spatial is ``'Polygon'`` or\nastroquery/ipac/irsa/core.py:        spatial : str\nastroquery/ipac/irsa/core.py:            Type of spatial query: ``'Cone'``, ``'Box'``, ``'Polygon'``, and\nastroquery/ipac/irsa/core.py:        radius : str or `~astropy.units.Quantity` object, [optional for spatial is ``'Cone'``]\nastroquery/ipac/irsa/core.py:        width : str, `~astropy.units.Quantity` object [Required for spatial is ``'Box'``.]\nastroquery/ipac/irsa/core.py:        polygon : list, [Required for spatial is ``'Polygon'``]\nastroquery/ipac/irsa/core.py:        if spatial == 'All-Sky':\nastroquery/ipac/irsa/core.py:        elif spatial == 'Polygon':\nastroquery/ipac/irsa/core.py:            if spatial == 'Cone':\nastroquery/ipac/irsa/core.py:            elif spatial == 'Box':\nastroquery/ipac/irsa/core.py:                raise ValueError(\"Unrecognized spatial query type. Must be one of \"\nastroquery/ipac/irsa/tests/data/MOST_full_with_tarballs.html:.spatialsearch {\nastroquery/ipac/irsa/tests/data/MOST_regular.html:.spatialsearch {\nastroquery/ipac/irsa/tests/test_irsa.py:    query = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Cone', radius=radius,\nastroquery/ipac/irsa/tests/test_irsa.py:    query = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Box', width=2 * u.arcmin,\nastroquery/ipac/irsa/tests/test_irsa.py:    query1 = Irsa.query_region(catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon,\nastroquery/ipac/irsa/tests/test_irsa.py:    query2 = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon,\nastroquery/ipac/irsa/tests/test_irsa.py:    query1 = Irsa.query_region(catalog=\"fp_psc\", spatial=\"All-Sky\", get_query_payload=True)\nastroquery/ipac/irsa/tests/test_irsa.py:    query2 = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"All-Sky\", get_query_payload=True)\nastroquery/ipac/irsa/tests/test_irsa.py:@pytest.mark.parametrize('spatial', ['cone', 'box', 'polygon', 'all-Sky', 'All-sky', 'invalid'])\nastroquery/ipac/irsa/tests/test_irsa.py:def test_spatial_invalid(spatial):\nastroquery/ipac/irsa/tests/test_irsa.py:        Irsa.query_region(OBJ_LIST[0], catalog='invalid_spatial', spatial=spatial)\nastroquery/ipac/irsa/tests/test_irsa.py:        Irsa.query_region(\"m31\", spatial='Cone')\nastroquery/ipac/irsa/tests/test_irsa_remote.py:        result = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Cone')\nastroquery/ipac/irsa/tests/test_irsa_remote.py:            \"00h42m44.330s +41d16m07.50s\", catalog='fp_psc', spatial='Box', width=0.5 * u.arcmin)\nastroquery/ipac/irsa/tests/test_irsa_remote.py:            result = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon)\nastroquery/ipac/ned/tests/data/query_photometry.xml:<DESCRIPTION>The method(s) by which the data were collected, reduced, or derived, regarding the spatially integrated flux</DESCRIPTION>\nastroquery/ipac/nexsci/nasa_exoplanet_archive/tests/data/toi_expect_0.txt:\\ ___ spatial index\nastroquery/ipac/nexsci/nasa_exoplanet_archive/tests/data/toi_expect_0.txt:\\ ___ spatial index\nastroquery/jplhorizons/tests/test_jplhorizons_remote.py:        coordinates. checks spatial sensibility.\nastroquery/mast/tests/data/columnsconfig.json:{\"_selected_\": {\"text\": \"selected\", \"add\": true, \"type\": \"boolean\", \"hidden\": true}, \"intentType\":{\"text\": \"Observation Type\",\"vot.datatype\": \"char\", \"vot.arraysize\": \"*\",\"vot.description\": \"Whether observation is for science or calibration.\",\"example\": \"Valid values: science, calibration\",\"order\": 0,\"defaultFacet\": true},\"obs_collection\": {\"text\": \"Mission\", \"order\": 1, \"visible\": true, \"sort\": \"DESC\", \"autoFacetRule\": \"always\", \"width\": 95, \"separator\": \";\", \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.dataid.collection\", \"vot.ucd\": \"meta.id\", \"vot.arraysize\": \"*\", \"vot.ID\": \"obs_collection\", \"vot.name\": \"obs_collection\", \"vot.description\": \"Collection\", \"openByDefault\": true, \"defaultFacet\": true}, \"instrument_name\": {\"text\": \"Instrument\", \"order\": 2, \"autoFacetRule\": \"always\", \"width\": 100, \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.provenance.obsconfig.instrument.name\", \"vot.ucd\": \"instr\", \"vot.arraysize\": \"*\", \"vot.ID\": \"instrument_name\", \"vot.name\": \"instrument_name\", \"vot.description\": \"Instrument Name\", \"example\": \"E.g. WFPC2/WFC, UVOT, STIS/CCD\", \"openByDefault\": true, \"defaultFacet\": true}, \"project\": {\"text\": \"Project\", \"width\": 80, \"autoFacetRule\": \"always\", \"order\": 3, \"vot.datatype\": \"char\", \"vot.ucd\": \"meta.title\", \"vot.arraysize\": \"*\", \"vot.ID\": \"project\", \"vot.name\": \"project\", \"vot.description\": \"Processing project\", \"separator\": \";\", \"example\": \"E.g. HST, HLA, EUVE, hlsp_legus\"}, \"filters\": {\"text\": \"Filters\", \"order\": 4, \"width\": 65, \"separator\": \";\", \"separatorType\": \"split\", \"vot.datatype\": \"char\", \"vot.ucd\": \"phys.transmission;instr.filter\", \"vot.arraysize\": \"*\", \"vot.ID\": \"filters\", \"vot.name\": \"filters\", \"vot.description\": \"Instrument filters\", \"defaultFacet\": true, \"example\": \"F469N, NUV, FUV, LOW DISP, MIRROR\"}, \"wavelength_region\": {\"text\": \"Waveband\", \"order\": 5, \"autoFacetRule\": \"always\", \"separator\": \";\", \"separatorType\": \"split\", \"vot.datatype\": \"char\", \"vot.ucd\": \"meta.ucd\", \"vot.arraysize\": \"*\", \"vot.ID\": \"wavelength_region\", \"vot.name\": \"wavelength_region\", \"vot.description\": \"Energy Band\", \"example\": \"EUV, XRAY, OPTICAL\", \"openByDefault\": true}, \"target_name\": {\"text\": \"Target Name\", \"order\": 6, \"width\": 150, \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.target.name\", \"vot.ucd\": \"meta.id\", \"vot.arraysize\": \"*\", \"vot.ID\": \"target_name\", \"vot.name\": \"target_name\", \"vot.description\": \"Target Name\", \"defaultFacet\": true, \"example\": \"Ex. COMET-67P-CHURYUMOV-GER-UPDATE\"}, \"target_classification\": {\"text\": \"Target Classification\", \"separator\": \";\", \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.target.class\", \"vot.ucd\": \"src.class\", \"vot.arraysize\": \"*\", \"vot.ID\": \"target_classification\", \"vot.name\": \"target_classification\", \"vot.description\": \"Type of target\", \"order\": 7, \"width\": 160, \"defaultFacet\": true, \"example\": \"Ex. COMET;COMET BEING ORBITED BY THE ROSETTA SPACECRAFT;SOLAR SYSTEM\"}, \"obs_id\": {\"text\": \"Observation ID\", \"order\": 8, \"visible\": true, \"autoFacetRule\": \"hide\", \"width\": 205, \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.dataid.creatorid\", \"vot.ucd\": \"meta.id\", \"vot.arraysize\": \"*\", \"vot.ID\": \"obs_id\", \"vot.name\": \"obs_id\", \"prefilterOrder\": 13, \"vot.description\": \"Observation identifier, given by mission\", \"example\": \"U24Z0101T, N4QF18030\"}, \"s_ra\": {\"text\": \"RA\", \"order\": 9, \"width\": 110, \"vot.datatype\": \"double\", \"vot.utype\": \"ObsPointing.char.spatialaxis.coverage.location.coord.position2d.value2.c1\", \"vot.ucd\": \"pos.eq.ra;meta.main\", \"vot.unit\": \"deg\", \"vot.ID\": \"s_ra\", \"vot.name\": \"s_ra\", \"vot.description\": \"Observation Right Ascension\", \"example\": \"May be displayed in the Portal as hh:mm:ss.sss, but should be searched as decimal\", \"openByDefault\": true, \"defaultFacet\": true}, \"s_dec\": {\"text\": \"Dec\", \"order\": 10, \"width\": 110, \"vot.datatype\": \"double\", \"vot.utype\": \"ObsPointing.char.spatialaxis.coverage.location.coord.position2d.value2.c2\", \"vot.ucd\": \"pos.eq.dec;meta.main\", \"vot.unit\": \"deg\", \"vot.ID\": \"s_dec\", \"vot.name\": \"s_dec\", \"vot.description\": \"Observation Declination\", \"example\": \"May be displayed in the Portal as hh:mm:ss.sss, but should be searched as decimal\", \"openByDefault\": true, \"defaultFacet\": true}, \"obs_title\": {\"text\": \"Observation Title\", \"visible\": false, \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.dataid.title\", \"vot.ucd\": \"meta.title\", \"vot.arraysize\": \"*\", \"vot.ID\": \"obs_title\", \"vot.name\": \"obs_title\", \"example\": \"Age-dating Star Clusters in M101\", \"vot.description\": \"Observation description from proposal\"}, \"proposal_pi\": {\"text\": \"Principal Investigator\", \"order\": 12, \"width\": 132, \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.provenance.proposalid\", \"vot.ucd\": \"meta.id.PI\", \"vot.arraysize\": \"*\", \"vot.ID\": \"proposal_pi\", \"vot.name\": \"proposal_pi\", \"vot.description\": \"Principal investigator's last name\", \"example\": \"Chander, Chu, Malkin\", \"prefilterOrder\": 14, \"openByDefault\": true, \"defaultFacet\": true}, \"dataproduct_type\": {\"text\": \"Product Type\", \"visible\": false, \"autoFacetRule\": \"always\", \"width\": 95, \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.obs.dataproducttype\", \"vot.ucd\": \"meta.code.class\", \"vot.arraysize\": \"*\", \"vot.ID\": \"dataproduct_type\", \"vot.name\": \"dataproduct_type\", \"vot.description\": \"Type of product\", \"example\": \"Valid values: IMAGE, SPECTRUM, SED, TIMESERIES, VISIBILITY, EVENTLIST, CUBE, CATALOG, ENGINEERING, NULL\", \"openByDefault\": true, \"defaultFacet\": true}, \"calib_level\": {\"text\": \"Calibration Level\", \"autoFacetRule\": \"always\", \"width\": 65, \"vot.datatype\": \"int\", \"vot.utype\": \"ObsPointing.obs.caliblevel\", \"vot.ucd\": \"meta.code.status\", \"vot.description\": \"Calibration level\", \"vot.ID\": \"calib_level\", \"vot.name\": \"calib_level\", \"example\": \"0 = raw, 1 = uncalibrated, 2 = calibrated, 3 = science product, 4 = contributed science product\"}, \"t_min\": {\"text\": \"Start Time\", \"isMjd\": true, \"isDate\": true, \"prefilterOrder\": 11, \"vot.datatype\": \"double\", \"vot.utype\": \"ObsPointing.char.timeaxis.coverage.bounds.limits.interval.starttime\", \"vot.ucd\": \"time.start;obs.exposure\", \"vot.unit\": \"d\", \"vot.ID\": \"t_min\", \"vot.name\": \"t_min\", \"vot.description\": \"Observation start datetime\", \"defaultFacet\": true, \"unit\": \"MJD\", \"example\": \"May be displayed in the Portal as YYY-MM-DD HH:MM, but should be searched as MJD\"}, \"t_max\": {\"text\": \"End Time\", \"isMjd\": true, \"isDate\": true, \"prefilterOrder\": 12, \"vot.datatype\": \"double\", \"vot.utype\": \"ObsPointing.char.timeaxis.coverage.bounds.limits.interval.stoptime\", \"vot.ucd\": \"time.end;obs.exposure\", \"vot.unit\": \"d\", \"vot.ID\": \"t_max\", \"vot.name\": \"t_max\", \"vot.description\": \"Observation end datetime\", \"openByDefault\": true, \"defaultFacet\": true, \"unit\": \"MJD\", \"example\": \"May be displayed in the Portal as YYY-MM-DD HH:MM, but should be searched as MJD\"}, \"t_obs_release\": {\"text\": \"Release Date\", \"isMjd\": true, \"vot.datatype\": \"double\", \"vot.utype\": \"ObsPointing.curation.releasedata\", \"vot.ucd\": \"time.release;meta.dataset\", \"vot.ID\": \"t_obs_release\", \"vot.name\": \"t_obs_release\", \"vot.description\": \"Dataset release date\", \"autoFacetRule\": \"always\", \"unit\": \"MJD\", \"example\": \"May be displayed in the Portal as YYY-MM-DD HH:MM, but should be searched as MJD\"}, \"t_exptime\": {\"text\": \"Exposure Length\", \"width\": 100, \"vot.datatype\": \"double\", \"vot.utype\": \"ObsPointing.char.timeaxis.coverage.support.extent\", \"vot.ucd\": \"time.duration;obs.exposure\", \"vot.unit\": \"s\", \"vot.ID\": \"t_exptime\", \"vot.name\": \"t_exptime\", \"vot.description\": \"Exposure time\", \"defaultFacet\": true, \"unit\": \"sec\"}, \"em_min\": {\"text\": \"Min. Wavelength\", \"width\": 110, \"floor\": 0, \"vot.datatype\": \"double\", \"vot.utype\": \"ObsPointing.char.spectralaxis.coverage.bounds.limits.interval.lolim\", \"vot.ucd\": \"em.wl;stat.min\", \"vot.unit\": \"nm\", \"vot.ID\": \"em_min\", \"vot.name\": \"em_min\", \"vot.description\": \"Minimum Wavelength\"}, \"em_max\": {\"text\": \"Max. Wavelength\", \"width\": 110, \"floor\": 0, \"vot.datatype\": \"double\", \"vot.utype\": \"ObsPointing.char.spectralaxis.coverage.bounds.limits.interval.hilim\", \"vot.ucd\": \"em.wl;stat.max\", \"vot.unit\": \"nm\", \"vot.ID\": \"em_max\", \"vot.name\": \"em_max\", \"vot.description\": \"Maximum Wavelength\"}, \"objID\": {\"text\": \"Object ID\", \"visible\": false, \"autoFacetRule\": \"never\", \"width\": 100, \"vot.datatype\": \"long\", \"vot.ucd\": \"meta.record\", \"vot.ID\": \"objID\", \"vot.name\": \"objID\", \"vot.description\": \"Plane ID of observation at given calibration level\", \"example\": \"Long integer, e.g. 2012969445\"}, \"s_region\": {\"visible\": false, \"autoFacetRule\": \"never\", \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.char.spatialaxis.coverage.support.area\", \"vot.ucd\": \"pos;obs.field\", \"vot.arraysize\": \"*\", \"vot.unit\": \"deg\", \"vot.ID\": \"s_region\", \"vot.name\": \"s_region\", \"vot.description\": \"STC/S Footprint\", \"unit\": \"ICRS Shape\", \"example\": \"Will be ICRS circle or polygon. E.g. CIRCLE ICRS 17.71740689 -58.40043015 0.625\"}, \"jpegURL\": {\"visible\": false, \"autoFacetRule\": \"never\", \"width\": 100, \"vot.datatype\": \"char\", \"vot.utype\": \"ObsPointing.access.reference\", \"vot.ucd\": \"meta.ref.url\", \"vot.arraysize\": \"*\", \"vot.ID\": \"jpegURL\", \"vot.name\": \"jpegURL\", \"vot.description\": \"Preview Image URL\", \"example\": \"https://archive.stsci.edu/hst/previews/N4QF/N4QF18090.jpg\"}, \"distance\": {\"text\": \"Distance (\\\")\", \"width\": 100, \"vot.datatype\": \"float\", \"vot.ucd\": \"pos.angDistance\", \"vot.unit\": \"arcsec\", \"vot.ID\": \"distance\", \"vot.name\": \"distance\", \"vot.description\": \"Angular separation between searched coordinates and center of obsevation\"}, \"obsid\": {\"text\": \"Product Group ID\", \"visible\": false, \"autoFacetRule\": \"never\", \"width\": 100, \"vot.datatype\": \"long\", \"vot.ucd\": \"meta.record\", \"vot.ID\": \"obsid\", \"vot.name\": \"obsid\", \"vot.description\": \"Database identifier for obs_id\", \"example\": \"Long integer, e.g. 2007590987\"}, \"proposal_id\": {\"text\": \"Proposal ID\", \"vot.datatype\": \"char\", \"vot.ucd\": \"meta.id;obs.proposal\", \"vot.description\": \"Proposal ID\", \"vot.ID\": \"proposal_id\", \"vot.name\": \"proposal_id\", \"vot.arraysize\": \"*\", \"order\": 11, \"prefilterOrder\": 13, \"openByDefault\": true, \"defaultFacet\": true}, \"dataRights\": {\"text\": \"Data Rights\", \"hidden\": true, \"vot.description\": \"Data Rights\", \"example\": \"*Not available yet\", \"type\": \"string\"}, \"mtFlag\": {\"text\": \"Moving Target\", \"vot.description\": \"Moving Target Flag\", \"examples\": \"If true, observation contains a moving target, if false or absent observation may or may not contain a moving target\", \"type\": \"boolean\", \"example\": \"*Not available yet\"}, \"srcDen\": {\"text\": \"Associated Catalogs\", \"width\": 120, \"vot.datatype\": \"float\", \"vot.description\": \"Number of cataloged objects found in observation\", \"example\": \"*Not available yet\"}, \"dataURL\": {\"text\": \"Data URL\", \"hidden\": true, \"vot.description\": \"Data URL\", \"vot.datatype\": \"string\"}, \"obs_creator_name\": {\"remove\": true, \"text\": \"Creator\", \"visible\": false, \"autoFacetRule\": \"hide\", \"width\": 100}, \"obs_publisher_id\": {\"remove\": true, \"text\": \"Observation Publisher\", \"autoFacetRule\": \"never\"}, \"access_estsize\": {\"remove\": true, \"visible\": false, \"autoFacetRule\": \"never\", \"width\": 80}, \"s_fov\": {\"remove\": true, \"text\": \"FOV\", \"autoFacetRule\": \"hide\", \"ignoreValue\": 0}, \"s_resolution\": {\"remove\": true, \"text\": \"S Resolution\", \"ignoreValue\": 0}, \"obsStartTime\": {\"remove\": true, \"text\": \"Obs Start Time\", \"isDate\": true}, \"obsStopTime\": {\"remove\": true, \"text\": \"Obs End Time\", \"isDate\": true}, \"t_resolution\": {\"remove\": true, \"visible\": false, \"ignoreValue\": 0}, \"em_res_power\": {\"remove\": true, \"visible\": false, \"autoFacetRule\": \"never\"}, \"o_ucd\": {\"remove\": true, \"visible\": false, \"autoFacetRule\": \"never\"}, \"target_class\": {\"remove\": true, \"text\": \"Target Class\", \"visible\": false}, \"obs_creation_date\": {\"remove\": true, \"text\": \"Observation Creation Date\", \"visible\": false}, \"publisher_id\": {\"remove\": true, \"text\": \"Publisher\", \"visible\": false, \"width\": 100}, \"bib_reference\": {\"remove\": true, \"text\": \"Bib. Reference\", \"visible\": false, \"autoFacetRule\": \"never\", \"width\": 100}, \"data_rights\": {\"remove\": true, \"visible\": false, \"autoFacetRule\": \"never\"}, \"obs_release_date\": {\"remove\": true, \"text\": \"Release Date\", \"visible\": false, \"autoFacetRule\": \"never\", \"width\": 140}, \"s_ucd\": {\"remove\": true, \"visible\": false, \"autoFacetRule\": \"never\"}, \"em_resolution\": {\"remove\": true, \"visible\": false, \"ignoreValue\": -9999}, \"objID1\": {\"remove\": true, \"text\": \"Object ID1\", \"visible\": false, \"autoFacetRule\": \"never\", \"width\": 100}}\nastroquery/mast/tests/data/mission_columns.json:        \"description\": \"Observation scan mode; one of two types of spatial scan (C=observation taken in continuous scan mode, or D=observation taken in scan mode with a dwell)    \",\nastroquery/mast/tests/data/missions.extjs:\"ExtendedProperties\":{\"cc.order\":9,\"histObj\":{\"hist\":{\"hist\":[{\"key\":0,\"count\":8382},{\"key\":2.4827585823827585,\"count\":6832},{\"key\":4.965517164765517,\"count\":15121},{\"key\":7.4482757471482754,\"count\":14017},{\"key\":9.9310343295310339,\"count\":46598},{\"key\":12.413792911913792,\"count\":29314},{\"key\":14.896551494296551,\"count\":28970},{\"key\":17.37931007667931,\"count\":23108},{\"key\":19.862068659062068,\"count\":15256},{\"key\":22.344827241444825,\"count\":19257},{\"key\":24.827585823827583,\"count\":5957},{\"key\":27.310344406210344,\"count\":6043},{\"key\":29.793102988593102,\"count\":6598},{\"key\":32.275861570975863,\"count\":9929},{\"key\":34.758620153358621,\"count\":11130},{\"key\":37.241378735741378,\"count\":7685},{\"key\":39.724137318124136,\"count\":10901},{\"key\":42.206895900506893,\"count\":4281},{\"key\":44.689654482889651,\"count\":5393},{\"key\":47.172413065272409,\"count\":7631},{\"key\":49.655171647655166,\"count\":11755},{\"key\":52.137930230037931,\"count\":70321},{\"key\":54.620688812420688,\"count\":29730},{\"key\":57.103447394803446,\"count\":32660},{\"key\":59.586205977186204,\"count\":23573},{\"key\":62.068964559568961,\"count\":17006},{\"key\":64.551723141951726,\"count\":15501},{\"key\":67.034481724334483,\"count\":11449},{\"key\":69.517240306717241,\"count\":5915},{\"key\":71.9999988891,\"count\":8079},{\"key\":74.482757471482756,\"count\":12011},{\"key\":76.965516053865514,\"count\":12639},{\"key\":79.448274636248271,\"count\":8456},{\"key\":81.931033218631029,\"count\":28306},{\"key\":84.413791801013787,\"count\":14736},{\"key\":86.896550383396544,\"count\":12321},{\"key\":89.3793089657793,\"count\":6149},{\"key\":91.862067548162059,\"count\":13864},{\"key\":94.344826130544817,\"count\":13321},{\"key\":96.827584712927575,\"count\":12521},{\"key\":99.310343295310332,\"count\":10091},{\"key\":101.7931018776931,\"count\":7849},{\"key\":104.27586046007586,\"count\":6412},{\"key\":106.75861904245862,\"count\":4358},{\"key\":109.24137762484138,\"count\":6626},{\"key\":111.72413620722413,\"count\":8901},{\"key\":114.20689478960689,\"count\":13436},{\"key\":116.68965337198965,\"count\":6815},{\"key\":119.17241195437241,\"count\":5205},{\"key\":121.65517053675516,\"count\":21817},{\"key\":124.13792911913792,\"count\":25047},{\"key\":126.62068770152068,\"count\":33307},{\"key\":129.10344628390345,\"count\":35509},{\"key\":131.58620486628621,\"count\":39154},{\"key\":134.06896344866897,\"count\":15811},{\"key\":136.55172203105172,\"count\":13626},{\"key\":139.03448061343448,\"count\":6767},{\"key\":141.51723919581724,\"count\":5930},{\"key\":143.9999977782,\"count\":7110},{\"key\":146.48275636058275,\"count\":10956},{\"key\":148.96551494296551,\"count\":30101},{\"key\":151.44827352534827,\"count\":7048},{\"key\":153.93103210773103,\"count\":10645},{\"key\":156.41379069011379,\"count\":7231},{\"key\":158.89654927249654,\"count\":15581},{\"key\":161.3793078548793,\"count\":18418},{\"key\":163.86206643726206,\"count\":12750},{\"key\":166.34482501964482,\"count\":25989},{\"key\":168.82758360202757,\"count\":30058},{\"key\":171.31034218441033,\"count\":33356},{\"key\":173.79310076679309,\"count\":29433},{\"key\":176.27585934917585,\"count\":28879},{\"key\":178.7586179315586,\"count\":24365},{\"key\":181.24137651394136,\"count\":24270},{\"key\":183.72413509632412,\"count\":35133},{\"key\":186.20689367870688,\"count\":42476},{\"key\":188.68965226108963,\"count\":61936},{\"key\":191.17241084347239,\"count\":18025},{\"key\":193.65516942585515,\"count\":15025},{\"key\":196.13792800823791,\"count\":17713},{\"key\":198.62068659062066,\"count\":32690},{\"key\":201.10344517300345,\"count\":54234},{\"key\":203.58620375538621,\"count\":55245},{\"key\":206.06896233776897,\"count\":39917},{\"key\":208.55172092015172,\"count\":33731},{\"key\":211.03447950253448,\"count\":15097},{\"key\":213.51723808491724,\"count\":20999},{\"key\":215.9999966673,\"count\":11603},{\"key\":218.48275524968275,\"count\":13568},{\"key\":220.96551383206551,\"count\":5713},{\"key\":223.44827241444827,\"count\":7476},{\"key\":225.93103099683103,\"count\":6412},{\"key\":228.41378957921378,\"count\":8653},{\"key\":230.89654816159654,\"count\":3346},{\"key\":233.3793067439793,\"count\":6424},{\"key\":235.86206532636206,\"count\":8191},{\"key\":238.34482390874481,\"count\":19559},{\"key\":240.82758249112757,\"count\":20134},{\"key\":243.31034107351033,\"count\":22288},{\"key\":245.79309965589309,\"count\":34298},{\"key\":248.27585823827584,\"count\":17750},{\"key\":250.7586168206586,\"count\":15292},{\"key\":253.24137540304136,\"count\":12337},{\"key\":255.72413398542412,\"count\":7719},{\"key\":258.2068925678069,\"count\":14425},{\"key\":260.68965115018966,\"count\":6166},{\"key\":263.17240973257242,\"count\":8613},{\"key\":265.65516831495518,\"count\":14345},{\"key\":268.13792689733793,\"count\":12691},{\"key\":270.62068547972069,\"count\":9465},{\"key\":273.10344406210345,\"count\":10890},{\"key\":275.58620264448621,\"count\":5780},{\"key\":278.06896122686896,\"count\":9727},{\"key\":280.55171980925172,\"count\":30421},{\"key\":283.03447839163448,\"count\":32949},{\"key\":285.51723697401724,\"count\":37601},{\"key\":287.9999955564,\"count\":46104},{\"key\":290.48275413878275,\"count\":47342},{\"key\":292.96551272116551,\"count\":47755},{\"key\":295.44827130354827,\"count\":45045},{\"key\":297.931029885931,\"count\":25533},{\"key\":300.41378846831378,\"count\":8685},{\"key\":302.89654705069654,\"count\":5680},{\"key\":305.3793056330793,\"count\":5547},{\"key\":307.86206421546206,\"count\":7667},{\"key\":310.34482279784481,\"count\":7264},{\"key\":312.82758138022757,\"count\":6668},{\"key\":315.31033996261033,\"count\":6788},{\"key\":317.79309854499309,\"count\":6503},{\"key\":320.27585712737584,\"count\":6395},{\"key\":322.7586157097586,\"count\":8465},{\"key\":325.24137429214136,\"count\":7145},{\"key\":327.72413287452412,\"count\":14720},{\"key\":330.20689145690687,\"count\":29759},{\"key\":332.68965003928963,\"count\":29510},{\"key\":335.17240862167239,\"count\":28279},{\"key\":337.65516720405515,\"count\":32675},{\"key\":340.1379257864379,\"count\":13686},{\"key\":342.62068436882066,\"count\":16387},{\"key\":345.10344295120342,\"count\":6921},{\"key\":347.58620153358618,\"count\":6935},{\"key\":350.06896011596893,\"count\":9217},{\"key\":352.55171869835169,\"count\":8886},{\"key\":355.03447728073445,\"count\":7462},{\"key\":357.51723586311721,\"count\":5371}]},\"min\":0,\"max\":359.9999944454,\"type\":\"numeric\"},\"vot.name\":\"s_ra\",\"vot.utype\":\"ObsPointing.char.spatialaxis.coverage.location.coord.position2d.value2.c1\",\"vot.datatype\":\"double\",\"vot.ID\":\"s_ra\",\"vot.unit\":\"deg\",\"cc.defaultFacet\":true,\"cc.width\":110,\"vot.ucd\":\"pos.eq.ra;meta.main\",\"cc.prefilterOrder\":11,\"cc.openByDefault\":true,\"cc.text\":\"RA\",\"vot.description\":\"Observation RA\"}},\nastroquery/mast/tests/data/missions.extjs:\"ExtendedProperties\":{\"cc.order\":10,\"histObj\":{\"hist\":{\"hist\":[{\"key\":-89.99900000001,\"count\":53},{\"key\":-88.7576344827678,\"count\":29},{\"key\":-87.516268965525583,\"count\":122},{\"key\":-86.274903448283382,\"count\":216},{\"key\":-85.033537931041167,\"count\":684},{\"key\":-83.792172413798966,\"count\":420},{\"key\":-82.550806896556765,\"count\":615},{\"key\":-81.309441379314549,\"count\":568},{\"key\":-80.068075862072348,\"count\":744},{\"key\":-78.826710344830133,\"count\":1371},{\"key\":-77.585344827587932,\"count\":2545},{\"key\":-76.34397931034573,\"count\":2884},{\"key\":-75.102613793103515,\"count\":5883},{\"key\":-73.861248275861314,\"count\":9766},{\"key\":-72.6198827586191,\"count\":14225},{\"key\":-71.3785172413769,\"count\":5628},{\"key\":-70.1371517241347,\"count\":19772},{\"key\":-68.895786206892481,\"count\":7021},{\"key\":-67.65442068965028,\"count\":7931},{\"key\":-66.413055172408065,\"count\":6443},{\"key\":-65.171689655165864,\"count\":6140},{\"key\":-63.930324137923655,\"count\":4774},{\"key\":-62.688958620681447,\"count\":5458},{\"key\":-61.447593103439246,\"count\":15446},{\"key\":-60.206227586197031,\"count\":13343},{\"key\":-58.96486206895483,\"count\":5027},{\"key\":-57.723496551712621,\"count\":4048},{\"key\":-56.482131034470413,\"count\":4523},{\"key\":-55.240765517228205,\"count\":4667},{\"key\":-53.999399999986,\"count\":5637},{\"key\":-52.758034482743795,\"count\":5039},{\"key\":-51.516668965501587,\"count\":9711},{\"key\":-50.275303448259379,\"count\":3020},{\"key\":-49.033937931017171,\"count\":3650},{\"key\":-47.792572413774963,\"count\":9535},{\"key\":-46.551206896532761,\"count\":7520},{\"key\":-45.309841379290553,\"count\":8718},{\"key\":-44.068475862048345,\"count\":11698},{\"key\":-42.827110344806137,\"count\":8251},{\"key\":-41.585744827563929,\"count\":6306},{\"key\":-40.344379310321727,\"count\":6187},{\"key\":-39.103013793079519,\"count\":5929},{\"key\":-37.861648275837311,\"count\":9225},{\"key\":-36.6202827585951,\"count\":8708},{\"key\":-35.378917241352895,\"count\":8594},{\"key\":-34.137551724110686,\"count\":6946},{\"key\":-32.896186206868485,\"count\":11703},{\"key\":-31.654820689626277,\"count\":6917},{\"key\":-30.413455172384069,\"count\":20015},{\"key\":-29.17208965514186,\"count\":29976},{\"key\":-27.930724137899652,\"count\":57433},{\"key\":-26.689358620657451,\"count\":21470},{\"key\":-25.447993103415243,\"count\":28436},{\"key\":-24.206627586173028,\"count\":24481},{\"key\":-22.965262068930826,\"count\":24069},{\"key\":-21.723896551688625,\"count\":22192},{\"key\":-20.48253103444641,\"count\":21170},{\"key\":-19.241165517204209,\"count\":22628},{\"key\":-17.999799999961994,\"count\":32753},{\"key\":-16.758434482719792,\"count\":36829},{\"key\":-15.517068965477591,\"count\":31545},{\"key\":-14.275703448235376,\"count\":33112},{\"key\":-13.034337930993175,\"count\":32371},{\"key\":-11.79297241375096,\"count\":41324},{\"key\":-10.551606896508758,\"count\":49509},{\"key\":-9.3102413792665573,\"count\":47670},{\"key\":-8.0688758620243419,\"count\":40660},{\"key\":-6.8275103447821408,\"count\":40832},{\"key\":-5.5861448275399255,\"count\":54523},{\"key\":-4.3447793102977244,\"count\":30622},{\"key\":-3.1034137930555232,\"count\":25582},{\"key\":-1.8620482758133079,\"count\":40297},{\"key\":-0.62068275857110677,\"count\":46824},{\"key\":0.62068275867110856,\"count\":46871},{\"key\":1.8620482759133097,\"count\":51653},{\"key\":3.1034137931555108,\"count\":32208},{\"key\":4.3447793103977261,\"count\":36061},{\"key\":5.5861448276399273,\"count\":29182},{\"key\":6.8275103448821426,\"count\":29109},{\"key\":8.0688758621243437,\"count\":22793},{\"key\":9.3102413793665448,\"count\":26041},{\"key\":10.55160689660876,\"count\":32373},{\"key\":11.792972413850961,\"count\":40909},{\"key\":13.034337931093177,\"count\":33100},{\"key\":14.275703448335378,\"count\":28996},{\"key\":15.517068965577593,\"count\":39527},{\"key\":16.758434482819794,\"count\":42324},{\"key\":17.999800000061995,\"count\":43223},{\"key\":19.241165517304211,\"count\":47805},{\"key\":20.482531034546412,\"count\":29000},{\"key\":21.723896551788627,\"count\":36113},{\"key\":22.965262069030828,\"count\":32721},{\"key\":24.206627586273029,\"count\":27698},{\"key\":25.447993103515245,\"count\":16496},{\"key\":26.689358620757446,\"count\":14788},{\"key\":27.930724137999661,\"count\":18665},{\"key\":29.172089655241862,\"count\":19502},{\"key\":30.413455172484063,\"count\":16650},{\"key\":31.654820689726279,\"count\":12843},{\"key\":32.89618620696848,\"count\":15314},{\"key\":34.137551724210695,\"count\":13739},{\"key\":35.378917241452896,\"count\":13004},{\"key\":36.6202827586951,\"count\":17842},{\"key\":37.861648275937313,\"count\":29021},{\"key\":39.103013793179514,\"count\":34595},{\"key\":40.344379310421715,\"count\":52649},{\"key\":41.585744827663945,\"count\":44631},{\"key\":42.827110344906146,\"count\":36612},{\"key\":44.068475862148347,\"count\":31215},{\"key\":45.309841379390548,\"count\":32146},{\"key\":46.551206896632749,\"count\":34516},{\"key\":47.792572413874979,\"count\":27166},{\"key\":49.03393793111718,\"count\":24411},{\"key\":50.275303448359381,\"count\":15708},{\"key\":51.516668965601582,\"count\":13785},{\"key\":52.758034482843783,\"count\":12444},{\"key\":53.999400000086013,\"count\":13442},{\"key\":55.240765517328214,\"count\":8449},{\"key\":56.482131034570415,\"count\":7158},{\"key\":57.723496551812616,\"count\":8726},{\"key\":58.964862069054817,\"count\":12621},{\"key\":60.206227586297047,\"count\":6308},{\"key\":61.447593103539248,\"count\":36568},{\"key\":62.688958620781449,\"count\":4728},{\"key\":63.93032413802365,\"count\":7803},{\"key\":65.171689655265851,\"count\":7489},{\"key\":66.413055172508081,\"count\":5299},{\"key\":67.654420689750282,\"count\":4802},{\"key\":68.895786206992483,\"count\":9706},{\"key\":70.137151724234684,\"count\":11892},{\"key\":71.378517241476885,\"count\":3024},{\"key\":72.619882758719115,\"count\":2931},{\"key\":73.861248275961316,\"count\":3594},{\"key\":75.102613793203517,\"count\":1354},{\"key\":76.343979310445718,\"count\":3114},{\"key\":77.585344827687919,\"count\":3511},{\"key\":78.826710344930149,\"count\":1956},{\"key\":80.06807586217235,\"count\":2445},{\"key\":81.309441379414551,\"count\":2439},{\"key\":82.550806896656752,\"count\":1293},{\"key\":83.792172413898953,\"count\":301},{\"key\":85.033537931141183,\"count\":3166},{\"key\":86.274903448383384,\"count\":146},{\"key\":87.516268965625585,\"count\":107},{\"key\":88.757634482867786,\"count\":234}]},\"min\":-89.99900000001,\"max\":89.99900000001,\"type\":\"numeric\"},\"vot.name\":\"s_dec\",\"vot.utype\":\"ObsPointing.char.spatialaxis.coverage.location.coord.position2d.value2.c2\",\"vot.datatype\":\"double\",\"vot.ID\":\"s_dec\",\"vot.unit\":\"deg\",\"cc.defaultFacet\":true,\"cc.width\":110,\"vot.ucd\":\"pos.eq.dec;meta.main\",\"cc.prefilterOrder\":12,\"cc.openByDefault\":true,\"cc.text\":\"Dec\",\"vot.description\":\"Observation DEC\"}},\nastroquery/mast/tests/data/missions.extjs:\"ExtendedProperties\":{\"vot.description\":\"STC/S Footprint\",\"vot.arraysize\":\"*\",\"vot.utype\":\"ObsPointing.char.spatialaxis.coverage.support.area\",\"vot.unit\":\"deg\",\"cc.visible\":false,\"vot.ID\":\"s_region\",\"vot.name\":\"s_region\",\"vot.datatype\":\"char\",\"vot.ucd\":\"pos;obs.field\",\"cc.autoFacetRule\":\"never\"}},\nastroquery/mocserver/tests/test_mocserver.py:def test_polygon_spatial_request():\nastroquery/mocserver/tests/test_mocserver.py:def test_cone_search_spatial_request():",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 22497,
+        "completion_tokens": 70,
+        "cached_tokens": 20351,
+        "cost_usd": 0.00142933,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 44,
+          "pi_total_tokens": 22567
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "67590f82",
+        "pi_parent_id": "326cc8c6",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "tRUca9eLM9LrkdUP1q6k8AM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-11T15:24:40.240Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9425474782021362635",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git grep -w spatial",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9425474782021362635",
+            "content": "astroquery/casda/core.py:        produce a spatial cutout at that location from each data file specified in the table. If a band or channel pair\nastroquery/casda/core.py:        to produce subcubes with restrictions in both spectral and spatial axes.\nastroquery/casda/tests/data/box.xml: <DESCRIPTION>Resolution min value on spatial axis (FHWM of PSF)</DESCRIPTION>\nastroquery/casda/tests/data/box.xml: <DESCRIPTION>Resolution max value on spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/box.xml: <DESCRIPTION>Ucd for the nature of the spatial axis (pos or u,v data)</DESCRIPTION>\nastroquery/casda/tests/data/box.xml: <DESCRIPTION>Unit used for spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/cone.xml: <DESCRIPTION>Resolution min value on spatial axis (FHWM of PSF)</DESCRIPTION>\nastroquery/casda/tests/data/cone.xml: <DESCRIPTION>Resolution max value on spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/cone.xml: <DESCRIPTION>Ucd for the nature of the spatial axis (pos or u,v data)</DESCRIPTION>\nastroquery/casda/tests/data/cone.xml: <DESCRIPTION>Unit used for spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/partial_unreleased.xml: <DESCRIPTION>Resolution min value on spatial axis (FHWM of PSF)</DESCRIPTION>\nastroquery/casda/tests/data/partial_unreleased.xml: <DESCRIPTION>Resolution max value on spatial axis</DESCRIPTION>\nastroquery/casda/tests/data/partial_unreleased.xml: <DESCRIPTION>Ucd for the nature of the spatial axis (pos or u,v data)</DESCRIPTION>\nastroquery/casda/tests/data/partial_unreleased.xml: <DESCRIPTION>Unit used for spatial axis</DESCRIPTION>\nastroquery/heasarc/core.py:                     spatial='cone', width=None, polygon=None, add_offset=False,\nastroquery/heasarc/core.py:            a cone or box search. Required if spatial is ``'cone'`` or\nastroquery/heasarc/core.py:            ``'box'``. Ignored if spatial is ``'polygon'`` or ``'all-sky'``.\nastroquery/heasarc/core.py:        spatial : str\nastroquery/heasarc/core.py:            Type of spatial query: ``'cone'``, ``'box'``, ``'polygon'``, and\nastroquery/heasarc/core.py:            spatial == ``'cone'``].\nastroquery/heasarc/core.py:            spatial == ``'box'``.]\nastroquery/heasarc/core.py:        polygon : list, [Required for spatial is ``'polygon'``]\nastroquery/heasarc/core.py:            If True and spatial=='cone', add a search_offset column that\nastroquery/heasarc/core.py:        if spatial.lower() == 'all-sky':\nastroquery/heasarc/core.py:        elif spatial.lower() == 'polygon':\nastroquery/heasarc/core.py:            if spatial.lower() == 'cone':\nastroquery/heasarc/core.py:            elif spatial.lower() == 'box':\nastroquery/heasarc/core.py:                raise ValueError(\"Unrecognized spatial query type. Must be one\"\nastroquery/heasarc/core.py:        return self.query_region(pos, catalog=mission, spatial='cone',\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"cone\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"box\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"polygon\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"polygon\",\nastroquery/heasarc/tests/test_heasarc.py:        catalog=\"suzamaster\", spatial=\"all-sky\", columns=\"*\",\nastroquery/heasarc/tests/test_heasarc.py:        spatial=\"all-sky\",\nastroquery/heasarc/tests/test_heasarc.py:@pytest.mark.parametrize(\"spatial\", [\"space\", \"invalid\"])\nastroquery/heasarc/tests/test_heasarc.py:def test_spatial_invalid(spatial):\nastroquery/heasarc/tests/test_heasarc.py:            OBJ_LIST[0], catalog=\"invalid_spatial\", columns=\"*\", spatial=spatial\nastroquery/heasarc/tests/test_heasarc.py:        Heasarc.query_region(\"m31\", spatial=\"cone\", columns=\"*\")\nastroquery/heasarc/tests/test_heasarc_remote.py:            spatial=\"cone\",\nastroquery/heasarc/tests/test_heasarc_remote.py:            spatial=\"box\",\nastroquery/heasarc/tests/test_heasarc_remote.py:                catalog=\"suzamaster\", spatial=\"polygon\", polygon=polygon\nastroquery/ipac/irsa/core.py:    def query_region(self, coordinates=None, *, catalog=None, spatial='Cone',\nastroquery/ipac/irsa/core.py:            Required if spatial is ``'Cone'`` or ``'Box'``. Ignored if spatial is ``'Polygon'`` or\nastroquery/ipac/irsa/core.py:        spatial : str\nastroquery/ipac/irsa/core.py:            Type of spatial query: ``'Cone'``, ``'Box'``, ``'Polygon'``, and\nastroquery/ipac/irsa/core.py:        radius : str or `~astropy.units.Quantity` object, [optional for spatial is ``'Cone'``]\nastroquery/ipac/irsa/core.py:        width : str, `~astropy.units.Quantity` object [Required for spatial is ``'Box'``.]\nastroquery/ipac/irsa/core.py:        polygon : list, [Required for spatial is ``'Polygon'``]\nastroquery/ipac/irsa/core.py:        if spatial == 'All-Sky':\nastroquery/ipac/irsa/core.py:        elif spatial == 'Polygon':\nastroquery/ipac/irsa/core.py:            if spatial == 'Cone':\nastroquery/ipac/irsa/core.py:            elif spatial == 'Box':\nastroquery/ipac/irsa/core.py:                raise ValueError(\"Unrecognized spatial query type. Must be one of \"\nastroquery/ipac/irsa/tests/test_irsa.py:    query = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Cone', radius=radius,\nastroquery/ipac/irsa/tests/test_irsa.py:    query = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Box', width=2 * u.arcmin,\nastroquery/ipac/irsa/tests/test_irsa.py:    query1 = Irsa.query_region(catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon,\nastroquery/ipac/irsa/tests/test_irsa.py:    query2 = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon,\nastroquery/ipac/irsa/tests/test_irsa.py:    query1 = Irsa.query_region(catalog=\"fp_psc\", spatial=\"All-Sky\", get_query_payload=True)\nastroquery/ipac/irsa/tests/test_irsa.py:    query2 = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"All-Sky\", get_query_payload=True)\nastroquery/ipac/irsa/tests/test_irsa.py:@pytest.mark.parametrize('spatial', ['cone', 'box', 'polygon', 'all-Sky', 'All-sky', 'invalid'])\nastroquery/ipac/irsa/tests/test_irsa.py:def test_spatial_invalid(spatial):\nastroquery/ipac/irsa/tests/test_irsa.py:        Irsa.query_region(OBJ_LIST[0], catalog='invalid_spatial', spatial=spatial)\nastroquery/ipac/irsa/tests/test_irsa.py:        Irsa.query_region(\"m31\", spatial='Cone')\nastroquery/ipac/irsa/tests/test_irsa_remote.py:        result = Irsa.query_region(coordinates, catalog='fp_psc', spatial='Cone')\nastroquery/ipac/irsa/tests/test_irsa_remote.py:            \"00h42m44.330s +41d16m07.50s\", catalog='fp_psc', spatial='Box', width=0.5 * u.arcmin)\nastroquery/ipac/irsa/tests/test_irsa_remote.py:            result = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\", polygon=polygon)\nastroquery/ipac/nexsci/nasa_exoplanet_archive/tests/data/toi_expect_0.txt:\\ ___ spatial index\nastroquery/ipac/nexsci/nasa_exoplanet_archive/tests/data/toi_expect_0.txt:\\ ___ spatial index\nastroquery/jplhorizons/tests/test_jplhorizons_remote.py:        coordinates. checks spatial sensibility.\nastroquery/mast/tests/data/mission_columns.json:        \"description\": \"Observation scan mode; one of two types of spatial scan (C=observation taken in continuous scan mode, or D=observation taken in scan mode with a dwell)    \",\ndocs/alma/alma.rst:One can also query by keyword, spatial resolution, etc:\ndocs/alma/alma.rst:      s_resolution         double          deg        typical spatial resolution\ndocs/alma/alma.rst:      s_xel1               int                        Number of elements along the first spatial axis\ndocs/alma/alma.rst:      s_xel2               int                        Number of elements along the second spatial axis\ndocs/alma/alma.rst:      spatial_resolution   double          arcsec     Average of the maximum and minimum spatial resolution values of all spectral windows\ndocs/casda/casda.rst:The cutout support in AstroQuery allows both spatial and spectral cutouts.\ndocs/casda/casda.rst:To produce a spatial cutout, pass in a coordinate and either a radius or a height and a width to the\ndocs/esa/iso/iso.rst:jointly covered wavelengths from 2.5 to around 240 microns with spatial resolutions ranging from 1.5\ndocs/heasarc/heasarc.rst:    >>> Heasarc.query_region(pos, catalog='xmmmaster', spatial='box', width=0.5*u.deg)\ndocs/heasarc/heasarc.rst:    >>> Heasarc.query_region(catalog='xmmmaster', spatial='polygon',\ndocs/ipac/irsa/irsa.rst:A cone search query is performed by setting the ``spatial`` keyword to\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Cone\",\ndocs/ipac/irsa/irsa.rst:Polygon queries can be performed by setting ``spatial='Polygon'``. The search\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\",\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"m31\", catalog=\"fp_psc\", spatial=\"Polygon\",\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"HIP 12\", catalog=\"allwise_p3as_psd\", spatial=\"Cone\", columns=\"ra,dec,w1mpro\")\ndocs/ipac/irsa/irsa.rst:    >>> table = Irsa.query_region(\"HIP 12\", catalog=\"allwise_p3as_psd\", spatial=\"Cone\", async_job=True)\ndocs/mocserver/mocserver.rst:The MOC Server is a service of astronomical resources organized by spatial and/or\ndocs/mocserver/mocserver.rst:``moc_type`` that will tell if the MOC is a spatial moc (``smoc``), a temporal moc \ndocs/mocserver/mocserver.rst:  string that contains the information about both the spatial order and the time order.\ndocs/mocserver/mocserver.rst:  Here, we requested a spatial order of 7 (roughly 27') and a time order of 26 (roughly",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 38782,
+        "completion_tokens": 270,
+        "cached_tokens": 22440,
+        "cost_usd": 0.0062508,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 247,
+          "pi_total_tokens": 39052
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5a32e960",
+        "pi_parent_id": "c34134dd",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "txUca8HYOYbtkdUPoJyPkAI",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-11T15:25:11.581Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6c3c4a96",
+        "pi_parent_id": "deb9399b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-11T15:25:24.884Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6e84a080",
+        "pi_parent_id": "b31e1f9f",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-11T15:25:37.889Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4c34ec16",
+        "pi_parent_id": "bade9b49",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-11T15:25:50.688Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6e73f0d1",
+        "pi_parent_id": "7fde4eb6",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 179337,
+    "total_completion_tokens": 1014,
+    "total_cached_tokens": 126238,
+    "total_cost_usd": 0.022251840000000002,
+    "total_steps": 19,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 688,
+      "pi_total_tokens": 180351
+    }
+  }
+}

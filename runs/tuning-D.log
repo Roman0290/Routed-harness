@@ -1,0 +1,31 @@
+2026-12-11T08:43:39Z START #1 macbre__sql-metadata-583 config=D mode=route model=gemini/gemini-3.5-flash-lite (455 left today)
+2026-12-11T08:57:33Z END   #1 macbre__sql-metadata-583 reward=0.0 exception=None
+2026-12-11T08:57:34Z START #2 pab1it0__prometheus-mcp-server-76 config=D mode=route model=gemini/gemini-3.5-flash-lite (406 left today)
+2026-12-11T08:58:03Z END   #2 pab1it0__prometheus-mcp-server-76 reward=None exception=RuntimeError
+2026-12-11T08:58:04Z START #3 hgrecco__pint-pandas-287 config=D mode=route model=gemini/gemini-3.5-flash-lite (406 left today)
+2026-12-11T08:58:33Z END   #3 hgrecco__pint-pandas-287 reward=None exception=RuntimeError
+2026-12-11T08:58:34Z START #4 astropy__astroquery-3224 config=D mode=route model=gemini/gemini-3.5-flash-lite (406 left today)
+2026-12-11T09:02:25Z NOTE  #2-#4 above: Docker image pull failed (TLS handshake timeout) before Pi started; 0 model calls; rerun below
+2026-12-11T09:12:19Z START #2 pab1it0__prometheus-mcp-server-76 config=D mode=route model=gemini/gemini-3.5-flash-lite (406 left today)
+2026-12-11T09:12:33Z END   #2 pab1it0__prometheus-mcp-server-76 reward=None exception=RuntimeError
+2026-12-11T09:26:15Z NOTE  #2 above failed again before Pi started (Docker Hub tag check timed out); driver now retries network errors; restarting #2-#9
+2026-12-11T09:26:15Z START #2 pab1it0__prometheus-mcp-server-76 config=D mode=route model=gemini/gemini-3.5-flash-lite (406 left today)
+2026-12-11T09:31:19Z END   #2 pab1it0__prometheus-mcp-server-76 reward=0.0 exception=None
+2026-12-11T09:31:19Z START #3 hgrecco__pint-pandas-287 config=D mode=route model=gemini/gemini-3.5-flash-lite (376 left today)
+2026-12-11T09:39:21Z END   #3 hgrecco__pint-pandas-287 reward=0.0 exception=None
+2026-12-11T09:48:00Z START #4 astropy__astroquery-3224 config=D mode=route model=gemini/gemini-3.5-flash-lite (325 left today)
+2026-12-11T15:21:17Z END   #4 astropy__astroquery-3224 reward=0.0 exception=AgentTimeoutError
+2026-12-11T15:21:30Z pull try 1 failed: swerebench/sweb.eval.x86_64.sympy_1776_sympy-27741:latest
+2026-12-11T15:22:36Z NOTE  #4 above INVALID: laptop suspended 09:56:56-~15:20 UTC (journalctl) while the agent ran; AgentTimeoutError is infrastructure, not a model result. Job dir renamed .infra-fail-laptop-sleep; #4 rerun below under systemd-inhibit
+2026-12-11T15:22:42Z START #4 astropy__astroquery-3224 config=D mode=route model=gemini/gemini-3.5-flash-lite (297 left today)
+2026-12-11T15:26:09Z END   #4 astropy__astroquery-3224 reward=0.0 exception=None
+2026-12-11T15:28:36Z START #5 sympy__sympy-27741 config=D mode=route model=gemini/gemini-3.5-flash-lite (279 left today)
+2026-12-11T15:34:06Z END   #5 sympy__sympy-27741 reward=0.0 exception=None
+2026-12-11T15:36:37Z START #6 googlefonts__glyphsLib-1060 config=D mode=route model=gemini/gemini-3.5-flash-lite (265 left today)
+2026-12-11T15:42:04Z END   #6 googlefonts__glyphsLib-1060 reward=0.0 exception=None
+2026-12-11T15:43:42Z START #7 deepset-ai__haystack-9527 config=D mode=route model=gemini/gemini-3.5-flash-lite (245 left today)
+2026-12-11T15:56:16Z END   #7 deepset-ai__haystack-9527 reward=0.0 exception=None
+2026-12-11T15:57:01Z START #8 packit__packit-2684 config=D mode=route model=gemini/gemini-3.5-flash-lite (220 left today)
+2026-12-11T16:15:55Z END   #8 packit__packit-2684 reward=1.0 exception=None
+2026-12-11T16:18:02Z START #9 agronholm__sqlacodegen-371 config=D mode=route model=gemini/gemini-3.5-flash-lite (168 left today)
+2026-12-11T16:31:29Z END   #9 agronholm__sqlacodegen-371 reward=0.0 exception=None

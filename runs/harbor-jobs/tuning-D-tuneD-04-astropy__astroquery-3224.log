@@ -1,0 +1,22 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:44 0:00:00
+adhoc • pi • gemini-3.5-flash-lite
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 44s
+Results written to 
+runs/harbor-jobs/tuning-D/tuneD-04-astropy__astroquery-3224/result.json
+Inspect results by running `harbor view runs/harbor-jobs/tuning-D`
+Share results by running `harbor upload 
+runs/harbor-jobs/tuning-D/tuneD-04-astropy__astroquery-3224`
+

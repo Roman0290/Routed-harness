@@ -1,0 +1,1 @@
+{"t":"2026-12-11T16:04:36.998Z","policy":"e8d288799fec","kind":"plugin_loaded","plugin":"0.3.0","mode":"route","pool":["google/gemini-4-hydrogen","google/gemini-3.5-flash-lite"],"usedToday":{"google/gemini-3.5-flash-lite":280},"policyPath":"/root/.pi/agent/extensions/copperline-router/policy.yaml","policyError":null,"node":"v22.24.0","cwd":"/testbed"}

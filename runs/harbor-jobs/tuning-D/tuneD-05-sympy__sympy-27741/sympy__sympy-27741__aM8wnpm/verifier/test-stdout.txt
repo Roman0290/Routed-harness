@@ -1,0 +1,164 @@
+Updated 0 paths from 70d1bf9251
+============================= test session starts ==============================
+collecting ... collected 76 items / 1 deselected / 75 selected
+
+sympy/assumptions/tests/test_query.py::test_int_1 PASSED                 [  1%]
+sympy/assumptions/tests/test_query.py::test_int_11 PASSED                [  2%]
+sympy/assumptions/tests/test_query.py::test_int_12 PASSED                [  4%]
+sympy/assumptions/tests/test_query.py::test_float_1 PASSED               [  5%]
+sympy/assumptions/tests/test_query.py::test_zero_0 PASSED                [  6%]
+sympy/assumptions/tests/test_query.py::test_negativeone PASSED           [  8%]
+sympy/assumptions/tests/test_query.py::test_infinity PASSED              [  9%]
+sympy/assumptions/tests/test_query.py::test_neg_infinity PASSED          [ 10%]
+sympy/assumptions/tests/test_query.py::test_complex_infinity PASSED      [ 12%]
+sympy/assumptions/tests/test_query.py::test_nan PASSED                   [ 13%]
+sympy/assumptions/tests/test_query.py::test_Rational_number PASSED       [ 14%]
+sympy/assumptions/tests/test_query.py::test_sqrt_2 PASSED                [ 16%]
+sympy/assumptions/tests/test_query.py::test_pi PASSED                    [ 17%]
+sympy/assumptions/tests/test_query.py::test_E PASSED                     [ 18%]
+sympy/assumptions/tests/test_query.py::test_GoldenRatio PASSED           [ 20%]
+sympy/assumptions/tests/test_query.py::test_TribonacciConstant PASSED    [ 21%]
+sympy/assumptions/tests/test_query.py::test_I PASSED                     [ 22%]
+sympy/assumptions/tests/test_query.py::test_bounded PASSED               [ 24%]
+sympy/assumptions/tests/test_query.py::test_unbounded PASSED             [ 25%]
+sympy/assumptions/tests/test_query.py::test_issue_27441 PASSED           [ 26%]
+sympy/assumptions/tests/test_query.py::test_issue_27447 PASSED           [ 28%]
+sympy/assumptions/tests/test_query.py::test_issue_27662_xfail XFAIL      [ 29%]
+sympy/assumptions/tests/test_query.py::test_bounded_xfail XFAIL          [ 30%]
+sympy/assumptions/tests/test_query.py::test_commutative PASSED           [ 32%]
+sympy/assumptions/tests/test_query.py::test_complex PASSED               [ 33%]
+sympy/assumptions/tests/test_query.py::test_even_query PASSED            [ 34%]
+sympy/assumptions/tests/test_query.py::test_evenness_in_ternary_integer_product_with_odd XFAIL [ 36%]
+sympy/assumptions/tests/test_query.py::test_evenness_in_ternary_integer_product_with_even PASSED [ 37%]
+sympy/assumptions/tests/test_query.py::test_extended_real PASSED         [ 38%]
+sympy/assumptions/tests/test_query.py::test_rational PASSED              [ 40%]
+sympy/assumptions/tests/test_query.py::test_hermitian PASSED             [ 41%]
+sympy/assumptions/tests/test_query.py::test_imaginary PASSED             [ 42%]
+sympy/assumptions/tests/test_query.py::test_integer FAILED               [ 44%]
+sympy/assumptions/tests/test_query.py::test_negative PASSED              [ 45%]
+sympy/assumptions/tests/test_query.py::test_nonzero PASSED               [ 46%]
+sympy/assumptions/tests/test_query.py::test_zero PASSED                  [ 48%]
+sympy/assumptions/tests/test_query.py::test_odd_query PASSED             [ 49%]
+sympy/assumptions/tests/test_query.py::test_oddness_in_ternary_integer_product_with_odd XFAIL [ 50%]
+sympy/assumptions/tests/test_query.py::test_oddness_in_ternary_integer_product_with_even PASSED [ 52%]
+sympy/assumptions/tests/test_query.py::test_prime PASSED                 [ 53%]
+sympy/assumptions/tests/test_query.py::test_positive PASSED              [ 54%]
+sympy/assumptions/tests/test_query.py::test_nonpositive PASSED           [ 56%]
+sympy/assumptions/tests/test_query.py::test_nonnegative PASSED           [ 57%]
+sympy/assumptions/tests/test_query.py::test_real_basic PASSED            [ 58%]
+sympy/assumptions/tests/test_query.py::test_real_pow PASSED              [ 60%]
+sympy/assumptions/tests/test_query.py::test_real_functions PASSED        [ 61%]
+sympy/assumptions/tests/test_query.py::test_matrix PASSED                [ 62%]
+sympy/assumptions/tests/test_query.py::test_algebraic PASSED             [ 64%]
+sympy/assumptions/tests/test_query.py::test_global PASSED                [ 65%]
+sympy/assumptions/tests/test_query.py::test_custom_context PASSED        [ 66%]
+sympy/assumptions/tests/test_query.py::test_functions_in_assumptions PASSED [ 68%]
+sympy/assumptions/tests/test_query.py::test_composite_ask PASSED         [ 69%]
+sympy/assumptions/tests/test_query.py::test_composite_proposition PASSED [ 70%]
+sympy/assumptions/tests/test_query.py::test_tautology PASSED             [ 72%]
+sympy/assumptions/tests/test_query.py::test_composite_assumptions PASSED [ 73%]
+sympy/assumptions/tests/test_query.py::test_key_extensibility PASSED     [ 74%]
+sympy/assumptions/tests/test_query.py::test_type_extensibility PASSED    [ 76%]
+sympy/assumptions/tests/test_query.py::test_single_fact_lookup PASSED    [ 77%]
+sympy/assumptions/tests/test_query.py::test_generate_known_facts_dict PASSED [ 78%]
+sympy/assumptions/tests/test_query.py::test_Add_queries PASSED           [ 80%]
+sympy/assumptions/tests/test_query.py::test_positive_assuming PASSED     [ 81%]
+sympy/assumptions/tests/test_query.py::test_issue_5421 PASSED            [ 82%]
+sympy/assumptions/tests/test_query.py::test_issue_3906 PASSED            [ 84%]
+sympy/assumptions/tests/test_query.py::test_issue_5833 PASSED            [ 85%]
+sympy/assumptions/tests/test_query.py::test_issue_6732 PASSED            [ 86%]
+sympy/assumptions/tests/test_query.py::test_issue_7246 PASSED            [ 88%]
+sympy/assumptions/tests/test_query.py::test_issue_7246_failing XFAIL     [ 89%]
+sympy/assumptions/tests/test_query.py::test_check_old_assumption PASSED  [ 90%]
+sympy/assumptions/tests/test_query.py::test_issue_9636 PASSED            [ 92%]
+sympy/assumptions/tests/test_query.py::test_autosimp_used_to_fail PASSED [ 93%]
+sympy/assumptions/tests/test_query.py::test_custom_AskHandler PASSED     [ 94%]
+sympy/assumptions/tests/test_query.py::test_polyadic_predicate PASSED    [ 96%]
+sympy/assumptions/tests/test_query.py::test_Predicate_handler_is_unique PASSED [ 97%]
+sympy/assumptions/tests/test_query.py::test_relational PASSED            [ 98%]
+sympy/assumptions/tests/test_query.py::test_issue_25221 PASSED           [100%]
+
+=================================== FAILURES ===================================
+/testbed/sympy/assumptions/tests/test_query.py:1662: assert True is None
+==================================== PASSES ====================================
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+PASSED sympy/assumptions/tests/test_query.py::test_int_1
+PASSED sympy/assumptions/tests/test_query.py::test_int_11
+PASSED sympy/assumptions/tests/test_query.py::test_int_12
+PASSED sympy/assumptions/tests/test_query.py::test_float_1
+PASSED sympy/assumptions/tests/test_query.py::test_zero_0
+PASSED sympy/assumptions/tests/test_query.py::test_negativeone
+PASSED sympy/assumptions/tests/test_query.py::test_infinity
+PASSED sympy/assumptions/tests/test_query.py::test_neg_infinity
+PASSED sympy/assumptions/tests/test_query.py::test_complex_infinity
+PASSED sympy/assumptions/tests/test_query.py::test_nan
+PASSED sympy/assumptions/tests/test_query.py::test_Rational_number
+PASSED sympy/assumptions/tests/test_query.py::test_sqrt_2
+PASSED sympy/assumptions/tests/test_query.py::test_pi
+PASSED sympy/assumptions/tests/test_query.py::test_E
+PASSED sympy/assumptions/tests/test_query.py::test_GoldenRatio
+PASSED sympy/assumptions/tests/test_query.py::test_TribonacciConstant
+PASSED sympy/assumptions/tests/test_query.py::test_I
+PASSED sympy/assumptions/tests/test_query.py::test_bounded
+PASSED sympy/assumptions/tests/test_query.py::test_unbounded
+PASSED sympy/assumptions/tests/test_query.py::test_issue_27441
+PASSED sympy/assumptions/tests/test_query.py::test_issue_27447
+PASSED sympy/assumptions/tests/test_query.py::test_commutative
+PASSED sympy/assumptions/tests/test_query.py::test_complex
+PASSED sympy/assumptions/tests/test_query.py::test_even_query
+PASSED sympy/assumptions/tests/test_query.py::test_evenness_in_ternary_integer_product_with_even
+PASSED sympy/assumptions/tests/test_query.py::test_extended_real
+PASSED sympy/assumptions/tests/test_query.py::test_rational
+PASSED sympy/assumptions/tests/test_query.py::test_hermitian
+PASSED sympy/assumptions/tests/test_query.py::test_imaginary
+PASSED sympy/assumptions/tests/test_query.py::test_negative
+PASSED sympy/assumptions/tests/test_query.py::test_nonzero
+PASSED sympy/assumptions/tests/test_query.py::test_zero
+PASSED sympy/assumptions/tests/test_query.py::test_odd_query
+PASSED sympy/assumptions/tests/test_query.py::test_oddness_in_ternary_integer_product_with_even
+PASSED sympy/assumptions/tests/test_query.py::test_prime
+PASSED sympy/assumptions/tests/test_query.py::test_positive
+PASSED sympy/assumptions/tests/test_query.py::test_nonpositive
+PASSED sympy/assumptions/tests/test_query.py::test_nonnegative
+PASSED sympy/assumptions/tests/test_query.py::test_real_basic
+PASSED sympy/assumptions/tests/test_query.py::test_real_pow
+PASSED sympy/assumptions/tests/test_query.py::test_real_functions
+PASSED sympy/assumptions/tests/test_query.py::test_matrix
+PASSED sympy/assumptions/tests/test_query.py::test_algebraic
+PASSED sympy/assumptions/tests/test_query.py::test_global
+PASSED sympy/assumptions/tests/test_query.py::test_custom_context
+PASSED sympy/assumptions/tests/test_query.py::test_functions_in_assumptions
+PASSED sympy/assumptions/tests/test_query.py::test_composite_ask
+PASSED sympy/assumptions/tests/test_query.py::test_composite_proposition
+PASSED sympy/assumptions/tests/test_query.py::test_tautology
+PASSED sympy/assumptions/tests/test_query.py::test_composite_assumptions
+PASSED sympy/assumptions/tests/test_query.py::test_key_extensibility
+PASSED sympy/assumptions/tests/test_query.py::test_type_extensibility
+PASSED sympy/assumptions/tests/test_query.py::test_single_fact_lookup
+PASSED sympy/assumptions/tests/test_query.py::test_generate_known_facts_dict
+PASSED sympy/assumptions/tests/test_query.py::test_Add_queries
+PASSED sympy/assumptions/tests/test_query.py::test_positive_assuming
+PASSED sympy/assumptions/tests/test_query.py::test_issue_5421
+PASSED sympy/assumptions/tests/test_query.py::test_issue_3906
+PASSED sympy/assumptions/tests/test_query.py::test_issue_5833
+PASSED sympy/assumptions/tests/test_query.py::test_issue_6732
+PASSED sympy/assumptions/tests/test_query.py::test_issue_7246
+PASSED sympy/assumptions/tests/test_query.py::test_check_old_assumption
+PASSED sympy/assumptions/tests/test_query.py::test_issue_9636
+PASSED sympy/assumptions/tests/test_query.py::test_autosimp_used_to_fail
+PASSED sympy/assumptions/tests/test_query.py::test_custom_AskHandler
+PASSED sympy/assumptions/tests/test_query.py::test_polyadic_predicate
+PASSED sympy/assumptions/tests/test_query.py::test_Predicate_handler_is_unique
+PASSED sympy/assumptions/tests/test_query.py::test_relational
+PASSED sympy/assumptions/tests/test_query.py::test_issue_25221
+XFAIL sympy/assumptions/tests/test_query.py::test_issue_27662_xfail
+XFAIL sympy/assumptions/tests/test_query.py::test_bounded_xfail
+XFAIL sympy/assumptions/tests/test_query.py::test_evenness_in_ternary_integer_product_with_odd
+XFAIL sympy/assumptions/tests/test_query.py::test_oddness_in_ternary_integer_product_with_odd
+XFAIL sympy/assumptions/tests/test_query.py::test_issue_7246_failing
+FAILED sympy/assumptions/tests/test_query.py::test_integer - assert True is None
+============ 1 failed, 69 passed, 1 deselected, 5 xfailed in 24.46s ============
+Updated 1 path from 70d1bf9251
+SWE-rebench results:
+FAILED

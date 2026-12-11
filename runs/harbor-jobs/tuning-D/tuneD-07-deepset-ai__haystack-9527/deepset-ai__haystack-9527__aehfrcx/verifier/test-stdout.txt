@@ -1,0 +1,68 @@
+Updated 0 paths from 0a26ad7b
+============================= test session starts ==============================
+collecting ... collected 27 items
+
+test/core/super_component/test_super_component.py::TestSuperComponent::test_split_component_path PASSED [  3%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_split_component_path_error PASSED [  7%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_input_mapping_type PASSED [ 11%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_input_mapping_value PASSED [ 14%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_output_mapping_type PASSED [ 18%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_output_mapping_value PASSED [ 22%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_duplicate_output_names PASSED [ 25%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_explicit_input_mapping PASSED [ 29%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_explicit_output_mapping PASSED [ 33%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_auto_input_mapping PASSED [ 37%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_auto_output_mapping PASSED [ 40%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_auto_mapping_sockets PASSED [ 44%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_run PASSED [ 48%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_run_async PASSED [ 51%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_wrapper_serialization FAILED [ 55%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_subclass_serialization PASSED [ 59%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_non_leaf_output PASSED [ 62%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_custom_super_component_to_dict PASSED [ 66%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_custom_super_component_from_dict PASSED [ 70%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_show_delegates_to_pipeline PASSED [ 74%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_draw_delegates_to_pipeline PASSED [ 77%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_show_with_default_parameters PASSED [ 81%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_draw_with_default_parameters PASSED [ 85%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_input_types_reconciliation PASSED [ 88%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_union_type_reconciliation PASSED [ 92%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_input_types_with_any PASSED [ 96%]
+test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_async_serialization_deserialization FAILED [100%]
+
+=================================== FAILURES ===================================
+/testbed/test/core/super_component/test_super_component.py:269: KeyError: 'is_pipeline_async'
+/testbed/test/core/super_component/test_super_component.py:461: KeyError: 'is_pipeline_async'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_split_component_path
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_split_component_path_error
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_input_mapping_type
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_input_mapping_value
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_output_mapping_type
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_invalid_output_mapping_value
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_duplicate_output_names
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_explicit_input_mapping
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_explicit_output_mapping
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_auto_input_mapping
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_auto_output_mapping
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_auto_mapping_sockets
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_run
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_run_async
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_subclass_serialization
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_non_leaf_output
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_custom_super_component_to_dict
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_custom_super_component_from_dict
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_show_delegates_to_pipeline
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_draw_delegates_to_pipeline
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_show_with_default_parameters
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_draw_with_default_parameters
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_input_types_reconciliation
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_union_type_reconciliation
+PASSED test/core/super_component/test_super_component.py::TestSuperComponent::test_input_types_with_any
+FAILED test/core/super_component/test_super_component.py::TestSuperComponent::test_wrapper_serialization
+FAILED test/core/super_component/test_super_component.py::TestSuperComponent::test_super_component_async_serialization_deserialization
+========================= 2 failed, 25 passed in 1.64s =========================
+Updated 1 path from 0a26ad7b
+SWE-rebench results:
+FAILED

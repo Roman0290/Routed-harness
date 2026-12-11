@@ -1,0 +1,33 @@
+{
+  "fail_to_pass": {
+    "pint_pandas/testsuite/test_issues.py::TestIssue285::test_issue285": "FAILED"
+  },
+  "pass_to_pass": {
+    "pint_pandas/testsuite/test_issues.py::TestIssue165::test_force_ndarray_like": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue21::test_offset_concat": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue68::test_assignment_add_empty": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[min]": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[max]": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[sum]": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[mean]": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue80::test_reductions[median]": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::test_issue_86": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::test_issue_71": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::test_issue_88": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::test_issue_127": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue174::test_sum": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::test_issue_194[dtype0]": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::test_issue_194[float]": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue202::test_dequantify_duplicate_col_names": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue217::test_roundtrip": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue225::test_roundtrip": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue137::test_mixed_df": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue246::test_issue246": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestArrayFunction::test_issue255": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestArrayFunction::test_issue108": "PASSED",
+    "pint_pandas/testsuite/test_issues.py::TestIssue267::test_missing_values": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

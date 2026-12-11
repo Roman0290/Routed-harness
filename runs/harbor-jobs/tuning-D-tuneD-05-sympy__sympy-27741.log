@@ -1,0 +1,22 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:04:51 0:00:00
+adhoc • pi • gemini-3.5-flash-lite
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 4m 52s
+Results written to 
+runs/harbor-jobs/tuning-D/tuneD-05-sympy__sympy-27741/result.json
+Inspect results by running `harbor view runs/harbor-jobs/tuning-D`
+Share results by running `harbor upload 
+runs/harbor-jobs/tuning-D/tuneD-05-sympy__sympy-27741`
+

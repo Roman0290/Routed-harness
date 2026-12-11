@@ -1,0 +1,163 @@
+Inference credentials: 1 mappings across 1 trials
+pi / gemini (1 trials): GEMINI_API_KEY → GEMINI_API_KEY; base URL=https://generativelanguage.googleapis.com (best guess; not injected); API format=google_generate_content (agent_default)
+Trial pab1it0__prometheus-mcp-server-7__8bEAUZy failed: Docker compose command failed for environment pab1it0__prometheus-mcp-server-76. Command: docker compose --project-name pab1it0__prometheus-mcp-server-7__8beauzy__env --project-directory /home/romina/Desktop/tenacias/harbor-datasets/swe-rebench-leaderboard/swe-rebench-leaderboard/pab1it0__prometheus-mcp-server-76/environment -f /tmp/tmp33ycg5ya/pab1it0__prometheus-mcp-server-7__8bEAUZy__env-docker-compose-resources.json -f /home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmponltahur/docker-compose-environment.json -f /tmp/tmp9jaabu8c/docker-compose-mounts.json build. Return code: 1. Stdout:  Image pab1it0__prometheus-mcp-server-7__8beauzy__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 800B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 297B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest
+#3 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76/manifests/latest": net/http: TLS handshake timeout
+------
+ > [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest:
+------
+Dockerfile:1
+
+--------------------
+
+   1 | >>> FROM swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest
+
+   2 |     
+
+   3 |     ENV _JAVA_OPTIONS=""
+
+--------------------
+
+failed to solve: swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest: failed to resolve source metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest: failed to do request: Head "https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76/manifests/latest": net/http: TLS handshake timeout
+
+. Stderr: None. 
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment pab1it0__prometheus-mcp-server-76. Command: docker compose --project-name pab1it0__prometheus-mcp-server-7__8beauzy__env --project-directory /home/romina/Desktop/tenacias/harbor-datasets/swe-rebench-leaderboard/swe-rebench-leaderboard/pab1it0__prometheus-mcp-server-76/environment -f /tmp/tmp33ycg5ya/pab1it0__prometheus-mcp-server-7__8bEAUZy__env-docker-compose-resources.json -f /home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmponltahur/docker-compose-environment.json -f /tmp/tmp9jaabu8c/docker-compose-mounts.json cp main:/logs/agent/. /home/romina/Desktop/tenacias/week-1/runs/harbor-jobs/tuning-D/tuneD-02-pab1it0__prometheus-mcp-server-76/pab1it0__prometheus-mcp-server-7__8bEAUZy/agent. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Failed to download logs to runs/harbor-jobs/tuning-D/tuneD-02-pab1it0__prometheus-mcp-server-76/pab1it0__prometheus-mcp-server-7__8bEAUZy/agent: Could not resolve container for compose service 'main' in project 'pab1it0__prometheus-mcp-server-7__8beauzy__env'.
+Traceback (most recent call last):
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1108, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 808, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment pab1it0__prometheus-mcp-server-76. Command: docker compose --project-name pab1it0__prometheus-mcp-server-7__8beauzy__env --project-directory /home/romina/Desktop/tenacias/harbor-datasets/swe-rebench-leaderboard/swe-rebench-leaderboard/pab1it0__prometheus-mcp-server-76/environment -f /tmp/tmp33ycg5ya/pab1it0__prometheus-mcp-server-7__8bEAUZy__env-docker-compose-resources.json -f /home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmponltahur/docker-compose-environment.json -f /tmp/tmp9jaabu8c/docker-compose-mounts.json build. Return code: 1. Stdout:  Image pab1it0__prometheus-mcp-server-7__8beauzy__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 800B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 297B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest
+#3 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76/manifests/latest": net/http: TLS handshake timeout
+------
+ > [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest:
+------
+Dockerfile:1
+
+--------------------
+
+   1 | >>> FROM swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest
+
+   2 |     
+
+   3 |     ENV _JAVA_OPTIONS=""
+
+--------------------
+
+failed to solve: swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest: failed to resolve source metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest: failed to do request: Head "https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76/manifests/latest": net/http: TLS handshake timeout
+
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 855, in _download_role_logs
+    await self.agent_environment.download_dir(
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1352, in download_dir
+    await self._platform.download_dir(source_dir, target_dir)
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 304, in download_dir
+    await self._download_via_engine_cp(f"{source_dir}/.", target_dir, service)
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'main' in project 'pab1it0__prometheus-mcp-server-7__8beauzy__env'.
+Collecting main service artifacts
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment pab1it0__prometheus-mcp-server-76. Command: docker compose --project-name pab1it0__prometheus-mcp-server-7__8beauzy__env --project-directory /home/romina/Desktop/tenacias/harbor-datasets/swe-rebench-leaderboard/swe-rebench-leaderboard/pab1it0__prometheus-mcp-server-76/environment -f /tmp/tmp33ycg5ya/pab1it0__prometheus-mcp-server-7__8bEAUZy__env-docker-compose-resources.json -f /home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmponltahur/docker-compose-environment.json -f /tmp/tmp9jaabu8c/docker-compose-mounts.json cp main:/logs/artifacts /home/romina/Desktop/tenacias/week-1/runs/harbor-jobs/tuning-D/tuneD-02-pab1it0__prometheus-mcp-server-76/pab1it0__prometheus-mcp-server-7__8bEAUZy/artifacts/logs/artifacts. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Failed to download artifact '/logs/artifacts' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1108, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 808, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment pab1it0__prometheus-mcp-server-76. Command: docker compose --project-name pab1it0__prometheus-mcp-server-7__8beauzy__env --project-directory /home/romina/Desktop/tenacias/harbor-datasets/swe-rebench-leaderboard/swe-rebench-leaderboard/pab1it0__prometheus-mcp-server-76/environment -f /tmp/tmp33ycg5ya/pab1it0__prometheus-mcp-server-7__8bEAUZy__env-docker-compose-resources.json -f /home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmponltahur/docker-compose-environment.json -f /tmp/tmp9jaabu8c/docker-compose-mounts.json build. Return code: 1. Stdout:  Image pab1it0__prometheus-mcp-server-7__8beauzy__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 800B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 297B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest
+#3 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76/manifests/latest": net/http: TLS handshake timeout
+------
+ > [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest:
+------
+Dockerfile:1
+
+--------------------
+
+   1 | >>> FROM swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest
+
+   2 |     
+
+   3 |     ENV _JAVA_OPTIONS=""
+
+--------------------
+
+failed to solve: swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest: failed to resolve source metadata for docker.io/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76:latest: failed to do request: Head "https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.pab1it0_1776_prometheus-mcp-server-76/manifests/latest": net/http: TLS handshake timeout
+
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 359, in _download_artifact
+    await source_env.service_download_file(
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1363, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1348, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 278, in download_file
+    await self._download_via_engine_cp(source_path, target_path, service)
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/romina/Desktop/tenacias/week-1/.venv/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'main' in project 'pab1it0__prometheus-mcp-server-7__8beauzy__env'.
+Not retrying trial because the maximum number of retries has been reached
