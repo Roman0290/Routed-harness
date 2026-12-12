@@ -71,4 +71,8 @@ Only 2 tuning results are clean model results (no infrastructure stop, no router
   (`tool_error`) was seen.
 - **sqlacodegen-371 (config D2, pass):** see RESULTS.md.
 
-Held-out failures: to be added after the runs.
+### Held-out (config D3, 12 Dec)
+
+<!-- HELDOUT-FAILURES -->
+_Filled in when the D3 run ends._
+<!-- /HELDOUT-FAILURES -->

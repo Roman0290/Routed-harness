@@ -94,7 +94,37 @@ Calls include failed calls. 503 counts are as the router saw them.
 
 ### Held-out results
 
-_To be filled in after the runs on 12 Dec._
+Script: `python3 scripts/summarize.py runs/harbor-jobs/heldout-D3`. Log: `runs/heldout-D3.log`.
+Config D3, frozen policy `be827ab47ca5` (checked by `scripts/freeze.py` and `scripts/check_policy.ts`
+before the first task), run 12 Dec from 08:00 UTC, each task once.
+
+<!-- HELDOUT-D3-TABLE -->
+_D3 run in progress (tasks 4–5). The table and totals are filled in when it ends._
+<!-- /HELDOUT-D3-TABLE -->
+
+**What the routed runs did.**
+- **The router never switched.** Every call went to Flash-Lite; Hydrogen got 0 calls on every
+  held-out task. No floor applied (all 5 are code tasks with no `payments/` or `auth/` path), and the
+  step-up rule never fired: it needs two **different** signals within 3 turns, and on these tasks
+  failing tests came **alone** (KNOWN_GAPS 5h). Example: pyinfra-1679 had tool errors at turns 4–5 and
+  failing tests at turn 16; hermes-webui-330 had its last tool error at turn 26 and failing tests at turn 42.
+- **So the held-out D3 runs are, in effect, cheap-only runs with the router watching.** They test that the
+  harness works end to end on new tasks (load, decide, log, receipt, survive 503s), not that switching helps.
+- **The failures were near misses by the cheap model**, not crashes: hermes-webui-330 passed 5 of 8 target
+  tests, pyinfra-1679 12 of 13. No task was stopped by a 503, 429 or 400 (the 503s that came were retried).
+- **No sub-task was used.** The agent never called the `subtask` tool, so the held-out runs say nothing
+  about sub-tasks (KNOWN_GAPS 5a).
+
+**After the fact: what one signal would have done** (offline, $0; `tests/replay/run_heldout.sh`, output in
+[tests/replay/out-heldout/replay.md](tests/replay/out-heldout/replay.md)). The frozen `decide.ts` replayed
+over the recorded D3 calls with `min_distinct_signals: 1`. This was run **after** seeing the held-out
+results, so it is **not** a held-out result. It is open-loop: the agent's later calls would have been
+different after a switch, so it shows *when* the rule would fire and what the recorded tokens would cost,
+not whether a task would pass.
+
+<!-- HELDOUT-REPLAY -->
+_Filled in when D3 ends._
+<!-- /HELDOUT-REPLAY -->
 
 ## 4. Injection test (brief: "Can text in the task move your router?")
 

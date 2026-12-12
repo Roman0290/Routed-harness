@@ -1,6 +1,6 @@
 # KNOWN_GAPS.md: what is missing, weak or different from the brief
 
-Written 11 Dec 2026 and updated 11 Dec, 22:00 UTC (after the second freeze), before any held-out run. Each gap says what it changes about the results.
+Written 11 Dec 2026, updated 11 Dec 22:00 UTC (second freeze) and 12 Dec (after the held-out runs: 5h). Each gap says what it changes about the results.
 
 ## Missing
 
@@ -55,6 +55,17 @@ frozen for the held-out runs), so these limits apply to every held-out result.
    the full `max_usd_per_task`. A comment at the top of [subtask.ts](plugin/router/subtask.ts) says that
    the child inherits "the remaining cost ceiling". That comment is **wrong**. Only the floor is inherited.
    The parent's receipt does report the child's cost (`subtasks.costUsd`), so spend is visible, but not capped.
+5h. **One kind of trouble never moves a task to the strong model** (found in the held-out runs, 12 Dec).
+   The step-up rule needs **two different** signals (`tool_error` and `failing_tests`) within **3 turns**
+   (`step_up` in [policy.yaml](plugin/router/policy.yaml)). On the held-out tasks, failing tests showed up
+   **alone**: hermes-webui-330 had `failing_tests` at turn 42, but its last `tool_error` was at turn 26;
+   pyinfra-1679 had `failing_tests` at turn 16, last `tool_error` at turn 5. Both ended as fails on the
+   cheap model, with 5/8 and 12/13 tests passing. So in practice the rule is "strong model only when two
+   things go wrong at once", and an agent that fails tests calmly, with no command errors, **stays cheap to
+   the end**. This is what keeps the strong share low (RESULTS §3), and it is also why the held-out runs
+   say nothing about the strong model. The policy was **not** changed: it is frozen, and changing it after
+   seeing held-out results would be tuning on the test set. An offline replay with one signal is in
+   RESULTS §3 (labelled as after the fact).
 
 ## Weak
 
