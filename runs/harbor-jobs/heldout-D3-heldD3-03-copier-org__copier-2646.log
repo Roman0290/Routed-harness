@@ -1,0 +1,22 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:14:17 0:00:00
+adhoc • pi • gemini-3.5-flash-lite
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 14m 17s
+Results written to 
+runs/harbor-jobs/heldout-D3/heldD3-03-copier-org__copier-2646/result.json
+Inspect results by running `harbor view runs/harbor-jobs/heldout-D3`
+Share results by running `harbor upload 
+runs/harbor-jobs/heldout-D3/heldD3-03-copier-org__copier-2646`
+
