@@ -164,3 +164,41 @@ Calls off by more than 100%: 6 (mostly cache misses the estimate did not expect,
   $1/M, plus the output price gap) grow with the prefix, so this is **4–5 calls at any prefix size**. That is
   inside the policy's limit of 5, so a cold step-down is allowed. The 5 in `max_breakeven_calls` sits right
   at this edge.
+
+## 6. Engine comparison: do the two engines behave differently? (offline, 12 Dec)
+
+`tests/engines/run.sh` runs both **frozen** engines (`rules-v1`, `features-v1`, [engine.ts](plugin/router/engine.ts))
+and the policy's floors on the real task texts (`instruction.md`) of the 20 tuning and 5 held-out tasks.
+No key, no network, no quota. It ran after the freeze, so it could not change the engines.
+Full table: [tests/engines/out/engines.md](tests/engines/out/engines.md).
+- An engine only sets the **start** tier.
+- That tier is also the lowest tier a step-down can go back to.
+- After the start, the same policy rules (signals, floors, ceiling, payback) decide for both engines.
+
+| | Tuning (20) | Held-out (5) |
+|---|---|---|
+| Engines disagree on the start tier | **1** (idaholab__montepy-933: score 4, features-v1 starts **strong**) | **0** |
+| Start on strong: rules-v1 / features-v1 | 0 / 1 | 0 / 0 |
+| Review or plan tasks (floor from the task kind) | 0 | 0 |
+| Highest hardness score (features-v1, threshold 3) | 4 | 1.5 |
+
+How sensitive this is to features-v1's threshold (tasks that would start on strong):
+
+| Threshold | Tuning | Held-out |
+|---|---|---|
+| ≥ 1 | 10 | 1 |
+| ≥ 2 | 5 | 0 |
+| **≥ 3 (frozen)** | **1** | **0** |
+
+**What this shows**
+- On these tasks the engine choice barely matters. On all 5 held-out tasks the two engines pick the same
+  start (cheap), so a held-out run with engine 2 (config E) would make the same decisions as D3. Its
+  results could differ only by run-to-run noise. That's why we did not spend quota on E.
+- SWE-rebench task texts are short bug reports: median about 1,100 characters, rarely a file path. They
+  are never reviews or plans, so the text-based features have little to work with. In our runs, the signal
+  rules **during** the task do the real routing.
+- The threshold was chosen before this comparison and was not tuned on it. At 2 it would put 5 of 20
+  tuning tasks on strong, but we have no pass/fail evidence that those tasks are the hard ones (montepy-933
+  was never run). So we cannot say a lower threshold would help.
+- **Not shown:** whether either engine gives a better pass rate. That needs real runs of both engines on the
+  same tasks.

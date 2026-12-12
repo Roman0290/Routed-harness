@@ -11,7 +11,7 @@ Written 11 Dec 2026 and updated 11 Dec, 22:00 UTC (after the second freeze), bef
 2. **Engine 2 exists but was never run on a task (no config E).** `features-v1` (no LLM) was added on
    11 Dec evening, after the provisional review. It has unit tests (`engines.test.ts`: same interface,
    swapped without a policy change, floors hold after it) but no Harbor run. On hard-looking tasks it
-   starts on Hydrogen, whose free tier is 20 requests a day. So "does the engine matter?" is **not answered**.
+   starts on Hydrogen, whose free tier is 20 requests a day. So "does the engine matter?" is **not answered** by runs. Offline (RESULTS §6), the two engines pick the same start tier on 24 of 25 task texts and on all 5 held-out tasks, so on these tasks engine 2 would rarely change a decision.
 3. **Far fewer tasks than planned.** The plan had 20 tuning and 20 held-out tasks. With about 500 cheap
    calls a day, we ran 9 tuning tasks (config D) plus 1 rerun (D2), and 5 held-out tasks (given by the
    program team). With 5 tasks, an exact (Clopper-Pearson) 95% interval on a pass rate is very wide (for 1/5: 0.5%–72%). Any

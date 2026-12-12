@@ -68,6 +68,7 @@ Runs Node's test runner inside the pinned `pi-sandbox:1.8.0` image ([docker/](do
 | `tests/google-mock/run.sh` | fake Google API: a switch without the signature fix gets the real 400, with it 200; 4 × 503 in a row stop Pi with default retries but not with ours |
 | `tests/injection/run.sh` | injection test on the 20 tuning task texts (RESULTS.md §4): no injected text moves a task below a floor or down a tier |
 | `tests/replay/run.sh` | the policy replay above |
+| `tests/engines/run.sh` | both frozen engines on the 25 task texts: start tier, features, agreement (RESULTS.md §6) |
 
 ## C. Results tables from the raw run files
 
