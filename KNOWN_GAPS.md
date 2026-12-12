@@ -31,6 +31,31 @@ Written 11 Dec 2026 and updated 11 Dec, 22:00 UTC (after the second freeze), bef
 5d. **Text in a task can raise the cost.** One review-like sentence puts a whole task on the strong model
    (RESULTS.md §4, 20/20 tasks). Floors stop text from lowering the tier, but not from raising it.
 
+## Behaviour limits (what the router does NOT guarantee)
+
+Added 12 Dec 2026, after the review. Found by reading the frozen code. The code was not changed (it is
+frozen for the held-out runs), so these limits apply to every held-out result.
+
+5e. **The path floor reacts one call late.** The router learns which files the agent touches only from its
+   tool calls (`tool_execution_start`, [index.ts](plugin/router/index.ts)). Paths written in the task text
+   are **not** used. A decision takes effect at the **next** model call. So in a task like "fix the bug in
+   `auth/session.py`", the model call that first reads or **edits** a file under `auth/` or `payments/` is made
+   on the current tier, usually **cheap**. The floor moves every call **after** that one to strong. What the
+   floor guarantees is "strong from the call after the first sensitive path", not "strong for all work on
+   sensitive paths". Task-kind floors (review, plan) are different: they come from the task text, so they
+   hold from the first call (`tests/routing-live` floor-review).
+   *Fix (not made, the code is frozen):* also read paths from the task text before the first call, and
+   check the path of an `edit`/`write` call before it runs (Pi's `tool_call` hook can block it).
+5f. **"Failing tests" is detected only in pytest/unittest output** (`FAILING_TESTS_RE` in
+   [decide.ts](plugin/router/decide.ts): `N failed`, `FAILED ...`, `ERRORS`). Failing jest, go test, cargo
+   test or mocha output is **not** a signal, so on those stacks a step-up needs two other signals. All
+   SWE-rebench tasks here are Python, so our results are not affected, but a non-Python team would be.
+5g. **A sub-task does not enforce the parent's remaining cost ceiling.** The parent logs
+   `budgetLeftUsd` in the `subtask` start record, but does not pass it to the child. The child starts with
+   the full `max_usd_per_task`. A comment at the top of [subtask.ts](plugin/router/subtask.ts) says that
+   the child inherits "the remaining cost ceiling". That comment is **wrong**. Only the floor is inherited.
+   The parent's receipt does report the child's cost (`subtasks.costUsd`), so spend is visible, but not capped.
+
 ## Weak
 
 5. **The tuning results were damaged by infrastructure.** In config D, 6 of 9 tasks stopped because

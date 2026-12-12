@@ -49,6 +49,8 @@ The strong model is 5× the cheap one on input and 3× on output. A new task sta
 5. **Ceiling.** Once a task has cost $1.00 at list price, no more step-ups (a floor still applies).
 6. **Floors.** Tasks of kind `review` or `plan`, and tasks that touch a path under `payments/` or `auth/`,
    run on **strong** or higher. A floor is never given up for cost or for the switch-spacing rule.
+   **Limit:** a path floor starts at the call **after** the agent first touches the path. The call that first
+   reads or edits a file under `payments/` or `auth/` usually runs on cheap (KNOWN_GAPS 5e).
 7. **Spacing.** No switch within **2 turns** of the last one (floors excepted).
 8. **Payback, for switches down only.** A switch to a cheaper model throws away the warm prompt cache.
    [pricing.ts](plugin/router/pricing.ts) prices staying against switching; a step-down happens only if it
