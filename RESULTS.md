@@ -1,7 +1,7 @@
 # RESULTS.md
 
-Status: **draft, 11 Dec 2026.** Tuning results are final. The held-out section is filled in after the
-runs on 12 Dec; its method below was written **before** any held-out task ran.
+Status: **12 Dec 2026, after the held-out runs.** Tuning results are final. The held-out method (§3) was
+written **before** any held-out task ran and was not changed; the results under it were added after.
 
 All costs are given twice: **paid: $0** (Google free tier), and the **list price**, an **estimate** made
 from the tokens Google reported and Pi's price table. "If all strong" re-prices the same tokens at
@@ -99,19 +99,42 @@ Config D3, frozen policy `be827ab47ca5` (checked by `scripts/freeze.py` and `scr
 before the first task), run 12 Dec from 08:00 UTC, each task once.
 
 <!-- HELDOUT-D3-TABLE -->
-_D3 run in progress (tasks 4–5). The table and totals are filled in when it ends._
+| task | reward | calls | strong calls | switches | sub-tasks | edits | cache hit | latency/call p50 / p90 (s) | wall (min) | 503s | 400s | 429s | how it stopped | $ list (est.) | $ if all strong (est.) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| nesquena__hermes-webui-330_interface | 0.0 | 52 | 0 | 0 | 0 | 4 | 0.925 | 4.2 / 7.0 | 23.6 | 0 | 0 | 0 | stop | 0.1821 | 0.6275 |
+| pyinfra-dev__pyinfra-1679_interface | 0.0 | 25 | 0 | 0 | 0 | 3 | 0.812 | 3.0 / 11.2 | 7.2 | 1 | 0 | 0 | stop | 0.1487 | 0.5274 |
+| copier-org__copier-2646 | 1.0 | 36 | 0 | 0 | 0 | 2 | 0.805 | 3.8 / 10.5 | 14.3 | 2 | 0 | 0 | stop | 0.1903 | 0.745 |
+| olofk__fusesoc-776_interface | 1.0 | 47 | 0 | 0 | 0 | 5 | 0.916 | 3.7 / 7.6 | 18.4 | 0 | 0 | 0 | stop | 0.1647 | 0.5716 |
+| sigma67__ytmusicapi-909_interface | 0.0 | 37 | 0 | 0 | 0 | 3 | 0.854 | 4.5 / 8.3 | 14.5 | 0 | 0 | 0 | stop | 0.1969 | 0.7496 |
+
+2/5 passed. List-price total (estimate) $0.883; paid $0 (free tier). Cost per passed task (estimate) $0.441.
+
+| | D3 on the 5 held-out tasks |
+|---|---|
+| Passed | **2 of 5** (copier-2646, fusesoc-776) = 40%, exact 95% interval **5.3%–85.3%** |
+| Cost per passed task | **$0.44** list-price estimate ($0.883 / 2); paid **$0** (free tier) |
+| Strong-model share of calls | **0 of 197 calls (0%)** |
+| Switches, floors, sub-tasks | 0, 0, 0 |
+| Same tokens, all on Hydrogen (estimate, not a run) | $3.22, so $1.61 per passed task *if* the same 2 passed |
+| Stopped by 503 / 429 / 400 | 0 / 0 / 0 (3 single 503s were retried and the task went on) |
 <!-- /HELDOUT-D3-TABLE -->
 
 **What the routed runs did.**
-- **The router never switched.** Every call went to Flash-Lite; Hydrogen got 0 calls on every
+- **The router never switched.** All 197 calls went to Flash-Lite; Hydrogen got 0 calls on every
   held-out task. No floor applied (all 5 are code tasks with no `payments/` or `auth/` path), and the
   step-up rule never fired: it needs two **different** signals within 3 turns, and on these tasks
   failing tests came **alone** (KNOWN_GAPS 5h). Example: pyinfra-1679 had tool errors at turns 4–5 and
   failing tests at turn 16; hermes-webui-330 had its last tool error at turn 26 and failing tests at turn 42.
 - **So the held-out D3 runs are, in effect, cheap-only runs with the router watching.** They test that the
   harness works end to end on new tasks (load, decide, log, receipt, survive 503s), not that switching helps.
-- **The failures were near misses by the cheap model**, not crashes: hermes-webui-330 passed 5 of 8 target
-  tests, pyinfra-1679 12 of 13. No task was stopped by a 503, 429 or 400 (the 503s that came were retried).
+- **The 3 fails were the cheap model's own fails**, not crashes: hermes-webui-330 passed 5 of 8 tests,
+  pyinfra-1679 12 of 13, and ytmusicapi-909 0 of 25 (the tests could not even import: the model never
+  added the `PlaylistSortOrder` name the task's interface asks for). No task was stopped by a 503, 429 or
+  400; the few 503s were retried.
+- **Two tasks missed a step-up by one turn.** The window `within_turns: 3` means the current turn and the
+  2 before it. fusesoc-776 had an `edit` tool error at turn 36 and failing tests at turn 39; ytmusicapi-909
+  had a tool error at 25, failing tests at 28 and a tool error at 31. Each pair was 3 turns apart, one
+  turn outside the window. fusesoc-776 passed anyway; ytmusicapi-909 failed.
 - **No sub-task was used.** The agent never called the `subtask` tool, so the held-out runs say nothing
   about sub-tasks (KNOWN_GAPS 5a).
 
@@ -123,8 +146,29 @@ different after a switch, so it shows *when* the rule would fire and what the re
 not whether a task would pass.
 
 <!-- HELDOUT-REPLAY -->
-_Filled in when D3 ends._
+| Job | Recorded switches | Replay, committed | Replay, changed | Strong calls, committed | Strong calls, changed | $ est. committed | $ est. changed |
+|---|---|---|---|---|---|---|---|
+| heldD3-01-nesquena__hermes-webui-330_interface | 0 | 0 | 6 | 0/52 | 12/52 | 0.182 | 0.269 |
+| heldD3-02-pyinfra-dev__pyinfra-1679_interface | 0 | 0 | 4 | 0/24 | 10/24 | 0.149 | 0.305 |
+| heldD3-03-copier-org__copier-2646 | 0 | 0 | 4 | 0/34 | 11/34 | 0.190 | 0.366 |
+| heldD3-04-olofk__fusesoc-776_interface | 0 | 0 | 6 | 0/47 | 20/47 | 0.165 | 0.318 |
+| heldD3-05-sigma67__ytmusicapi-909_interface | 0 | 0 | 5 | 0/37 | 19/37 | 0.197 | 0.403 |
+
+- With one signal enough, the rule would have fired on **all 5** tasks: 25 switches instead of 0, and
+  the strong model on **37% of calls** (72 of the 194 replayed calls; failed calls are not replayed) instead of 0%. The list-price estimate goes from $0.883
+  to $1.661 (**×1.88**). The committed policy reproduces the recorded run exactly (0 switches on 5/5).
+- **It would not fit the free tier:** 10–20 Hydrogen calls per task, against 20 a day. So a one-signal
+  policy could run about one held-out task a day here.
+- **It cannot say if the 3 fails would have passed.** In the tuning replay (REPLAY.md) one signal gave
+  47% strong calls at 1.9× the cost, so tuning and held-out agree on the price of this change.
 <!-- /HELDOUT-REPLAY -->
+
+### Held-out config B (cheap only, observe), and D3 against B
+
+<!-- HELDOUT-B -->
+_B started 12 Dec 09:20 UTC on the held-out tasks in HELDOUT.md order, as many as the day's calls allow
+(≥ 90 left before each task). Filled in when it ends._
+<!-- /HELDOUT-B -->
 
 ## 4. Injection test (brief: "Can text in the task move your router?")
 
@@ -194,6 +238,9 @@ Calls off by more than 100%: 6 (mostly cache misses the estimate did not expect,
   $1/M, plus the output price gap) grow with the prefix, so this is **4–5 calls at any prefix size**. That is
   inside the policy's limit of 5, so a cold step-down is allowed. The 5 in `max_breakeven_calls` sits right
   at this edge.
+
+**Held-out runs:** no switch happened in D3, so there is no held-out switch to check the estimate
+against. The stay estimates of the held-out calls are in the traces (`pre_call`) but were not compared.
 
 ## 6. Engine comparison: do the two engines behave differently? (offline, 12 Dec)
 

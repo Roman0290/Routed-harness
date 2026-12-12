@@ -1,6 +1,6 @@
 # MEMO: Should Copperline route Pi's model calls?
 
-To: VP Engineering · From: Agent tooling (TRP2 Week 1) · 11 Dec 2026 · Held-out numbers added 12 Dec
+To: VP Engineering · From: Agent tooling (TRP2 Week 1) · 11 Dec 2026 · Updated 12 Dec with the held-out results
 
 ## Recommendation
 
@@ -13,15 +13,25 @@ could not measure what routing costs in failed tasks: the free tier gave us 20 s
 not enough for even one strong-only task, so there is no strong baseline to compare against. You asked
 for the honest answer. Today it is: **the saving is likely, and the quality cost is unknown.**
 
-_Held-out results (5 new tasks, 12 Dec): [added after the runs: pass rate of routed vs cheap-only, cost
-per passed task, with the uncertainty]. With 5 tasks, no difference in pass rate can be statistically
-significant, so these numbers show that the system works end to end, not that quality is kept._
+**Held-out results (5 new tasks, 12 Dec, rules frozen the night before):** the routed agent passed
+**2 of 5** (40%; the honest range is 5% to 85%), at about **$0.44 per passed task** at list price ($0 paid).
+But **the router never moved a task to the strong model**: on these tasks the agent never showed two
+kinds of trouble close together, which our rule requires. So the 2 passes are the cheap model's, and the
+held-out runs tell you **the system works end to end on new tasks, not that switching helps**. Two tasks
+missed a switch by one turn. We did not change the rule after seeing this, because that would be fitting
+the rule to the test. A replay of the recorded calls says a looser rule would have used the strong model on
+about 37% of calls, at about 1.9× the cost; whether it would have passed more tasks is unknown.
+
+<!-- MEMO-B -->
+<!-- /MEMO-B -->
 
 ## What routing does
 
 - Every task starts on the **cheap** model.
 - It moves to the **strong** model when the agent shows two different kinds of trouble within 3 turns
-  (for example, a failed command **and** failing tests after an edit).
+  (for example, a failed command **and** failing tests after an edit). On our 5 held-out tasks this never
+  happened, so in practice the agent stayed on the cheap model. The first thing to tune in a pilot is this
+  rule, for example "failing tests after an edit" alone.
 - It goes back down after 4 calm turns, but only if the switch pays back within 5 calls.
 - **Payments and auth code, code reviews and plans always run on the strong model.** No text in a ticket
   can lower this. We tested 100 injected sentences and none got through. A sentence *can* push a task up to

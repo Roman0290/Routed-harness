@@ -33,7 +33,7 @@ Configs C (pi-jev-router) and F (another harness) are not supported (KNOWN_GAPS 
 | File | What it says |
 |---|---|
 | [MEMO.md](MEMO.md) | one page for the VP: the recommendation |
-| [RESULTS.md](RESULTS.md) | every run, the numbers, the held-out method, the injection test, estimates vs usage |
+| [RESULTS.md](RESULTS.md) | every run, the numbers, the held-out method and results (D3: 2/5 passed, 0 strong calls), the injection test, estimates vs usage |
 | [CLAIMS.md](CLAIMS.md) | each claim, its confidence, and the evidence |
 | [FAILURES.md](FAILURES.md) | what broke; the predictions scored |
 | [KNOWN_GAPS.md](KNOWN_GAPS.md) | what is missing or weak |
@@ -70,6 +70,7 @@ plugin/router/test.sh          # 70 unit tests + YAML cross-check
 tests/subtask-live/run.sh      # sub-tasks in real Pi against a fake server
 tests/injection/run.sh         # injection test on the 20 tuning task texts
 tests/replay/run.sh            # policy replay (REPLAY.md)
+tests/replay/run_heldout.sh    # same replay over the held-out D3 traces (after the fact)
 ```
 
 ## Credits

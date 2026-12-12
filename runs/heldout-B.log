@@ -1,0 +1,2 @@
+policy OK: hash be827ab47ca5, tiers cheap=google/gemini-3.5-flash-lite, strong=google/gemini-4-hydrogen
+2026-12-12T09:20:00Z START #1 nesquena__hermes-webui-330_interface config=B mode=observe model=gemini/gemini-3.5-flash-lite (303 left today)

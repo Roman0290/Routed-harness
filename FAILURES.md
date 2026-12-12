@@ -1,7 +1,6 @@
 # FAILURES.md: what went wrong, and the predictions scored
 
-Status: **draft, 11 Dec 2026, before the held-out runs.** The scoring below covers the tuning runs and
-is updated after the held-out runs. [PREDICTIONS.md](PREDICTIONS.md) is not edited.
+Status: **12 Dec 2026, after the held-out runs.** The scoring covers the tuning and the held-out runs. [PREDICTIONS.md](PREDICTIONS.md) is not edited.
 
 ## 1. The three predicted incidents
 
@@ -13,7 +12,7 @@ is updated after the held-out runs. [PREDICTIONS.md](PREDICTIONS.md) is not edit
 | 2 | Four processes, one quota (separate callers each keep "the" limit, together exceed it) | 0.45 | **No** (0) | We did get a quota 429 (run 3, 11 Dec, call 22: input tokens per minute). But it came from **one** caller whose limiter paced requests per minute only, not input tokens per minute, not from several callers that each kept a limit. After the shared limiter: 0 × 429 in run 4, the 9 config D tasks and the D2 task. |
 | 3 | The key that stayed behind (key rotated during a run, Pi keeps the old one) | 0.10 | **No** (0) | Keys were replaced once (10 Dec, the old ones returned 401) **between** runs. Each trial is a fresh container that reads the key at start. |
 
-**Brier score (provisional):** ((0.15 − 0)² + (0.45 − 0)² + (0.10 − 0)²) / 3 = (0.0225 + 0.2025 + 0.0100) / 3
+**Brier score (tuning and held-out):** ((0.15 − 0)² + (0.45 − 0)² + (0.10 − 0)²) / 3 = (0.0225 + 0.2025 + 0.0100) / 3
 = **0.078**. The largest part is incident 2: we expected parallel callers, but there was only ever one Pi
 process, and the shared limiter was built before most runs.
 
@@ -74,5 +73,20 @@ Only 2 tuning results are clean model results (no infrastructure stop, no router
 ### Held-out (config D3, 12 Dec)
 
 <!-- HELDOUT-FAILURES -->
-_Filled in when the D3 run ends._
+D3 passed 2 of 5 (RESULTS §3). The 3 fails, from the verifier output (`verifier/test-stdout.txt`):
+- **hermes-webui-330:** 5 of 8 target tests pass; 3 fail (`test_skip_env_unset_leaves_default_false` and
+  2 `TestApplyOnboardingKeySync` tests). The cheap model fixed part of the behaviour and stopped.
+- **pyinfra-1679:** 12 of 13 pass; `test_load_ssh_config_proxyjump` fails. A near miss.
+- **ytmusicapi-909:** 0 of 25: the test file cannot import, because the model never added
+  `PlaylistSortOrder` to `ytmusicapi/models/content/enums.py`, a name the task's interface asks for.
+- **In all 3, the strong model was never asked.** Each had failing tests after an edit, but no second kind of
+  signal inside the 3-turn window (KNOWN_GAPS 5h). This is the main held-out finding: **the step-up rule is
+  too strict to ever fire on these tasks.** Whether the strong model would have fixed them is not known.
+- **No infrastructure failure:** 0 tasks stopped by 503, 429 or 400; 0 infrastructure retries. The fixes
+  of 11 Dec (Pi retry 8×) held: 3 single 503s were retried and the tasks went on.
+
+**The predicted incidents on the held-out runs:** none happened. One Pi process per trial (incident 2 needs
+several callers), no key change during the runs (incident 3), and no held-out task matched a floor, while
+the strict loader passed the frozen policy before the run (incident 1). The scoring above does not change:
+all three outcomes stay 0, **Brier 0.078.**
 <!-- /HELDOUT-FAILURES -->

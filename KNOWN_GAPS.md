@@ -60,7 +60,9 @@ frozen for the held-out runs), so these limits apply to every held-out result.
    (`step_up` in [policy.yaml](plugin/router/policy.yaml)). On the held-out tasks, failing tests showed up
    **alone**: hermes-webui-330 had `failing_tests` at turn 42, but its last `tool_error` was at turn 26;
    pyinfra-1679 had `failing_tests` at turn 16, last `tool_error` at turn 5. Both ended as fails on the
-   cheap model, with 5/8 and 12/13 tests passing. So in practice the rule is "strong model only when two
+   cheap model, with 5/8 and 12/13 tests passing. Two more tasks missed by **one turn**: the window is
+   the current turn and the 2 before it, and fusesoc-776 (turns 36 and 39) and ytmusicapi-909 (25, 28, 31)
+   had their two kinds of signal exactly 3 turns apart. Result: **0 strong calls on all 5 held-out tasks.** So in practice the rule is "strong model only when two
    things go wrong at once", and an agent that fails tests calmly, with no command errors, **stays cheap to
    the end**. This is what keeps the strong share low (RESULTS §3), and it is also why the held-out runs
    say nothing about the strong model. The policy was **not** changed: it is frozen, and changing it after
